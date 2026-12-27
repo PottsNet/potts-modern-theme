@@ -85,7 +85,8 @@ try{
  await paging.waitFor({state:'visible'});
  assert.ok((await filter.boundingBox()).y<(await table.boundingBox()).y,'filter above table');
  assert.ok((await paging.boundingBox()).y>(await table.boundingBox()).y+(await table.boundingBox()).height-1,'pagination below table');
- await paging.getByRole('button',{name:'2',exact:true}).click();
+ // DataTables supplies a localised aria-label (e.g. Page 2); the native button index is zero-based.
+ await paging.locator('[data-dt-idx="1"]').click();
  assert.ok((await table.innerText()).includes('Example 11'),'pagination preserves next-page functionality');
  assert.equal(await table.locator('tbody tr').count(),10);
  console.log('PASS actual webtrees DataTables filter and bottom paging');
