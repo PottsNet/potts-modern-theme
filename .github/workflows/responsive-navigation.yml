@@ -6,6 +6,7 @@ on:
       - 'resources/css/**'
       - 'tests/responsive-navigation.mjs'
       - 'tests/media-dropdown.mjs'
+      - 'tests/chart-family-links.mjs'
       - 'tests/ux-regression.mjs'
       - 'tests/render-datatables.php'
       - 'resources/views/**'
@@ -40,6 +41,8 @@ jobs:
         run: node tests/responsive-navigation.mjs
       - name: Test existing-media selector clipping
         run: node tests/media-dropdown.mjs
+      - name: Test chart family link distinction
+        run: node tests/chart-family-links.mjs
       - name: Validate PHP views and DataTables attributes
         run: |
           php -l PottsModernTheme.php
