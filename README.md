@@ -2,9 +2,9 @@
 
 Potts Modern is a responsive, highly configurable heritage theme for webtrees 2.2.x. It presents family history with clearer navigation, story-focused individual pages, refined cards and tables and practical desktop, tablet and phone layouts.
 
-**Current test version: 1.4.0-alpha.10**
+**Current test version: 1.4.0-alpha.11**
 
-Version 1.4.0-alpha.10 improves the Biography block on phones so the portrait, person name and biography details form a clear one-column sequence, including a fix that keeps generated fallback portraits in normal mobile document flow. It also adds the missing individual-navigation strings to the translation template while retaining the alpha.9 compatibility fixes.
+Version 1.4.0-alpha.11 improves responsive navigation, links the selected tree title to its home page, fixes clipped media selectors, adds bottom pagination and improves individual-page AJAX loading and retry behaviour. It also includes community German translation updates. This is a test release for webtrees 2.2.x; the stable 1.3.0 release is unchanged.
 
 ## Features
 
