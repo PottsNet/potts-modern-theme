@@ -1,3 +1,11 @@
+## [1.4.0-alpha.11] - 2026-12-27
+
+- Fixed phone and tablet navigation and the current-tree title link (#48, #49).
+- Fixed clipped existing-media dropdowns on editing forms (#51).
+- Integrated list pagination and individual-page AJAX/loading improvements (#52).
+- Integrated refreshed German translations (#56).
+- Added automated webtrees 2.2.7 browser and PHP regression checks.
+
 ## [1.4.0-alpha.8] - 2026-08-24
 
 - Integrated community German translation updates from PR #20.
