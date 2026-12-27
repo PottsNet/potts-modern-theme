@@ -7,7 +7,14 @@ declare(strict_types=1);
 $attributes = preg_replace_callback(
     '/\bdata-layout=(["\'])(.*?)\1/s',
     static function (array $match): string {
-        $layout = json_decode(html_entity_decode($match[2], ENT_QUOTES), true, 512, JSON_THROW_ON_ERROR);
+        try {
+            $layout = json_decode(html_entity_decode($match[2], ENT_QUOTES), true, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            return $match[0];
+        }
+        if (!is_array($layout) || ($layout['topStart'] ?? null) !== 'paging' || array_key_exists('bottom2', $layout)) {
+            return $match[0];
+        }
 
         // Keep native pagination below the table.
         $layout['topStart'] = null;

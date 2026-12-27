@@ -117,7 +117,10 @@ use Illuminate\Support\Collection;
 }
 </style>
 
-<div class="wt-tabs-individual" id="individual-tabs">
+<div class="wt-tabs-individual" id="individual-tabs"
+    data-potts-loading="<?= e(I18N::translate('Loading…')) ?>"
+    data-potts-load-failed="<?= e(I18N::translate('Unable to load the content.')) ?>"
+    data-potts-retry="<?= e(I18N::translate('Retry')) ?>">
     <section class="potts-person-explorer-intro" aria-labelledby="potts-person-explorer-heading">
         <span class="potts-person-explorer-kicker"><?= I18N::translate('Person navigation') ?></span>
         <h2 id="potts-person-explorer-heading"><?= I18N::translate('Explore this person') ?></h2>
@@ -154,39 +157,6 @@ use Illuminate\Support\Collection;
 
 <?php View::push('javascript') ?>
 <script>
-    'use strict';
-
-    // Bootstrap tabs - load content dynamically using AJAX.
-    $('a[data-bs-toggle="tab"][data-wt-href]').on('show.bs.tab', function () {
-        let target = $(this.hash).filter(':empty, [data-potts-load-failed]');
-
-        if (target.length > 0) {
-            target.removeAttr('data-potts-load-failed').attr('aria-busy', 'true').html(<?= json_encode(view('icons/spinner')) ?>);
-            target.children('.wt-icon-spinner')
-                .addClass('d-block text-center p-4')
-                .attr({role: 'status', 'aria-label': <?= json_encode(I18N::translate('Loading…')) ?>});
-
-            // Download immediately; insert the content when the tab is ready.
-            let shown = new Promise(resolve => $(this).one('shown.bs.tab', resolve));
-            Promise.all([webtrees.httpGet(this.dataset.wtHref).then(data => data.text()), shown])
-                .then(([data]) => target.html(data))
-                .catch(error => target.attr('data-potts-load-failed', 'true').text(error.message))
-                .finally(() => target.removeAttr('aria-busy'));
-        }
-    });
-
-    // If the URL contains a fragment, activate the corresponding tab.
-    // Use a prefix on the fragment to prevent scrolling to the element.
-    let target = window.location.hash.replace('tab-', '');
-    let tab = document.querySelector("#individual-tabs .nav-link[href='" + target + "']");
-
-    // Otherwise activate the first tab.
-    tab = tab ?? document.querySelector('#individual-tabs .nav-link');
-    tab?.click();
-
-    // If the user selects a tab, update the URL to reflect this.
-    $('#individual-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function (event) {
-        window.location.hash = 'tab-' + event.target.href.substring(event.target.href.indexOf('#') + 1);
-    });
+<?= str_replace('</script', '<\/script', (string) file_get_contents(__DIR__ . '/../js/individual-tabs.js')) ?>
 </script>
 <?php View::endpush() ?>

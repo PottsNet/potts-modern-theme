@@ -2623,6 +2623,47 @@
     }
   }
 
+  // Use webtrees' own quick-search route rather than guessing from arbitrary links.
+  // It identifies the current tree even with multiple trees or URL rewriting disabled.
+  function makeTreeTitleClickable(header) {
+    const title = header.querySelector('.wt-site-title');
+    const form = header.querySelector('form.wt-header-search-form[action]');
+    if (!title || !form || title.querySelector('a, button')) {
+      return;
+    }
+
+    let home;
+    try {
+      home = new URL(form.getAttribute('action'), window.location.href);
+      if (home.origin !== window.location.origin || !/^https?:$/.test(home.protocol)) {
+        return;
+      }
+      const route = home.searchParams.get('route');
+      const path = route === null ? home.pathname : route;
+      if (!/\/tree\/[^/]+\/search-quick\/?$/.test(path)) {
+        return;
+      }
+      const treePath = path.replace(/\/search-quick\/?$/, '');
+      home.hash = '';
+      home.search = '';
+      if (route === null) {
+        home.pathname = treePath;
+      } else {
+        home.searchParams.set('route', treePath);
+      }
+    } catch (error) {
+      return;
+    }
+
+    const link = document.createElement('a');
+    link.href = home.href;
+    while (title.firstChild) {
+      link.appendChild(title.firstChild);
+    }
+    title.appendChild(link);
+    title.classList.add('potts-tree-title-link');
+  }
+
   let mobileNavigation = null;
 
   function createMobileNavigation() {
@@ -2630,90 +2671,26 @@
       return mobileNavigation;
     }
 
-    const header = document.querySelector('.wt-header-wrapper, body > header, header[role="banner"], #header');
-    const genealogyMenu = document.querySelector('.wt-genealogy-menu');
-
-    if (!header || !genealogyMenu) {
+    const header = document.querySelector('.wt-header-wrapper');
+    const content = header && header.querySelector('.wt-header-content');
+    if (!content) {
       return null;
     }
+    makeTreeTitleClickable(header);
 
+    // Keep each complete webtrees navigation group intact. Moving the actual
+    // elements preserves localised labels, forms, event handlers and POST logout.
+    const search = content.querySelector(':scope > .wt-header-search');
+    const utility = content.querySelector(':scope > .wt-secondary-navigation');
+    const genealogy = content.querySelector(':scope > .wt-primary-navigation');
+    if (!genealogy) {
+      return null;
+    }
     const labels = window.PottsModernThemeLabels || {};
-    const searchInput = header.querySelector('input[type="search"], input[name="query"], input[name="q"]');
-    const searchForm = searchInput ? (searchInput.closest('form') || searchInput.parentElement) : null;
-    const signInCandidate = Array.from(document.querySelectorAll('a[href]')).find(function (link) {
-      const text = normalise(link.textContent || '').toLowerCase();
-      const href = (link.getAttribute('href') || '').toLowerCase();
-
-      return /^(?:sign in|log in|login|zaloguj się|zaloguj sie|iniciar sessão|iniciar sessao|entrar)$/.test(text) ||
-        (/(?:login|sign-in|signin)/.test(href) && !/(?:logout|sign-out|signout)/.test(href));
-    });
-    const signInAction = signInCandidate ? document.createElement('a') : null;
-    const signOutCandidate = Array.from(document.querySelectorAll('a[href], button, input[type="submit"]')).find(function (control) {
-      const text = normalise(control.textContent || control.value || '').toLowerCase();
-      const href = (control.getAttribute('href') || '').toLowerCase();
-
-      return /^(?:sign out|log out|logout|wyloguj się|wyloguj sie|terminar sessão|terminar sessao|sair)$/.test(text) ||
-        /(?:logout|sign-out|signout)/.test(href);
-    });
-    const accountControls = Array.from(header.querySelectorAll('a[href], button')).filter(function (control) {
-      const text = normalise(control.textContent || '').toLowerCase();
-      const identity = [
-        control.id || '',
-        control.className || '',
-        control.getAttribute('aria-label') || '',
-        control.getAttribute('title') || '',
-        control.getAttribute('href') || ''
-      ].join(' ').toLowerCase();
-
-      return /^(?:my page|my pages|mijn pagina|mijn pagina's|moje strony|minhas páginas|as minhas páginas|theme|thema|motyw|tema|language|taal|sprache|langue|idioma|lingua|língua|język|jezyk|sign out|log out|logout|uitloggen|abmelden|déconnexion|deconnexion|cerrar sesión|cerrar sesion|wyloguj się|wyloguj sie|terminar sessão|terminar sessao|sair)\b/.test(text) ||
-        /(?:language|locale|lang|logout|signout|sign-out)/.test(identity);
-    });
-    const historySelector = header.querySelector('.potts-history-global') || document.querySelector('.potts-history-global--in-header');
-    let accountRoots = accountControls.map(function (control) {
-      return control.closest('li, form') || control;
-    });
-
-    if (historySelector) {
-      accountRoots.push(historySelector.closest('li, .nav-item') || historySelector);
-    }
-
-    accountRoots = accountRoots.filter(function (root, index, roots) {
-      return root && roots.indexOf(root) === index;
-    });
-    let signOutAction = null;
-    let genealogyRoot = genealogyMenu.closest('nav') || genealogyMenu;
-
-    if (signInAction) {
-      signInAction.className = 'potts-mobile-menu-sign-in';
-      signInAction.href = signInCandidate.href;
-      signInAction.textContent = labels.signIn || 'Sign in';
-      signInCandidate.classList.add('potts-mobile-menu-auth-original');
-    }
-
-    if (signOutCandidate) {
-      if (accountRoots.some(function (root) { return root.contains(signOutCandidate); })) {
-        signOutCandidate.classList.add('potts-mobile-menu-sign-out');
-      } else if (signOutCandidate.matches('a[href]')) {
-        signOutAction = document.createElement('a');
-        signOutAction.className = 'potts-mobile-menu-sign-out';
-        signOutAction.href = signOutCandidate.href;
-        signOutAction.textContent = labels.signOut || 'Sign out';
-        signOutCandidate.classList.add('potts-mobile-menu-auth-original');
-      }
-    }
-    const signOutItem = signOutAction ? document.createElement('li') : null;
-
-    if (signOutItem) {
-      signOutItem.append(signOutAction);
-    }
-
-    if (genealogyRoot === header || header.contains(genealogyRoot)) {
-      genealogyRoot = genealogyMenu;
-    }
-
     const layer = document.createElement('div');
     layer.className = 'potts-mobile-menu-layer';
     layer.hidden = true;
+    layer.inert = true;
 
     const backdrop = document.createElement('button');
     backdrop.type = 'button';
@@ -2744,20 +2721,21 @@
     const drawerBody = document.createElement('div');
     drawerBody.className = 'potts-mobile-menu-body';
 
-    const navigationSection = document.createElement('section');
-    navigationSection.className = 'potts-mobile-menu-section potts-mobile-menu-primary';
-    const navigationHeading = document.createElement('h2');
-    navigationHeading.textContent = labels.explore || 'Explore';
-    navigationSection.append(navigationHeading);
+    function section(className, heading) {
+      const container = document.createElement('section');
+      container.className = 'potts-mobile-menu-section ' + className;
+      const label = document.createElement('h2');
+      label.textContent = heading;
+      container.append(label);
+      drawerBody.append(container);
+      return container;
+    }
 
-    const utilitySection = document.createElement('section');
-    utilitySection.className = 'potts-mobile-menu-section potts-mobile-menu-utility';
-    const utilityHeading = document.createElement('h2');
-    utilityHeading.textContent = labels.accountSettings || 'Account and settings';
-    utilitySection.append(utilityHeading);
-    const accountMenu = document.createElement('ul');
-    accountMenu.className = 'potts-mobile-account-menu';
-    utilitySection.append(accountMenu);
+    const searchSection = document.createElement('div');
+    searchSection.className = 'potts-mobile-menu-search-host';
+    if (search) drawerBody.append(searchSection);
+    const utilitySection = utility ? section('potts-mobile-menu-utility', labels.accountSettings || 'Account and settings') : null;
+    const navigationSection = section('potts-mobile-menu-primary', labels.explore || 'Explore');
 
     drawerHeader.append(title, closeButton);
     drawer.append(drawerHeader, drawerBody);
@@ -2773,58 +2751,24 @@
     toggle.innerHTML = '<span aria-hidden="true"></span>';
     header.append(toggle);
 
-    const movable = [searchForm, genealogyRoot].concat(accountRoots).filter(function (node, index, nodes) {
-      return node && nodes.indexOf(node) === index;
-    });
-    const positions = movable.map(function (node) {
-      const marker = document.createComment('potts-mobile-menu-position');
-      node.parentNode.insertBefore(marker, node);
-      return { node: node, marker: marker };
-    });
-    const mediaQuery = window.matchMedia('(max-width: 767.98px)');
+    const positions = [[search, searchSection], [utility, utilitySection], [genealogy, navigationSection]]
+      .filter(function (pair) { return pair[0]; })
+      .map(function (pair) {
+        const marker = document.createComment('potts-mobile-menu-position');
+        pair[0].parentNode.insertBefore(marker, pair[0]);
+        return { node: pair[0], target: pair[1], marker: marker };
+      });
+    const mediaQuery = window.matchMedia('(max-width: 1199.98px)');
     let closeTimer = 0;
+    let open = false;
     let previouslyFocused = null;
 
     function moveIntoDrawer() {
-      if (searchForm) {
-        searchForm.classList.add('potts-mobile-menu-search');
-        drawerBody.append(searchForm);
-      }
-      if (signInAction) {
-        drawerBody.append(signInAction);
-      }
-      accountRoots.forEach(function (root) {
-        accountMenu.append(root);
-      });
-      if (signOutItem) {
-        accountMenu.append(signOutItem);
-      }
-      if (accountRoots.length > 0 || signOutAction) {
-        drawerBody.append(utilitySection);
-      }
-      navigationSection.append(genealogyRoot);
-      drawerBody.append(navigationSection);
-      positions.forEach(function (position) {
-        let parent = position.marker.parentElement;
-        while (parent && parent !== header) {
-          const children = Array.from(parent.children);
-          if (children.length === 0 || children.every(function (child) {
-            return child.classList.contains('potts-mobile-menu-vacant');
-          })) {
-            parent.classList.add('potts-mobile-menu-vacant');
-            parent = parent.parentElement;
-          } else {
-            break;
-          }
-        }
-      });
+      positions.forEach(function (position) { position.target.append(position.node); });
       document.body.classList.add('potts-mobile-navigation-ready');
     }
 
     function restoreDesktopNavigation() {
-      document.querySelectorAll('.potts-mobile-menu-vacant').forEach(function (element) {
-        element.classList.remove('potts-mobile-menu-vacant');
-      });
       positions.forEach(function (position) {
         if (position.marker.parentNode) {
           position.marker.parentNode.insertBefore(position.node, position.marker.nextSibling);
@@ -2833,53 +2777,67 @@
       document.body.classList.remove('potts-mobile-navigation-ready');
     }
 
-    function closeMenu(restoreFocus) {
+    function closeMenu(restoreFocus, immediate) {
       window.clearTimeout(closeTimer);
+      const wasOpen = open;
+      open = false;
       layer.classList.remove('is-open');
       toggle.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('potts-mobile-menu-open');
-
-      closeTimer = window.setTimeout(function () {
-        if (!layer.classList.contains('is-open')) {
-          layer.hidden = true;
-        }
-      }, 220);
-
-      if (restoreFocus !== false && previouslyFocused instanceof HTMLElement) {
+      if (wasOpen && restoreFocus !== false && previouslyFocused instanceof HTMLElement &&
+          previouslyFocused.isConnected && previouslyFocused.getClientRects().length) {
         previouslyFocused.focus();
+      }
+      layer.inert = true;
+      if (immediate || !wasOpen) {
+        layer.hidden = true;
+      } else {
+        closeTimer = window.setTimeout(function () {
+          if (!open) layer.hidden = true;
+        }, 220);
       }
     }
 
     function openMenu() {
+      if (!mediaQuery.matches) return;
       window.clearTimeout(closeTimer);
       previouslyFocused = document.activeElement;
+      open = true;
       layer.hidden = false;
-      window.requestAnimationFrame(function () {
-        layer.classList.add('is-open');
-        toggle.classList.add('is-open');
-        toggle.setAttribute('aria-expanded', 'true');
-        document.body.classList.add('potts-mobile-menu-open');
-        closeButton.focus();
-      });
+      layer.inert = false;
+      layer.classList.add('is-open');
+      toggle.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('potts-mobile-menu-open');
+      closeButton.focus();
     }
 
-    function updateMode(event) {
-      const mobile = event ? event.matches : mediaQuery.matches;
-      closeMenu(false);
-      if (mobile) {
+    function updateMode() {
+      const active = document.activeElement;
+      const focusWasInDrawer = drawer.contains(active);
+      closeMenu(false, true);
+      if (mediaQuery.matches) {
         moveIntoDrawer();
+        if (positions.some(function (position) { return position.node.contains(active); })) {
+          toggle.focus();
+        }
       } else {
         restoreDesktopNavigation();
+        if (focusWasInDrawer) {
+          if (positions.some(function (position) { return position.node.contains(active); })) {
+            active.focus();
+          } else {
+            const brand = header.querySelector('.wt-site-title a, .wt-secondary-navigation a, .wt-primary-navigation a');
+            if (brand) brand.focus();
+          }
+        }
       }
     }
 
     toggle.addEventListener('click', function () {
-      if (layer.classList.contains('is-open')) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
+      if (open) closeMenu();
+      else openMenu();
     });
     closeButton.addEventListener('click', function () { closeMenu(); });
     backdrop.addEventListener('click', function () { closeMenu(); });
@@ -2897,14 +2855,10 @@
         closeMenu();
         return;
       }
-      if (event.key !== 'Tab') {
-        return;
-      }
+      if (event.key !== 'Tab') return;
       const focusable = Array.from(drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
-        .filter(function (element) { return element.offsetParent !== null; });
-      if (focusable.length === 0) {
-        return;
-      }
+        .filter(function (element) { return element.tabIndex >= 0 && element.getClientRects().length > 0; });
+      if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -2921,7 +2875,6 @@
     } else {
       mediaQuery.addListener(updateMode);
     }
-
     mobileNavigation = { update: updateMode, close: closeMenu };
     updateMode();
     return mobileNavigation;
@@ -4223,6 +4176,15 @@
       field.style.setProperty('box-sizing', 'border-box', 'important');
       field.style.setProperty('text-align', 'left', 'important');
 
+      // The webtrees edit form already lays out Tom Select within an input group.
+      // Generic search-page inline minimum widths would force its dropdown beyond the viewport.
+      if (field.closest('form.wt-page-content.potts-edit-form .ts-wrapper')) {
+        field.style.removeProperty('width');
+        field.style.removeProperty('min-width');
+        field.style.removeProperty('max-width');
+        return;
+      }
+
       const cell = field.closest('td.optionbox, td.value, .wt-page-options-value, .potts-legacy-form-value');
       const container = field.closest('.select2-container, .select2-drop, .select2-dropdown, .ts-wrapper, .twitter-typeahead, .input-group') || cell || field.parentElement;
       const reference = cell || container;
@@ -4246,6 +4208,11 @@
 
       container.classList.add('potts-modern-wide-autocomplete');
       container.style.setProperty('text-align', 'left', 'important');
+      if (container.matches('.ts-dropdown') && container.closest('form.wt-page-content.potts-edit-form')) {
+        container.style.removeProperty('min-width');
+        container.style.removeProperty('max-width');
+        return;
+      }
       container.style.setProperty('max-width', 'calc(100vw - 2rem)', 'important');
 
       if (container.matches('.select2-dropdown, .select2-container--open, .select2-drop, .select2-drop-active, .tt-menu, .ui-autocomplete, .ts-dropdown')) {
@@ -4323,30 +4290,49 @@
       enhanceFamilyPopovers();
     });
 
-    // Refresh after AJAX inserts tab content. Observe only direct children
-    // to ignore nested DOM changes made by the theme.
-    const tabPanes = document.querySelectorAll('#individual-tabs > .tab-content > .tab-pane');
-    if (tabPanes.length) {
-      const observer = new MutationObserver(function (mutations) {
-        mutations.forEach(function (mutation) {
-          const pane = mutation.target;
-          if (!Array.from(mutation.addedNodes).some(node => node instanceof Element && !node.matches('.wt-icon-spinner'))) {
-            return;
-          }
-
-          const factsRoot = getFactsRoot();
-          if (factsRoot && pane.contains(factsRoot)) {
-            window.requestAnimationFrame(function enhanceLoadedFacts() {
+    // On individual pages, respond to newly inserted AJAX tab payloads rather than
+    // doing expensive full-page scans during every accordion animation. Preserve
+    // the prior refresh events on other page types.
+    if (isIndividualPage()) {
+      const tabPanes = document.querySelectorAll('#individual-tabs > .tab-content > .tab-pane');
+      const pendingPanes = new Set();
+      let paneRefreshPending = false;
+      if (tabPanes.length) {
+        const observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (mutation) {
+            if (mutation.target.querySelector(':scope > .potts-tab-load-status')) return;
+            if (Array.from(mutation.addedNodes).some(node => node instanceof Element && !node.matches('.wt-icon-spinner'))) {
+              pendingPanes.add(mutation.target);
+            }
+          });
+          if (!pendingPanes.size || paneRefreshPending) return;
+          paneRefreshPending = true;
+          window.requestAnimationFrame(function () {
+            paneRefreshPending = false;
+            const panes = Array.from(pendingPanes);
+            pendingPanes.clear();
+            const factsRoot = getFactsRoot();
+            if (factsRoot && panes.some(pane => pane.contains(factsRoot))) {
               cleanIncorrectFactEnhancements();
               enhanceIndividualFacts();
+            }
+            panes.forEach(function (pane) {
+              replaceDefaultSilhouettes(pane);
+              enhanceRelationshipLinks(pane);
             });
-          } else {
-            replaceDefaultSilhouettes(pane);
-            enhanceRelationshipLinks(pane);
-          }
+          });
         });
+        tabPanes.forEach(pane => observer.observe(pane, {childList: true}));
+      }
+    } else {
+      document.addEventListener('click', function (event) {
+        const target = event.target instanceof Element ? event.target : null;
+        if (target && target.closest('[data-bs-toggle="tab"], [role="tab"], .nav-tabs a, .wt-tabs a, [data-bs-toggle="collapse"], .accordion-button')) {
+          [80, 350].forEach(function (delay) { window.setTimeout(scheduleEnhancements, delay); });
+        }
       });
-      tabPanes.forEach(pane => observer.observe(pane, { childList: true }));
+      document.addEventListener('shown.bs.tab', scheduleEnhancements, true);
+      document.addEventListener('shown.bs.collapse', scheduleEnhancements, true);
     }
 
     document.addEventListener('shown.bs.modal', scheduleEnhancements, true);

@@ -8779,33 +8779,32 @@ img.potts-modern-chart-silhouette {
   display: none;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1199.98px) {
   body.potts-mobile-menu-open {
     overflow: hidden !important;
     overscroll-behavior: none;
   }
 
-  .potts-site-shell {
+  body.potts-mobile-navigation-ready .potts-site-shell {
     position: relative !important;
     min-height: 4.25rem !important;
     padding-right: 4.75rem !important;
   }
 
-  .potts-site-shell .potts-site-brand {
+  body.potts-mobile-navigation-ready .potts-site-shell .potts-site-brand {
     max-width: calc(100vw - 6rem) !important;
     margin: 0 !important;
     font-size: clamp(1.35rem, 6.5vw, 1.8rem) !important;
     line-height: 1.15 !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
   }
 
   .potts-site-shell .potts-mobile-menu-vacant {
     display: none !important;
   }
 
-  .potts-mobile-menu-toggle {
+  body.potts-mobile-navigation-ready .potts-mobile-menu-toggle {
     position: absolute !important;
     z-index: 1040 !important;
     top: 50% !important;
@@ -9128,13 +9127,85 @@ img.potts-modern-chart-silhouette {
   }
 }
 
-@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 1199.98px) and (prefers-reduced-motion: reduce) {
   .potts-mobile-menu-drawer,
   .potts-mobile-menu-backdrop,
   .potts-mobile-menu-toggle > span,
   .potts-mobile-menu-toggle > span::before,
   .potts-mobile-menu-toggle > span::after {
     transition: none !important;
+  }
+}
+
+
+.wt-site-title.potts-tree-title-link > a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.wt-site-title.potts-tree-title-link > a:hover,
+.wt-site-title.potts-tree-title-link > a:focus-visible {
+  text-decoration: underline !important;
+  text-underline-offset: .18em;
+}
+
+@media (max-width: 1199.98px) {
+  body.potts-mobile-navigation-ready .wt-header-wrapper {
+    overflow: visible !important;
+  }
+  body.potts-mobile-navigation-ready .wt-header-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    margin: 0 !important;
+    align-items: center !important;
+  }
+  body.potts-mobile-navigation-ready .wt-header-content > .wt-accessibility-links {
+    position: absolute !important;
+  }
+  body.potts-mobile-navigation-ready .wt-header-content > .wt-site-logo {
+    display: none !important;
+  }
+  body.potts-mobile-navigation-ready .wt-header-content > .wt-site-title {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: .5rem .25rem !important;
+  }
+  .potts-mobile-menu-search-host .wt-header-search,
+  .potts-mobile-menu-search-host .wt-header-search-form,
+  .potts-mobile-menu-search-host .input-group {
+    display: flex !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .potts-mobile-menu-search-host .wt-header-search {
+    margin-bottom: 1rem !important;
+  }
+  .potts-mobile-menu-search-host input {
+    min-width: 0 !important;
+    min-height: 3rem !important;
+  }
+  .potts-mobile-menu-utility .wt-secondary-navigation {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .potts-mobile-menu-primary .dropdown-menu:not(.show),
+  .potts-mobile-menu-utility .dropdown-menu:not(.show) {
+    display: none !important;
+  }
+  .potts-mobile-menu-primary .dropdown-menu.show,
+  .potts-mobile-menu-utility .dropdown-menu.show {
+    display: block !important;
+  }
+  .potts-mobile-menu-utility .menu-login > a {
+    background: var(--potts-blue-dark) !important;
+    color: #fff !important;
   }
 }
 
@@ -13254,4 +13325,24 @@ body:has(.wt-individual-page) .wt-tab-facts .potts-top-level-fact-row:has(
   max-height: min(18rem, 55vh) !important;
   overflow-y: auto !important;
   overscroll-behavior: contain;
+}
+
+/* GitHub issue #51: an open Tom Select result list extends beyond the
+   rounded edit form. Keep normal card clipping when the selector is closed,
+   but allow the live dropdown to paint over the form's bottom edge. */
+body.potts-edit-page form.wt-page-content.potts-edit-form:has(.ts-wrapper.dropdown-active) {
+  overflow: visible !important;
+}
+
+body.potts-edit-page form.wt-page-content.potts-edit-form .ts-wrapper.dropdown-active > .ts-dropdown {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+body.potts-edit-page form.wt-page-content.potts-edit-form :is(.ts-control input, .ts-dropdown input.dropdown-input) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+body.potts-edit-page form.wt-page-content.potts-edit-form .ts-dropdown input.dropdown-input {
+  width: 100% !important;
 }
