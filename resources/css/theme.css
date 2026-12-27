@@ -13346,3 +13346,14 @@ body.potts-edit-page form.wt-page-content.potts-edit-form :is(.ts-control input,
 body.potts-edit-page form.wt-page-content.potts-edit-form .ts-dropdown input.dropdown-input {
   width: 100% !important;
 }
+
+/* GitHub issue #47: webtrees marks each spouse-family link with <strong>.
+   Keep regular chart, spouse and child links at normal weight, while retaining
+   the core's semantic emphasis and translations for the family headings. */
+.wt-chart-box .wt-chart-box-links-dropdown > a.dropdown-item {
+  font-weight: 400 !important;
+}
+
+.wt-chart-box .wt-chart-box-links-dropdown > a.dropdown-item > strong {
+  font-weight: 750 !important;
+}
