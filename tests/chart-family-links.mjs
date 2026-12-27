@@ -12,14 +12,17 @@ const styles=await Promise.all([
 const vendor=await readFile(core+'/public/js/vendor.min.js','utf8');
 const browser=await chromium.launch({headless:true});
 try {
-  for(const [width,lang,dir,title] of [
-    [390,'en','ltr','Family with spouse'],
-    [1280,'de','ltr','Familie mit Partner'],
-    [768,'ar','rtl','العائلة مع الزوج']
+  for(const [width,lang,dir,title,navigationWeight] of [
+    [390,'en','ltr','Family with spouse','600'],
+    [1280,'de','ltr','Familie mit Partner','700'],
+    [768,'ar','rtl','العائلة مع الزوج','800']
   ]){
     const page=await browser.newPage({viewport:{width,height:900}});
     await page.setContent(`<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body class="wt-global wt-theme-_potts_modern_theme_ potts-chart-page"><main><div class="wt-chart-box wt-chart-box-m overflow-hidden" data-wt-chart-xref="I1" data-tree="Example"><div class="wt-chart-box-extra d-print-none float-end ms-1"><div class="dropdown position-static wt-chart-box-links"><a class="wt-chart-box-icon" href="#" role="button" id="chart-box-menu-example" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Links">Links</a><div class="dropdown-menu dropdown-menu-end wt-chart-box-dropdown wt-chart-box-links-dropdown" style="position: inherit" aria-labelledby="#chart-box-menu-example"><a class="dropdown-item p-1" href="/tree/Example/pedigree/I1">Pedigree</a><a class="dropdown-item p-1" href="/tree/Example/family/F1"><strong>${title}</strong></a><a class="dropdown-item p-1" href="/tree/Example/individual/I2"><span class="NAME">Example Spouse</span></a><a class="dropdown-item p-1" href="/tree/Example/individual/I3">Example Child</a><a class="dropdown-item p-1" href="/tree/Example/family/F2"><strong>${title}</strong></a></div></div></div><div class="wt-chart-box-name"><a href="/tree/Example/individual/I1">Example Person</a></div></div></main></body></html>`);
     for(const content of styles) await page.addStyleTag({content});
+    // settingsStyle() also applies administrator-selected weights inline.
+    // Load those rules last, as on the real site.
+    await page.addStyleTag({content:`:root{--potts-weight-navigation:${navigationWeight};--potts-weight-emphasis:700;}html body :is(.wt-genealogy-menu,.wt-user-menu,.potts-nav-feature-link,.potts-submenu-item,.nav-link,.dropdown-item,.potts-nav-label,.potts-submenu-label){font-weight:var(--potts-weight-navigation)!important;}html body :is(strong,b,.fw-bold){font-weight:var(--potts-weight-emphasis)!important;}`});
     await page.addScriptTag({content:vendor});
     await page.getByRole('button',{name:'Links'}).click();
     const menu=page.locator('.wt-chart-box-links-dropdown');
