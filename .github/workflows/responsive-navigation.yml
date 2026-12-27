@@ -1,0 +1,34 @@
+name: Responsive navigation regression
+on:
+  pull_request:
+    paths:
+      - 'resources/js/**'
+      - 'resources/css/**'
+      - 'tests/responsive-navigation.mjs'
+      - '.github/workflows/responsive-navigation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download webtrees 2.2.7
+        run: |
+          curl --fail --location --retry 3 https://github.com/fisharebest/webtrees/releases/download/2.2.7/webtrees-2.2.7.zip -o /tmp/webtrees.zip
+          unzip -q /tmp/webtrees.zip -d /tmp
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Check scripts
+        run: |
+          node --check resources/js/theme.js
+          node --check resources/js/alpha9-fixes.js
+      - name: Test desktop, tablet, phone, guests and administrators
+        run: node tests/responsive-navigation.mjs
