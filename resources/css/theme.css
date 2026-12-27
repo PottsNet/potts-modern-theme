@@ -13250,7 +13250,10 @@ body.potts-edit-page form.wt-page-content.potts-edit-form .ts-wrapper.dropdown-a
   max-width: 100% !important;
 }
 
-body.potts-edit-page form.wt-page-content.potts-edit-form .ts-dropdown input.dropdown-input {
+body.potts-edit-page form.wt-page-content.potts-edit-form :is(.ts-control input, .ts-dropdown input.dropdown-input) {
   min-width: 0 !important;
+  max-width: 100% !important;
+}
+body.potts-edit-page form.wt-page-content.potts-edit-form .ts-dropdown input.dropdown-input {
   width: 100% !important;
 }
