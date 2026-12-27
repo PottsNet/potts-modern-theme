@@ -66,6 +66,10 @@ Replace the existing `potts_modern_theme` folder with the new one. Saved prefere
 
 Keep the previous version until testing is complete. To roll back, restore the previous folder or select another theme. If the web interface is unavailable, rename the folder to `potts_modern_theme.disable`.
 
+## Per-tree colour presets
+
+In the Potts Modern settings page, the global colour preset remains the default for all trees. In **Colour presets by family tree**, administrators can select a different existing preset for each tree and save the overrides separately. Choose **Use global colour preset** to remove an override. Global settings and their restore-defaults action do not change the tree-specific choices. Pages without a routed family tree continue to use the global appearance.
+
 ## Translations
 
 The master template is `resources/lang/messages.pot`. Starter catalogues are included for:

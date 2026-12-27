@@ -7,6 +7,8 @@ on:
       - 'tests/responsive-navigation.mjs'
       - 'tests/media-dropdown.mjs'
       - 'tests/chart-family-links.mjs'
+      - 'tests/tree-palettes.php'
+      - 'tests/tree-palettes.mjs'
       - 'tests/ux-regression.mjs'
       - 'tests/render-datatables.php'
       - 'resources/views/**'
@@ -46,8 +48,13 @@ jobs:
       - name: Validate PHP views and DataTables attributes
         run: |
           php -l PottsModernTheme.php
+          php -l resources/views/admin/settings.phtml
           php -l resources/views/individual-page-tabs.phtml
           php -l resources/views/lists/datatables-attributes.phtml
           php tests/render-datatables.php
+      - name: Test per-tree palette inheritance and CSS
+        run: |
+          php tests/tree-palettes.php
+          node tests/tree-palettes.mjs
       - name: Test tab loading, individual page facts and pagination
         run: node tests/ux-regression.mjs
