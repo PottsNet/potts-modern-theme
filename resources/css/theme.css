@@ -13237,3 +13237,23 @@ body:has(.wt-individual-page) .wt-tab-facts .potts-top-level-fact-row:has(
   overflow-y: auto !important;
   overscroll-behavior: contain;
 }
+
+/* GitHub issue #51: an open Tom Select result list extends beyond the
+   rounded edit form. Keep normal card clipping when the selector is closed,
+   but allow the live dropdown to paint over the form's bottom edge. */
+body.potts-edit-page form.wt-page-content.potts-edit-form:has(.ts-wrapper.dropdown-active) {
+  overflow: visible !important;
+}
+
+body.potts-edit-page form.wt-page-content.potts-edit-form .ts-wrapper.dropdown-active > .ts-dropdown {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+body.potts-edit-page form.wt-page-content.potts-edit-form :is(.ts-control input, .ts-dropdown input.dropdown-input) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+body.potts-edit-page form.wt-page-content.potts-edit-form .ts-dropdown input.dropdown-input {
+  width: 100% !important;
+}

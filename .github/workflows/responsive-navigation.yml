@@ -5,6 +5,7 @@ on:
       - 'resources/js/**'
       - 'resources/css/**'
       - 'tests/responsive-navigation.mjs'
+      - 'tests/media-dropdown.mjs'
       - '.github/workflows/responsive-navigation.yml'
   workflow_dispatch:
 permissions:
@@ -32,3 +33,5 @@ jobs:
           node --check resources/js/alpha9-fixes.js
       - name: Test desktop, tablet, phone, guests and administrators
         run: node tests/responsive-navigation.mjs
+      - name: Test existing-media selector clipping
+        run: node tests/media-dropdown.mjs

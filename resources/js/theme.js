@@ -4140,6 +4140,15 @@
       field.style.setProperty('box-sizing', 'border-box', 'important');
       field.style.setProperty('text-align', 'left', 'important');
 
+      // The webtrees edit form already lays out Tom Select within an input group.
+      // Generic search-page inline minimum widths would force its dropdown beyond the viewport.
+      if (field.closest('form.wt-page-content.potts-edit-form .ts-wrapper')) {
+        field.style.removeProperty('width');
+        field.style.removeProperty('min-width');
+        field.style.removeProperty('max-width');
+        return;
+      }
+
       const cell = field.closest('td.optionbox, td.value, .wt-page-options-value, .potts-legacy-form-value');
       const container = field.closest('.select2-container, .select2-drop, .select2-dropdown, .ts-wrapper, .twitter-typeahead, .input-group') || cell || field.parentElement;
       const reference = cell || container;
@@ -4163,6 +4172,11 @@
 
       container.classList.add('potts-modern-wide-autocomplete');
       container.style.setProperty('text-align', 'left', 'important');
+      if (container.matches('.ts-dropdown') && container.closest('form.wt-page-content.potts-edit-form')) {
+        container.style.removeProperty('min-width');
+        container.style.removeProperty('max-width');
+        return;
+      }
       container.style.setProperty('max-width', 'calc(100vw - 2rem)', 'important');
 
       if (container.matches('.select2-dropdown, .select2-container--open, .select2-drop, .select2-drop-active, .tt-menu, .ui-autocomplete, .ts-dropdown')) {
