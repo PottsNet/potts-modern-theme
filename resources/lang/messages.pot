@@ -678,3 +678,11 @@ msgstr ""
 #: resources/views/individual-page-tabs.phtml:56
 msgid "Choose a section below to explore this person’s story, family, records, photographs and research."
 msgstr ""
+
+#: resources/views/individual-page-tabs.phtml
+msgid "Unable to load the content."
+msgstr ""
+
+#: resources/views/individual-page-tabs.phtml
+msgid "Retry"
+msgstr ""

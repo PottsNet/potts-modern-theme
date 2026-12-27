@@ -6,6 +6,10 @@ on:
       - 'resources/css/**'
       - 'tests/responsive-navigation.mjs'
       - 'tests/media-dropdown.mjs'
+      - 'tests/ux-regression.mjs'
+      - 'tests/render-datatables.php'
+      - 'resources/views/**'
+      - 'PottsModernTheme.php'
       - '.github/workflows/responsive-navigation.yml'
   workflow_dispatch:
 permissions:
@@ -31,7 +35,16 @@ jobs:
         run: |
           node --check resources/js/theme.js
           node --check resources/js/alpha9-fixes.js
+          node --check resources/js/individual-tabs.js
       - name: Test desktop, tablet, phone, guests and administrators
         run: node tests/responsive-navigation.mjs
       - name: Test existing-media selector clipping
         run: node tests/media-dropdown.mjs
+      - name: Validate PHP views and DataTables attributes
+        run: |
+          php -l PottsModernTheme.php
+          php -l resources/views/individual-page-tabs.phtml
+          php -l resources/views/lists/datatables-attributes.phtml
+          php tests/render-datatables.php
+      - name: Test tab loading, individual page facts and pagination
+        run: node tests/ux-regression.mjs
