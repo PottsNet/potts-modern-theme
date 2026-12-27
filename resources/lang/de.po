@@ -641,7 +641,7 @@ msgstr "Schriftstärke"
 
 #: resources/views/admin/settings.phtml:249
 msgid "Use the refreshed line icons in Charts, Lists, Calendar and other dropdown menus."
-msgstr "Verwendet die überarbeiteten Liniensymbole in Diagrammen, Listen, Kalender und anderen Dropdown-Menüs.Verwendet die überarbeiteten Liniensymbole in Diagrammen, Listen, Kalender und anderen Dropdown-Menüs."
+msgstr "Verwendet die überarbeiteten Liniensymbole in Diagrammen, Listen, Kalender und anderen Dropdown-Menüs."
 
 #: resources/views/admin/settings.phtml:230
 msgid "Welcome heading"
