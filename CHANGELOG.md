@@ -1,3 +1,9 @@
+## [1.4.0-alpha.12] - 2026-12-27
+
+- Added optional colour presets per family tree, with global inheritance and separate administrator controls (#39).
+- Distinguished spouse-family links from other chart menu links (#47).
+- Added PHP and browser regression coverage for both features.
+
 ## [1.4.0-alpha.11] - 2026-12-27
 
 - Fixed phone and tablet navigation and the current-tree title link (#48, #49).
