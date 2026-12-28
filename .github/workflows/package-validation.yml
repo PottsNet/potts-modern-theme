@@ -1,0 +1,33 @@
+name: Validate installation ZIP
+on:
+  pull_request:
+    paths:
+      - 'composer.json'
+      - 'module.php'
+      - 'PottsModernTheme.php'
+      - 'resources/**'
+      - 'scripts/build-installation-zip.sh'
+      - 'RELEASE_NOTES_*.md'
+      - '.github/workflows/publish-*.yml'
+      - '.github/workflows/package-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify installation ZIP
+        run: |
+          set -euo pipefail
+          version="$(sed -n "s/.*private const CUSTOM_VERSION = '\([^']*\)';.*/\1/p" PottsModernTheme.php)"
+          # A release note is required for packaging a release candidate.
+          bash scripts/build-installation-zip.sh "$version"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-theme-package
+          path: |
+            potts_modern_theme-*.zip
+            potts_modern_theme-*-SHA256SUMS.txt
+          if-no-files-found: error
