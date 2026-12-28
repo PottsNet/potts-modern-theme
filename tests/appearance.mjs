@@ -64,6 +64,7 @@ try{
   assert.equal(await select.inputValue(),'light','existing light appearance remains default');
   assert.equal(await page.locator('html').getAttribute('data-bs-theme'),'light');
   const light=await colors(page,'#name');
+  await contrast(page,'.potts-appearance-control label');
   await page.screenshot({path:'/tmp/potts-appearance-light.png',fullPage:true});
   await select.selectOption('dark');
   assert.equal(await page.locator('html').getAttribute('data-bs-theme'),'dark');
@@ -72,7 +73,7 @@ try{
   assert.ok(luminance(dark.bg)<.12,'dark form surface');
   assert.ok(luminance(light.bg)>.45,'light form surface');
   await page.screenshot({path:'/tmp/potts-appearance-dark.png',fullPage:true});
-  for(const sel of ['#name','#search','#summary','#link','#cell','#chart a']) await contrast(page,sel);
+  for(const sel of ['.potts-appearance-control label','#name','#search','#summary','#link','#cell','#chart a']) await contrast(page,sel);
   await page.getByRole('button',{name:'Actions'}).click();
   await page.locator('#action').waitFor({state:'visible'});
   await contrast(page,'#action');
