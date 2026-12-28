@@ -1,4 +1,12 @@
-## [1.4.0-alpha.13] - Unreleased
+## [1.4.0-alpha.14] - Unreleased
+
+- Included the missing per-tree colour palette settings, built-in welcome text and other missing translation keys (#68).
+- Added Dutch translations for the new entries while retaining TheDutchJewel’s existing catalogue.
+- Preserved webtrees’ original fact label case in individual pages, including Dutch sentences and mixed-case acronyms (#69).
+- Kept customised and blank welcome messages unchanged and localised only the built-in default.
+- Added PHP and browser regression coverage for webtrees 2.2.7 and 2.2.8.
+
+## [1.4.0-alpha.13] - 2026-12-28
 
 - Added experimental visitor Light, Dark and System preference without changing administrator colour presets (#46).
 - Adapted existing theme colour declarations and added contrast, persistence and navigation regression tests.
