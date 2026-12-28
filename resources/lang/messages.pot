@@ -686,3 +686,44 @@ msgstr ""
 #: resources/views/individual-page-tabs.phtml
 msgid "Retry"
 msgstr ""
+
+#: PottsModernTheme.php
+msgid "Dark"
+msgstr ""
+
+#: PottsModernTheme.php
+msgid "System"
+msgstr ""
+
+#: resources/views/individual-page.phtml
+#, php-format
+msgid "Partner: %s."
+msgstr ""
+
+#: resources/views/individual-page-tabs.phtml
+msgid "Loading…"
+msgstr ""
+
+#: resources/views/admin/settings.phtml
+msgid "Restore global Potts Modern settings to their defaults?"
+msgstr ""
+
+#: resources/views/admin/settings.phtml
+msgid "Colour presets by family tree"
+msgstr ""
+
+#: resources/views/admin/settings.phtml
+msgid "Choose an optional colour preset for each tree. Trees without a preset use the global colour scheme. These settings are saved separately."
+msgstr ""
+
+#: resources/views/admin/settings.phtml
+msgid "Use global colour preset"
+msgstr ""
+
+#: resources/views/admin/settings.phtml
+msgid "Save tree colour presets"
+msgstr ""
+
+#: PottsModernTheme.php
+msgid "Discover the people, places and stories that shaped our family."
+msgstr ""

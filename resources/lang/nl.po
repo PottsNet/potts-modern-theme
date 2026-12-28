@@ -726,3 +726,44 @@ msgstr "Kan de inhoud niet laden."
 #: resources/views/individual-page-tabs.phtml
 msgid "Retry"
 msgstr "Opnieuw proberen"
+
+#: PottsModernTheme.php
+msgid "Dark"
+msgstr "Donker"
+
+#: PottsModernTheme.php
+msgid "System"
+msgstr "Systeem"
+
+#: resources/views/individual-page.phtml
+#, php-format
+msgid "Partner: %s."
+msgstr "Partner: %s."
+
+#: resources/views/individual-page-tabs.phtml
+msgid "Loading…"
+msgstr "Laden…"
+
+#: resources/views/admin/settings.phtml
+msgid "Restore global Potts Modern settings to their defaults?"
+msgstr "De algemene instellingen van Potts Modern terugzetten naar de standaardinstellingen?"
+
+#: resources/views/admin/settings.phtml
+msgid "Colour presets by family tree"
+msgstr "Kleurenschema’s per stamboom"
+
+#: resources/views/admin/settings.phtml
+msgid "Choose an optional colour preset for each tree. Trees without a preset use the global colour scheme. These settings are saved separately."
+msgstr "Kies optioneel een kleurenschema voor elke stamboom. Stambomen zonder eigen kleurenschema gebruiken het algemene kleurenschema. Deze instellingen worden afzonderlijk opgeslagen."
+
+#: resources/views/admin/settings.phtml
+msgid "Use global colour preset"
+msgstr "Algemeen kleurenschema gebruiken"
+
+#: resources/views/admin/settings.phtml
+msgid "Save tree colour presets"
+msgstr "Kleurenschema’s per stamboom opslaan"
+
+#: PottsModernTheme.php
+msgid "Discover the people, places and stories that shaped our family."
+msgstr "Ontdek de mensen, plaatsen en verhalen die onze familie hebben gevormd."

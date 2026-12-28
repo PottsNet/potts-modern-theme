@@ -125,7 +125,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         ],
     ];
 
-    private const CUSTOM_VERSION = '1.4.0-alpha.13';
+    private const CUSTOM_VERSION = '1.4.0-alpha.14';
     private const LATEST_VERSION_URL = 'https://raw.githubusercontent.com/PottsNet/potts-modern-theme/main/latest-version.txt';
 
     public function title(): string
@@ -254,13 +254,16 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         // must still be able to open its settings while another theme is active.
         View::registerNamespace('potts-modern', $this->resourcesFolder() . 'views/');
 
+        $settings = $this->settings();
+        $settings['WELCOME_TEXT'] = self::localiseWelcomeText($settings['WELCOME_TEXT']);
+
         return $this->viewResponse('potts-modern::admin/settings', [
             'title'       => I18N::translate('Potts Modern theme settings'),
             'action_url'  => route('module', [
                 'module' => $this->name(),
                 'action' => 'Admin',
             ]),
-            'settings'    => $this->settings(),
+            'settings'    => $settings,
             'choices'     => $this->settingChoices(),
             'tree_palettes' => $this->treePaletteRows(Registry::container()->get(TreeService::class)->all()),
             'saved'       => Validator::queryParams($request)->boolean('saved', false),
@@ -290,18 +293,28 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
             ]));
         }
 
+        // Convert an unchanged, localised built-in message back to its
+        // canonical preference before saving. Custom and empty messages stay
+        // as entered, even when an administrator uses a different language.
+        $welcome = [];
+        foreach (['WELCOME_HEADING', 'WELCOME_TEXT'] as $key) {
+            $field = strtolower($key);
+            $value = isset($data[$field]) && is_string($data[$field]) ? trim($data[$field]) : self::DEFAULTS[$key];
+            $welcome[$key] = $key === 'WELCOME_TEXT'
+                ? self::canonicalWelcomeText($this->getPreference($key, self::DEFAULTS[$key]), $value)
+                : $value;
+        }
+
         if ($task === 'reset') {
             foreach (self::DEFAULTS as $key => $value) {
                 $this->setPreference($key, $value);
             }
 
-            foreach (['WELCOME_HEADING', 'WELCOME_TEXT'] as $key) {
-            $field = strtolower($key);
-            $value = isset($data[$field]) && is_string($data[$field]) ? trim($data[$field]) : self::DEFAULTS[$key];
-            $this->setPreference($key, $value);
-        }
+            foreach ($welcome as $key => $value) {
+                $this->setPreference($key, $value);
+            }
 
-        return redirect(route('module', [
+            return redirect(route('module', [
                 'module' => $this->name(),
                 'action' => 'Admin',
                 'reset'  => '1',
@@ -325,9 +338,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
             $this->setPreference($key, $value);
         }
 
-        foreach (['WELCOME_HEADING', 'WELCOME_TEXT'] as $key) {
-            $field = strtolower($key);
-            $value = isset($data[$field]) && is_string($data[$field]) ? trim($data[$field]) : self::DEFAULTS[$key];
+        foreach ($welcome as $key => $value) {
             $this->setPreference($key, $value);
         }
 
@@ -336,6 +347,20 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
             'action' => 'Admin',
             'saved'  => '1',
         ]));
+    }
+
+    public static function localiseWelcomeText(string $text): string
+    {
+        return $text === self::DEFAULTS['WELCOME_TEXT']
+            ? I18N::translate('Discover the people, places and stories that shaped our family.')
+            : $text;
+    }
+
+    private static function canonicalWelcomeText(string $previous, string $submitted): string
+    {
+        return $previous === self::DEFAULTS['WELCOME_TEXT'] && $submitted === self::localiseWelcomeText($previous)
+            ? $previous
+            : $submitted;
     }
 
     private function assertAdministrator(ServerRequestInterface $request): void

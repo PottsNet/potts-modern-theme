@@ -27,6 +27,9 @@ const tabHtml=`<!doctype html><html lang="de" data-bs-theme="light">${head}<body
 const facts=`<div class="wt-tab-facts"><table class="table wt-facts-table"><tbody>
 <tr><td colspan="2"><label><input id="show-relatives-facts" type="checkbox" data-bs-toggle="collapse" data-bs-target=".wt-relation-fact">Events of close relatives</label></td></tr>
 <tr id="birth"><th scope="row"><div class="wt-fact-label ut">Birth</div><div class="wt-fact-edit-links"><a class="edit-fact" href="#edit-fact" title="Edit">Edit</a><a class="copy-fact" href="#copy-fact" title="Copy">Copy</a></div><span class="wt-fact-icon" title="Birth"></span></th><td>1 January 1900<table class="table" id="nested"><tbody><tr><th>Birth</th><td>Relative detail</td></tr></tbody></table></td></tr>
+<tr id="dutch-fact"><th scope="row">Voeg een feit/gebeurtenis toe</th><td><select aria-label="Fact"><option>Geboorte</option></select></td></tr>
+<tr id="mixed-case"><th scope="row"><div class="wt-fact-label">DNA-test (mtDNA)</div></th><td>Example</td></tr>
+<tr id="military"><th scope="row"><div class="wt-fact-label">Military service</div></th><td>Example</td></tr>
 <tr class="wt-relation-fact collapse" id="relative"><th scope="row"><div class="wt-fact-label ut">Birth of a son</div></th><td>2 February 1930</td></tr>
 </tbody></table></div>`;
 const listHtml=`<!doctype html><html lang="en" data-bs-theme="light">${head}<body class="wt-global potts-list-page"><main><table id="people" class="table" ${attributes}><thead><tr><th>Name</th></tr></thead><tbody>${Array.from({length:25},(_,i)=>'<tr><td>Example '+String(i+1).padStart(2,'0')+'</td></tr>').join('')}</tbody></table></main><script src="/vendor.js"></script><script>$('#people').DataTable({pageLength:10});</script></body></html>`;
@@ -78,6 +81,19 @@ try{
  await page.locator('#show-relatives-facts').check();
  await page.locator('#relative').waitFor({state:'visible'});
  assert.equal(await page.locator('#relative .wt-fact-label').count(),1);
+ for (const [id,expected] of [['dutch-fact','Voeg een feit/gebeurtenis toe'],['mixed-case','DNA-test (mtDNA)'],['military','Military service']]) {
+   const panel=page.locator('#'+id+' .potts-event-title-text');
+   await panel.waitFor({state:'visible'});
+   assert.equal(await panel.innerText(),expected,'Preserve original label for '+id);
+   assert.equal(await page.locator('#'+id+' [data-potts-fact-title]').getAttribute('data-potts-fact-title'),expected);
+ }
+ assert.equal(await page.locator('#dutch-fact select').isVisible(),true);
+ // Trigger another enhancement pass and verify titles are still unchanged.
+ await page.evaluate(()=>window.dispatchEvent(new Event('resize')));
+ await page.waitForTimeout(500);
+ assert.equal(await page.locator('#dutch-fact .potts-event-title-text').innerText(),'Voeg een feit/gebeurtenis toe');
+ assert.equal(await page.locator('#mixed-case .potts-event-title-text').innerText(),'DNA-test (mtDNA)');
+ assert.equal(await page.locator('#military .potts-modern-fact-icon').getAttribute('data-potts-icon'),'fact-military');
  assert.deepEqual(errors,[]);
  console.log('PASS AJAX loading, fast tab switching, HTTP error and retry, facts and edit controls');
  await page.goto(base+'/list');

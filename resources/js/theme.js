@@ -466,6 +466,48 @@
     'letter': 'fact-letter'
   };
 
+  function originalFactLabel(cell, label, sourceElement) {
+    // Keep the actual webtrees/localised heading separate from the lower-case
+    // key used to match icons and duplicate markup. Persist it for re-renders.
+    const stored = cell.getAttribute('data-potts-fact-title');
+    if (stored) {
+      return stored;
+    }
+
+    const readable = function (value) {
+      return String(value || '').replace(/[▾▼⌄⌃✓✔]+/g, '').replace(/\s+/g, ' ').trim();
+    };
+    const explicit = cell.querySelector('.wt-fact-label, .descriptionbox');
+    const candidates = [explicit, sourceElement].filter(Boolean);
+    for (const candidate of candidates) {
+      const original = readable(candidate.textContent);
+      const key = cleanRelationshipLabel(original);
+      if (key === label || (candidate === explicit && key.startsWith(label + ' '))) {
+        return original;
+      }
+    }
+
+    const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement?.closest('a, button, input, select, textarea, .potts-fact-actions, .wt-fact-age, [class*="fact-age"]')) {
+        continue;
+      }
+      const original = readable(node.nodeValue);
+      if (cleanRelationshipLabel(original) === label) {
+        return original;
+      }
+    }
+
+    for (const line of String(cell.innerText || cell.textContent || '').split(/\r?\n/)) {
+      const original = readable(line);
+      if (cleanRelationshipLabel(original) === label) {
+        return original;
+      }
+    }
+    return label;
+  }
+
   function ensureFactTitleElement(cell, label) {
     const existing = cell.querySelector(':scope > .potts-event-title-panel, .potts-fact-title');
 
@@ -513,7 +555,7 @@
     if (textNode && textNode.parentNode) {
       const title = document.createElement('span');
       title.className = 'potts-fact-title';
-      title.textContent = label;
+      title.textContent = originalFactLabel(cell, label);
       textNode.parentNode.replaceChild(title, textNode);
       return title;
     }
@@ -523,7 +565,7 @@
     // unconventional markup.
     const title = document.createElement('span');
     title.className = 'potts-fact-title';
-    title.textContent = label;
+    title.textContent = originalFactLabel(cell, label);
     cell.insertBefore(title, cell.firstChild);
     return title;
   }
@@ -765,9 +807,7 @@
     // Always rebuild the visible title text. Earlier versions could leave the
     // panel and icon in place while the copied label span was hidden or
     // removed during a second enhancement pass.
-    const visibleLabel = label.replace(/(^|\s)\S/g, function (character) {
-      return character.toUpperCase();
-    });
+    const visibleLabel = originalFactLabel(cell, label, sourceElement);
     panel.setAttribute('data-potts-event-title', visibleLabel);
 
     let labelText = panel.querySelector(':scope > .potts-event-title-text');
@@ -903,9 +943,7 @@
     }
 
     first.classList.add('potts-fact-summary-cell');
-    first.setAttribute('data-potts-fact-title', label.replace(/(^|\s)\S/g, function (character) {
-      return character.toUpperCase();
-    }));
+    first.setAttribute('data-potts-fact-title', originalFactLabel(first, label, titleElement));
     first.style.setProperty('background-color', '#f2eadb', 'important');
     clearLegacyCellColours(first, 'potts-fact-title');
 
@@ -1396,7 +1434,7 @@
     }
 
     main.querySelectorAll('.potts-fact-summary-cell').forEach(function (cell) {
-      let label = cleanRelationshipLabel(cell.getAttribute('data-potts-fact-title') || '') || factLabelFor(cell) || compactFactHeading(cell);
+      let label = factLabelFor(cell) || cleanRelationshipLabel(cell.getAttribute('data-potts-fact-title') || '') || compactFactHeading(cell);
       const type = String(cell.getAttribute('data-potts-fact-type') || '').replace(/-/g, ' ');
 
       if (!label && type) {
@@ -1410,9 +1448,7 @@
       const titleElement = reliableFactTitle(cell, label);
 
       if (titleElement && titleElement.classList.contains('potts-event-title-panel')) {
-        const visibleLabel = label.replace(/(^|\s)\S/g, function (character) {
-          return character.toUpperCase();
-        });
+        const visibleLabel = originalFactLabel(cell, label, titleElement);
         let labelText = titleElement.querySelector(':scope > .potts-event-title-text');
         if (!labelText) {
           labelText = document.createElement('span');
