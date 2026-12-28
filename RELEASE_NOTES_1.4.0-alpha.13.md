@@ -4,6 +4,7 @@
 - Light remains the default. The selected preference is stored in the current browser, not the webtrees database.
 - System follows the device preference, including changes while the page is open.
 - Dark mode adapts the existing theme component styles and retains the administrator-selected tree accent.
+- Dark mode also adapts the theme-following Potts Hero Slideshow palette and improves contrast of the navigation icons. Explicit slideshow palettes remain unchanged.
 - Printing temporarily uses light mode.
 - Added regression tests for preference persistence, guest/member and mobile control access, representative colours and existing light-mode behaviour.
 

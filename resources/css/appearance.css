@@ -127,6 +127,36 @@
   html[data-bs-theme="dark"] .potts-appearance-control { background-color: var(--potts-card-solid) !important; color: var(--potts-ink) !important; }
   html[data-bs-theme="dark"] .potts-appearance-control > label,
   html[data-bs-theme="dark"] .potts-appearance-control .potts-appearance-select { color: var(--potts-ink) !important; }
+  /* Hero Slideshow: link colours are intentionally light in dark mode and
+     must not also be used as hero background colours. Keep the administrator's
+     explicit standalone Hero palettes; adapt only its theme-following palette. */
+  html[data-bs-theme="dark"] .ourfamily-hero:is(.ourfamily-hero-palette-auto,:not([class*="ourfamily-hero-palette-"])) {
+    --ourfamily-hero-dark: #172126 !important;
+    --ourfamily-hero-dark-rgb: 23, 33, 38 !important;
+    --ourfamily-hero-primary: color-mix(in srgb, var(--potts-palette-accent, #416b56) 24%, #172126) !important;
+    --ourfamily-hero-accent: var(--potts-gold) !important;
+    --ourfamily-hero-surface: var(--potts-card-solid) !important;
+    --ourfamily-hero-on-dark: #fff8e8 !important;
+    --ourfamily-hero-on-dark-muted: #e6e2d8 !important;
+    --ourfamily-hero-button-bg: #fff8e8 !important;
+    --ourfamily-hero-button-text: #172126 !important;
+    --ourfamily-hero-button-secondary-bg: #29383e !important;
+    --ourfamily-hero-button-secondary-text: #fff8e8 !important;
+    --ourfamily-hero-caption-bg: rgba(23, 33, 38, .9) !important;
+    --ourfamily-hero-caption-bg-strong: #172126 !important;
+    --potts-hero-shadow-end: color-mix(in srgb, var(--potts-palette-gold, #a88a52) 17%, #172126);
+  }
+  html[data-bs-theme="dark"] .ourfamily-hero:is(.ourfamily-hero-palette-auto,:not([class*="ourfamily-hero-palette-"])):not(.ourfamily-hero-layout-editorial) {
+    background: linear-gradient(135deg, var(--ourfamily-hero-dark), var(--ourfamily-hero-primary) 54%, var(--potts-hero-shadow-end)) !important;
+  }
+  html[data-bs-theme="dark"] .ourfamily-hero:is(.ourfamily-hero-palette-auto,:not([class*="ourfamily-hero-palette-"]))::before {
+    background: none !important;
+  }
+  /* These icons are dark SVG background images rather than font icons, so
+     inherited text colour cannot recolour them. Preserve their alpha/shape. */
+  html[data-bs-theme="dark"] .potts-nav-feature .potts-nav-icon {
+    filter: brightness(0) invert(.88) !important;
+  }
   html[data-bs-theme="dark"] :focus-visible { outline-color: var(--potts-gold); }
 }
 @media print {

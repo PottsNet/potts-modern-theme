@@ -10,6 +10,7 @@ on:
       - 'tests/tree-palettes.php'
       - 'tests/tree-palettes.mjs'
       - 'tests/appearance.mjs'
+      - 'tests/hero-appearance.mjs'
       - 'scripts/build-appearance-css.py'
       - 'tests/ux-regression.mjs'
       - 'tests/render-datatables.php'
@@ -66,6 +67,11 @@ jobs:
           node tests/tree-palettes.mjs
       - name: Test visitor appearance controls and representative contrast
         run: node tests/appearance.mjs
+      - name: Test Hero Slideshow appearance integration
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/PottsNet/potts-hero-slideshow/79d791929b50040f91835a656102dc8213d69db7/resources/css/hero.css -o /tmp/potts-hero.css
+          test "$(git hash-object /tmp/potts-hero.css)" = 2b6609642bfee7d95a7c669219a9b81826a488d5
+          node tests/hero-appearance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
