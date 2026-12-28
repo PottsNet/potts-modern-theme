@@ -35,6 +35,15 @@ const url='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true});
 function luminance(rgb){return rgb.slice(0,3).reduce((sum,value,i)=>{const v=value/255;return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)},0)}
 const ratio=(a,b)=>(Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
+// Hero buttons animate background changes over 180 ms. Inspect the settled
+// colours, not a transient blend between the old and new appearance.
+async function settleHeroButtons(page){
+  await page.locator('.ourfamily-hero-actions').first().evaluate(async el=>{
+    getComputedStyle(el.querySelector('a.secondary')).backgroundColor;
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    await Promise.all(document.getAnimations().filter(a=>a instanceof CSSTransition && a.effect?.target?.closest('.ourfamily-hero-actions')).map(a=>a.finished.catch(()=>{})));
+  });
+}
 const inspect=async(page,id)=>page.locator('#'+id).evaluate(hero=>{
   const canvas=document.createElement('canvas');canvas.width=canvas.height=1;const ctx=canvas.getContext('2d',{willReadFrequently:true});
   function rgba(css){ctx.clearRect(0,0,1,1);ctx.fillStyle=css;ctx.fillRect(0,0,1,1);return Array.from(ctx.getImageData(0,0,1,1).data)}
@@ -56,17 +65,21 @@ try{
     await page.goto(url+'/'+palette);
     const select=page.getByLabel('Appearance',{exact:true});
     await select.selectOption('light');
+    await settleHeroButtons(page);
     const light=await inspect(page,'classic'),explicitLight=await inspect(page,'explicit');
     const originalFilter=await page.locator('.potts-nav-icon').evaluate(el=>getComputedStyle(el).filter);
     await select.selectOption('dark');
+    await settleHeroButtons(page);
     for(const id of ['classic','editorial']){
       const dark=await inspect(page,id);
       for(const stop of dark.stops){
         assert.ok(luminance(stop)<.083,palette+' '+id+' dark surface '+stop);
         for(const [name,f] of [['title',dark.title.fg],['description',dark.text.fg],['kicker',dark.kicker.fg]])assert.ok(ratio(f,stop)>=4.5,palette+' '+id+' '+name+' contrast '+ratio(f,stop));
       }
-      assert.ok(ratio(dark.primary.fg,dark.primary.bg)>=4.5,palette+' '+id+' primary action contrast');
-      assert.ok(ratio(dark.secondary.fg,dark.secondary.bg)>=4.5,palette+' '+id+' secondary action contrast');
+      for(const [name,button] of [['primary',dark.primary],['secondary',dark.secondary]]){
+        assert.equal(button.bg[3],255,palette+' '+id+' '+name+' background should be opaque: '+JSON.stringify(button));
+        assert.ok(ratio(button.fg,button.bg)>=4.5,palette+' '+id+' '+name+' action contrast '+ratio(button.fg,button.bg)+' '+JSON.stringify(button));
+      }
       assert.notEqual(dark.gradient,light.gradient,'dark gradient changes');
     }
     const explicitDark=await inspect(page,'explicit');
@@ -76,6 +89,7 @@ try{
     assert.match(filter,/brightness\(0\).*invert\(0\.88\)/,'dark menu icon is lightened');
     if(palette==='copper')await page.screenshot({path:'/tmp/potts-appearance-hero-dark.png',fullPage:true});
     await select.selectOption('light');
+    await settleHeroButtons(page);
     const restored=await inspect(page,'classic');
     assert.equal(restored.gradient,light.gradient,'original light gradient restored');
     assert.deepEqual(restored.primary,light.primary,'light action colours restored');
