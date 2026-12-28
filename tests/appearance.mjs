@@ -15,6 +15,7 @@ const styles=await Promise.all([
 ]);
 const script=await readFile('resources/js/appearance.js','utf8');
 const vendor=await readFile(core+'/public/js/vendor.min.js','utf8');
+const theme=await readFile('resources/js/theme.js','utf8');
 const key='potts-modern:appearance:v1';
 const treePalette=':root{--potts-palette-accent:#246f98;--potts-palette-gold:#b18b45;--potts-palette-green:#4f746c;--potts-blue:#246f98;--potts-blue-dark:#17455f;--potts-bg:#eaf1f6;--potts-bg-2:#fbfdff;--potts-muted:#61727e;--potts-ink:#20313d}';
 const fixture=(admin=false)=>`<!doctype html><html lang="en"${admin?'':' data-bs-theme="light"'}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +24,7 @@ ${styles.map((s,i)=>'<style data-source="'+i+'">'+s+'</style>').join('')}
 <header class="wt-header-wrapper"><div class="container-lg wt-header-container"><div class="row wt-header-content"><h1 class="col wt-site-title">Example Family</h1><div class="col wt-secondary-navigation"><ul class="nav wt-user-menu"><li class="nav-item"><a class="nav-link" href="#login">Sign in</a></li></ul></div><nav class="col wt-primary-navigation"><ul class="nav wt-genealogy-menu"><li class="nav-item"><a class="nav-link" href="#charts">Charts</a></li></ul></nav></div></div></header>
 <main id="content" class="wt-main-wrapper"><div class="container-lg wt-main-container"><h2>Family records</h2><div class="wt-block card"><div class="card-header wt-block-header">Research overview</div><div class="card-body wt-block-content" id="card"><p id="summary">A representative biography and research summary.</p><a id="link" href="#person">View individual</a><form class="mt-3"><label for="name">Person name</label><input class="form-control" id="name" placeholder="Search"><button class="btn btn-primary my-2" id="search" type="button">Search records</button></form><div class="dropdown"><button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Actions</button><div class="dropdown-menu"><a class="dropdown-item" id="action" href="#view">View record</a></div></div>
 <table class="table table-striped mt-3"><thead><tr><th>Name</th><th>Birth</th></tr></thead><tbody><tr><td id="cell">Sample Person</td><td>1840</td></tr></tbody></table><div class="wt-chart-box wt-chart-box-m p-2" id="chart"><a href="#person">Sample ancestor</a></div></div></div>
-<button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#dialog">Open editor</button><div class="modal" id="dialog" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h3 class="modal-title">Edit fact</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body" id="modal-body"><label for="fact">Description</label><textarea id="fact" class="form-control"></textarea></div></div></div></div></div></main><script>${vendor.replaceAll('</script','<\\/script')}</script></body></html>`;
+<button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#dialog">Open editor</button><div class="modal" id="dialog" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h3 class="modal-title">Edit fact</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body" id="modal-body"><label for="fact">Description</label><textarea id="fact" class="form-control"></textarea></div></div></div></div></div></main><script>${vendor.replaceAll('</script','<\\/script')}</script>${admin?'':'<script>'+theme.replaceAll('</script','<\\/script')+'</script>'}</body></html>`;
 const server=createServer((req,res)=>{
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(fixture(req.url==='/admin'));
 });
@@ -71,7 +72,7 @@ try{
   assert.ok(luminance(dark.bg)<.12,'dark form surface');
   assert.ok(luminance(light.bg)>.45,'light form surface');
   await page.screenshot({path:'/tmp/potts-appearance-dark.png',fullPage:true});
-  for(const sel of ['#name','#search','#summary','#link']) await contrast(page,sel);
+  for(const sel of ['#name','#search','#summary','#link','#cell','#chart a']) await contrast(page,sel);
   await page.getByRole('button',{name:'Actions'}).click();
   await page.locator('#action').waitFor({state:'visible'});
   await contrast(page,'#action');

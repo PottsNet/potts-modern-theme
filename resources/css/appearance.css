@@ -13,12 +13,16 @@
 .potts-appearance-control .potts-appearance-select {
   width: auto !important;
   min-width: 5.4rem;
+  min-height: 34px;
+  padding: .3rem .55rem;
+  appearance: auto !important;
+  background-image: none !important;
+  border: 1px solid #a2aaa2 !important;
   max-width: 100%;
   color: #25352e !important;
   background-color: #fff !important;
-  border-color: #a2aaa2 !important;
 }
-.wt-header-wrapper .potts-appearance-control > label { color: #fff !important; }
+.wt-header-wrapper .potts-appearance-control > label { color: var(--potts-ink) !important; }
 .potts-mobile-menu-drawer .potts-appearance-control > label { color: var(--potts-ink) !important; }
 .potts-appearance-select:focus-visible { outline: 3px solid var(--potts-gold); outline-offset: 2px; }
 @media (max-width: 991.98px) {
