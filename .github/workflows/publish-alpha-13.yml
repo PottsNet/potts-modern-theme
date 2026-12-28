@@ -1,0 +1,64 @@
+name: Publish verified Potts Modern alpha.13
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-alpha-13.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: potts-modern-alpha-13-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: 1.4.0-alpha.13
+      TESTED_SHA: b1549e400d7992108181a30b8761cef38a320b77
+      RELEASE_SHA: 3b96b520e7b74638227a86404fc150baf6cf48fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b96b520e7b74638227a86404fc150baf6cf48fc
+          fetch-depth: 0
+      - name: Confirm the exact tested source and successful checks
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          git merge-base --is-ancestor "$TESTED_SHA" "$RELEASE_SHA"
+          git diff --quiet "$TESTED_SHA" "$RELEASE_SHA"
+          for run in 52281009725 52281009733; do
+            gh run view "$run" --json headSha,status,conclusion | jq -e --arg sha "$TESTED_SHA" '.headSha == $sha and .status == "completed" and .conclusion == "success"'
+          done
+          grep -F "private const CUSTOM_VERSION = '${VERSION}';" PottsModernTheme.php
+      - name: Fetch the previously validated installation package
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/verified-theme
+          gh run download 52281009733 --name verified-theme-package --dir /tmp/verified-theme
+          cd /tmp/verified-theme
+          printf '%s\n' '4cec90d9bb49487c6368648eb6b41b2909930b4111e3dd48f73a66eff3a9966f  potts_modern_theme-1.4.0-alpha.13.zip' | sha256sum -c -
+          sha256sum -c "potts_modern_theme-${VERSION}-SHA256SUMS.txt"
+          unzip -tq "potts_modern_theme-${VERSION}.zip"
+      - name: Publish opt-in prerelease
+        run: |
+          set -euo pipefail
+          tag="v${VERSION}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite assets."
+            exit 1
+          fi
+          if git ls-remote --tags origin "refs/tags/$tag" | grep -q .; then
+            echo "Tag already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create "$tag" "/tmp/verified-theme/potts_modern_theme-${VERSION}.zip" "/tmp/verified-theme/potts_modern_theme-${VERSION}-SHA256SUMS.txt" --title "Potts Modern Theme ${VERSION}" --notes-file "RELEASE_NOTES_${VERSION}.md" --target "$RELEASE_SHA" --prerelease --latest=false
+          gh release view "$tag" --json tagName,isDraft,isPrerelease,publishedAt,assets | jq -e --arg tag "$tag" '.tagName == $tag and .isDraft == false and .isPrerelease == true and .publishedAt != null and (.assets | length == 2)'
+          mkdir /tmp/potts-verified-release
+          gh release download "$tag" --dir /tmp/potts-verified-release --pattern "potts_modern_theme-${VERSION}*"
+          (cd /tmp/potts-verified-release && sha256sum -c "potts_modern_theme-${VERSION}-SHA256SUMS.txt")
+          # This is an experimental opt-in prerelease. Do not advance latest-version.txt.
