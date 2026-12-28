@@ -12,6 +12,9 @@ const routes = {
   '/vendor.css': [core + '/public/css/vendor.min.css', 'text/css'],
   '/vendor.js': [core + '/public/js/vendor.min.js', 'text/javascript'],
   '/foundation.css': [root + '/resources/css/foundation.min.css', 'text/css'],
+  '/appearance.css': [root + '/resources/css/appearance.css', 'text/css'],
+  '/appearance-dark.css': [root + '/resources/css/appearance-dark.generated.css', 'text/css'],
+  '/appearance.js': [root + '/resources/js/appearance.js', 'text/javascript'],
   '/theme.css': [root + '/resources/css/theme.css', 'text/css'],
   '/theme.js': [root + '/resources/js/theme.js', 'text/javascript'],
   '/compat.js': [root + '/resources/js/alpha9-fixes.js', 'text/javascript'],
@@ -21,7 +24,7 @@ function html(queryMode, guest) {
   const action = queryMode ? '/family/index.php?route=%2Ffamily%2Ftree%2FOur%2520Family%2Fsearch-quick' : '/family/tree/Our%20Family/search-quick';
   const target = queryMode ? '/family/index.php?route=%2Ffamily%2Ftree%2FOur%2520Family' : '/family/tree/Our%20Family';
   return `<!DOCTYPE html><html lang="de" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="stylesheet" href="/vendor.css"><link rel="stylesheet" href="/foundation.css"><link rel="stylesheet" href="/theme.css"></head>
+    <link rel="stylesheet" href="/vendor.css"><link rel="stylesheet" href="/foundation.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/appearance-dark.css"><link rel="stylesheet" href="/appearance.css"><script src="/appearance.js"></script></head>
     <body class="wt-global wt-theme-potts-modern wt-route-TreePage">
     <header class="wt-header-wrapper d-print-none"><div class="container-lg wt-header-container"><div class="row wt-header-content">
       <div class="wt-accessibility-links position-fixed"><a class="visually-hidden visually-hidden-focusable btn btn-info" href="#content">Skip to content</a></div>
@@ -89,6 +92,7 @@ try{
           assert.equal(await page.locator('.menu-language .dropdown-item').isVisible(),true);
           await page.locator('.menu-language .dropdown-toggle').click();
           assert.equal(await page.locator('.menu-language .dropdown-item').isVisible(),false);
+          assert.equal(await page.getByLabel('Appearance',{exact:true}).isVisible(),true,'appearance in mobile navigation');
           assert.equal(await page.locator(guest?'.menu-login a':'.menu-logout a').isVisible(),true);
           if(!guest) assert.equal(await page.locator('.menu-logout a').getAttribute('data-wt-post-url'),'/logout');
           await page.locator('#custom-account').click();
@@ -100,6 +104,7 @@ try{
         }else{
           assert.equal(await header.locator('.wt-header-search').isVisible(),true);
           assert.equal(await header.locator('.wt-user-menu').isVisible(),true);
+          assert.equal(await page.getByLabel('Appearance',{exact:true}).isVisible(),true,'appearance in desktop navigation');
           assert.equal(await header.locator('.wt-genealogy-menu').isVisible(),true);
           assert.equal(await page.locator('.potts-mobile-menu-layer').isVisible(),false);
         }

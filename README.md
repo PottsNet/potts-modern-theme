@@ -14,13 +14,20 @@ Version 1.4.0-alpha.11 improves responsive navigation, links the selected tree t
 - optional welcome panel, quick search and full-width hero placement
 - biography-style individual identity area and life-event presentation
 - themed male, female and unknown profile and chart placeholders
-- seven coordinated colour presets
+- seven coordinated colour presets, with per-tree inheritance
+- experimental visitor appearance selector (Light, Dark or System) in the next alpha
 - Light, Standard and Bold typography settings
 - Compact, Comfortable and Spacious content density
 - Standard, Wide and Full Width page layouts
 - optional larger controls, higher contrast and reduced animation
 - gettext translation files for Dutch, German, French, Spanish, Polish and Portuguese
 - no webtrees core-file modifications
+
+## Visitor appearance (1.4.0-alpha.13 candidate)
+
+The **Appearance** control in the account/navigation area (inside the mobile menu on phones) lets signed-in users and guests select Light, Dark or System. Light remains the default; System follows the device preference. The choice is stored in the current browser only and does not change the administrator’s colour preset, tree preferences or user account. The dark palette retains the selected tree accent. Printing uses light mode.
+
+This is an experimental theme-wide adaptation, not a guarantee that every third-party module or embedded content has dark-mode styles. Please report specific unreadable controls with screenshots. Rebuild the generated dark stylesheet after changing the legacy theme CSS with `python3 scripts/build-appearance-css.py` (CI checks that it is current).
 
 ## Highlights in 1.3.0
 

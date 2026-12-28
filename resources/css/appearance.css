@@ -1,0 +1,164 @@
+/* Visitor preference, semantic dark tokens and hand-reviewed component fixes.
+   The generated companion adapts existing legacy colour declarations; this file
+   provides the semantic design tokens and takes priority over those rules. */
+.potts-appearance-control {
+  display: inline-flex !important;
+  align-items: center;
+  gap: .4rem;
+  padding: .2rem .45rem;
+  min-width: 0;
+  flex-wrap: wrap;
+  border-radius: .8rem;
+  background-color: #fff !important;
+  color: #25352e !important;
+}
+.potts-appearance-control label { color: inherit; font-size: .85rem !important; white-space: nowrap; margin: 0; }
+.potts-appearance-control .potts-appearance-select {
+  width: auto !important;
+  min-width: 5.4rem;
+  min-height: 34px;
+  padding: .3rem .55rem;
+  appearance: auto !important;
+  background-image: none !important;
+  border: 1px solid #a2aaa2 !important;
+  max-width: 100%;
+  color: #25352e !important;
+  background-color: #fff !important;
+}
+.potts-appearance-control > label { color: #25352e !important; }
+.potts-appearance-select:focus-visible { outline: 3px solid var(--potts-gold); outline-offset: 2px; }
+@media (max-width: 991.98px) {
+  .potts-mobile-menu-drawer .potts-appearance-control { width: 100%; justify-content: space-between; padding: .7rem; }
+}
+@media screen {
+  :root[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --potts-bg: #151c20;
+    --potts-bg-2: #202b2e;
+    --potts-ink: #eef2f2;
+    --potts-muted: #b5c1c3;
+    --potts-line: rgba(202, 216, 219, .28);
+    --potts-card: #253034;
+    --potts-card-solid: #253034;
+    --potts-card-soft: #2d393c;
+    --potts-blue: color-mix(in srgb, var(--potts-palette-accent, #416b56) 37%, #f2ffff);
+    --potts-blue-dark: color-mix(in srgb, var(--potts-palette-accent, #416b56) 21%, #ffffff);
+    --potts-blue-soft: color-mix(in srgb, var(--potts-palette-accent, #416b56) 26%, #253034);
+    --potts-gold: color-mix(in srgb, var(--potts-palette-gold, #a88a52) 44%, #fff6dc);
+    --potts-gold-soft: color-mix(in srgb, var(--potts-palette-gold, #a88a52) 20%, #253034);
+    --potts-green: color-mix(in srgb, var(--potts-palette-green, #55715e) 40%, #f2ffff);
+    --potts-dark-action: color-mix(in srgb, var(--potts-palette-accent, #416b56) 76%, #10191c);
+    --potts-dark-action-hover: color-mix(in srgb, var(--potts-palette-accent, #416b56) 51%, #10191c);
+    --potts-surface: var(--potts-card-solid);
+    --potts-primary: var(--potts-blue);
+    --potts-accent: var(--potts-gold);
+    --potts-popover-bg: #253034;
+    --potts-popover-header-bg: #354448;
+    --potts-popover-text: #eef2f2;
+    --potts-popover-border: #5e7075;
+    --bs-body-bg: #202b2e;
+    --bs-body-bg-rgb: 32, 43, 46;
+    --bs-body-color: #eef2f2;
+    --bs-body-color-rgb: 238, 242, 242;
+    --bs-secondary-color: #b5c1c3;
+    --bs-secondary-bg: #303d41;
+    --bs-tertiary-bg: #354448;
+    --bs-border-color: #52646a;
+    --bs-link-color: var(--potts-blue);
+    --bs-link-hover-color: var(--potts-blue-dark);
+    --bs-emphasis-color: #ffffff;
+  }
+  /* High contrast settings and inline home styling also need dark equivalents. */
+  html[data-bs-theme="dark"] body {
+    --potts-ink: #eef2f2;
+    --potts-card: #253034;
+    --potts-card-solid: #253034;
+    --potts-line: rgba(202, 216, 219, .36);
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] .potts-homepage :is(.wt-block-header,.card-header) {
+    background: linear-gradient(135deg, var(--potts-blue-soft), var(--potts-gold-soft)) !important;
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] .potts-home-intro {
+    background: linear-gradient(135deg,var(--potts-bg-2),var(--potts-bg)) !important;
+  }
+  html[data-bs-theme="dark"] .potts-home-search {
+    background: var(--potts-card-solid) !important;
+  }
+  html[data-bs-theme="dark"] :is(.form-control,.form-select,.potts-appearance-select) {
+    background-color: #1b2528 !important;
+    color: var(--potts-ink) !important;
+    border-color: #718187 !important;
+  }
+  html[data-bs-theme="dark"] :is(.form-control,.form-select)::placeholder { color: #b5c1c3 !important; opacity: 1; }
+  html[data-bs-theme="dark"] :is(.btn-primary,.btn-success,.btn-info) {
+    background: var(--potts-dark-action) !important;
+    border-color: var(--potts-blue) !important;
+    color: #fff !important;
+  }
+  html[data-bs-theme="dark"] :is(.btn-primary,.btn-success,.btn-info):is(:hover,:focus-visible) {
+    background: var(--potts-dark-action-hover) !important;
+    color: #fff !important;
+  }
+  html[data-bs-theme="dark"] :is(.dropdown-menu,.modal-content,.popover,.offcanvas,.select2-dropdown,.ts-dropdown) {
+    background-color: var(--potts-card-solid) !important;
+    color: var(--potts-ink) !important;
+    border-color: var(--potts-popover-border) !important;
+  }
+  html[data-bs-theme="dark"] :is(.dropdown-item,.list-group-item,.ts-dropdown .option) {
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] :is(.dropdown-item,.list-group-item,.ts-dropdown .option):is(:hover,:focus-visible,.active) {
+    background-color: var(--potts-blue-soft) !important;
+    color: #fff !important;
+  }
+  html[data-bs-theme="dark"] :is(.ts-control,.select2-selection) {
+    background-color: #1b2528 !important;
+    color: var(--potts-ink) !important;
+    border-color: #718187 !important;
+  }
+  html[data-bs-theme="dark"] :is(.ts-control,.select2-selection) input { color: var(--potts-ink) !important; }
+  html[data-bs-theme="dark"] :is(.wt-chart-box,.wt-chart-box-m,.wt-chart-box-f,.wt-chart-box-u) {
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] :is(.text-dark,.text-body,.text-black,.text-black-50) { color: var(--potts-ink) !important; }
+  html[data-bs-theme="dark"] :is(.bg-light,.bg-white,.table-light) { background-color: var(--potts-card-soft) !important; color: var(--potts-ink) !important; }
+  html[data-bs-theme="dark"] .potts-appearance-control { background-color: var(--potts-card-solid) !important; color: var(--potts-ink) !important; }
+  html[data-bs-theme="dark"] .potts-appearance-control > label,
+  html[data-bs-theme="dark"] .potts-appearance-control .potts-appearance-select { color: var(--potts-ink) !important; }
+  /* Hero Slideshow: link colours are intentionally light in dark mode and
+     must not also be used as hero background colours. Keep the administrator's
+     explicit standalone Hero palettes; adapt only its theme-following palette. */
+  html[data-bs-theme="dark"] .ourfamily-hero:is(.ourfamily-hero-palette-auto,:not([class*="ourfamily-hero-palette-"])) {
+    --ourfamily-hero-dark: #172126 !important;
+    --ourfamily-hero-dark-rgb: 23, 33, 38 !important;
+    --ourfamily-hero-primary: color-mix(in srgb, var(--potts-palette-accent, #416b56) 24%, #172126) !important;
+    --ourfamily-hero-accent: var(--potts-gold) !important;
+    --ourfamily-hero-surface: var(--potts-card-solid) !important;
+    --ourfamily-hero-on-dark: #fff8e8 !important;
+    --ourfamily-hero-on-dark-muted: #e6e2d8 !important;
+    --ourfamily-hero-button-bg: #fff8e8 !important;
+    --ourfamily-hero-button-text: #172126 !important;
+    --ourfamily-hero-button-secondary-bg: #29383e !important;
+    --ourfamily-hero-button-secondary-text: #fff8e8 !important;
+    --ourfamily-hero-caption-bg: rgba(23, 33, 38, .9) !important;
+    --ourfamily-hero-caption-bg-strong: #172126 !important;
+    --potts-hero-shadow-end: color-mix(in srgb, var(--potts-palette-gold, #a88a52) 17%, #172126);
+  }
+  html[data-bs-theme="dark"] .ourfamily-hero:is(.ourfamily-hero-palette-auto,:not([class*="ourfamily-hero-palette-"])):not(.ourfamily-hero-layout-editorial) {
+    background: linear-gradient(135deg, var(--ourfamily-hero-dark), var(--ourfamily-hero-primary) 54%, var(--potts-hero-shadow-end)) !important;
+  }
+  html[data-bs-theme="dark"] .ourfamily-hero:is(.ourfamily-hero-palette-auto,:not([class*="ourfamily-hero-palette-"]))::before {
+    background: none !important;
+  }
+  /* These icons are dark SVG background images rather than font icons, so
+     inherited text colour cannot recolour them. Preserve their alpha/shape. */
+  html[data-bs-theme="dark"] .potts-nav-feature .potts-nav-icon {
+    filter: brightness(0) invert(.88) !important;
+  }
+  html[data-bs-theme="dark"] :focus-visible { outline-color: var(--potts-gold); }
+}
+@media print {
+  .potts-appearance-control { display:none !important; }
+}

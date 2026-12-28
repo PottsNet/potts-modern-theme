@@ -9,6 +9,9 @@ on:
       - 'tests/chart-family-links.mjs'
       - 'tests/tree-palettes.php'
       - 'tests/tree-palettes.mjs'
+      - 'tests/appearance.mjs'
+      - 'tests/hero-appearance.mjs'
+      - 'scripts/build-appearance-css.py'
       - 'tests/ux-regression.mjs'
       - 'tests/render-datatables.php'
       - 'resources/views/**'
@@ -41,6 +44,8 @@ jobs:
       - name: Check scripts
         run: |
           node --check resources/js/theme.js
+          node --check resources/js/appearance.js
+          python3 scripts/build-appearance-css.py --check
           node --check resources/js/alpha9-fixes.js
           node --check resources/js/individual-tabs.js
       - name: Test desktop, tablet, phone, guests and administrators
@@ -60,5 +65,18 @@ jobs:
         run: |
           php tests/tree-palettes.php
           node tests/tree-palettes.mjs
+      - name: Test visitor appearance controls and representative contrast
+        run: node tests/appearance.mjs
+      - name: Test Hero Slideshow appearance integration
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/PottsNet/potts-hero-slideshow/79d791929b50040f91835a656102dc8213d69db7/resources/css/hero.css -o /tmp/potts-hero.css
+          test "$(git hash-object /tmp/potts-hero.css)" = 2b6609642bfee7d95a7c669219a9b81826a488d5
+          node tests/hero-appearance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: appearance-preview-${{ matrix.webtrees }}
+          path: /tmp/potts-appearance-*.png
+          if-no-files-found: ignore
       - name: Test tab loading, individual page facts and pagination
         run: node tests/ux-regression.mjs

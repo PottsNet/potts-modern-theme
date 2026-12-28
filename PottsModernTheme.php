@@ -125,7 +125,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         ],
     ];
 
-    private const CUSTOM_VERSION = '1.4.0-alpha.12';
+    private const CUSTOM_VERSION = '1.4.0-alpha.13';
     private const LATEST_VERSION_URL = 'https://raw.githubusercontent.com/PottsNet/potts-modern-theme/main/latest-version.txt';
 
     public function title(): string
@@ -208,6 +208,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         View::pushunique('styles');
         echo $this->iconStyle();
         echo $this->settingsStyle();
+        echo $this->appearanceScript();
         View::endpushunique();
 
         View::pushunique('javascript');
@@ -234,6 +235,8 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         return [
             $this->assetUrl('css/foundation.min.css'),
             $this->assetUrl('css/theme.css'),
+            $this->assetUrl('css/appearance-dark.generated.css'),
+            $this->assetUrl('css/appearance.css'),
         ];
     }
 
@@ -436,6 +439,9 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         $palette = self::PALETTES[$name];
 
         return ':root{' .
+            '--potts-palette-accent:' . $palette['blue'] . ';' .
+            '--potts-palette-gold:' . $palette['gold'] . ';' .
+            '--potts-palette-green:' . $palette['green'] . ';' .
             '--potts-bg:' . $palette['bg'] . ';' .
             '--potts-bg-2:' . $palette['bg2'] . ';' .
             '--potts-ink:' . $palette['ink'] . ';' .
@@ -585,7 +591,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         }
 
         if ($settings['HIGH_CONTRAST'] === '1') {
-            $css .= 'html body{--potts-line:rgba(20,31,36,.28);--potts-card:rgba(255,255,255,.99);--potts-card-solid:#fff;}html body a{text-decoration-thickness:.13em!important;}html body :focus-visible{outline:3px solid var(--potts-gold)!important;outline-offset:3px!important;}';
+            $css .= 'html:not([data-bs-theme=dark]) body{--potts-line:rgba(20,31,36,.28);--potts-card:rgba(255,255,255,.99);--potts-card-solid:#fff;}html body a{text-decoration-thickness:.13em!important;}html body :focus-visible{outline:3px solid var(--potts-gold)!important;outline-offset:3px!important;}';
         }
 
         if ($settings['REDUCED_MOTION'] === '1') {
@@ -599,6 +605,28 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         $css .= '.potts-homepage{display:flex;flex-direction:column;gap:var(--potts-setting-gap);}.potts-home-intro{position:relative;overflow:hidden;padding:clamp(1.15rem,3vw,2.25rem);border:1px solid color-mix(in srgb,var(--potts-blue) 20%,transparent);border-radius:var(--potts-radius);background:linear-gradient(135deg,var(--potts-bg-2),color-mix(in srgb,var(--potts-bg) 82%,#fff));box-shadow:var(--potts-shadow-soft);}.potts-home-intro::after{content:"";position:absolute;right:-4rem;top:-5rem;width:15rem;height:15rem;border-radius:50%;background:color-mix(in srgb,var(--potts-gold) 14%,transparent);pointer-events:none;}.potts-home-intro-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.62fr);gap:1.25rem;align-items:center;}.potts-home-kicker{margin:0 0 .35rem;color:var(--potts-blue);font-weight:var(--potts-weight-navigation);letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;}.potts-home-heading{margin:0 0 .45rem;color:var(--potts-ink);font-weight:var(--potts-weight-heading);font-size:clamp(1.55rem,3vw,2.45rem);}.potts-home-copy{margin:0;color:var(--potts-muted);font-size:1.05rem;max-width:62ch;}.potts-home-search{padding:.85rem;border-radius:var(--potts-radius-sm);background:rgba(255,255,255,.84);border:1px solid color-mix(in srgb,var(--potts-blue) 14%,transparent);}.potts-home-search label{display:block;margin-bottom:.4rem;color:var(--potts-ink);font-weight:var(--potts-weight-label);}.potts-homepage-style-compact .potts-home-blocks>.row{--bs-gutter-x:.85rem;--bs-gutter-y:.85rem;}.potts-homepage-style-compact .wt-block-content,.potts-homepage-style-compact .card-body{padding:.78rem!important;}.potts-homepage-style-classic .potts-home-intro{box-shadow:none;}.potts-home-hero-host{order:-2;width:100%;}.potts-home-hero-host>*{margin-bottom:0!important;}.potts-home-empty-column{display:none!important;}@media(max-width:767.98px){.potts-home-intro-grid{grid-template-columns:1fr;}.potts-home-intro{padding:1rem;}}';
 
         return "\n<style id=\"potts-modern-theme-settings\">" . $css . "</style>\n";
+    }
+
+    /** Apply the browser preference in the document head before body rendering. */
+    private function appearanceScript(): string
+    {
+        $filename = $this->resourcesFolder() . 'js/appearance.js';
+        $script = is_readable($filename) ? file_get_contents($filename) : false;
+
+        if ($script === false || $script === '') {
+            return '';
+        }
+
+        $labels = json_encode([
+            'appearance' => I18N::translate('Appearance'),
+            'light'      => I18N::translate('Light'),
+            'dark'       => I18N::translate('Dark'),
+            'system'     => I18N::translate('System'),
+        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+
+        return "\n<script id=\"potts-modern-appearance\">window.PottsModernAppearanceLabels=" .
+            ($labels === false ? '{}' : $labels) . ';' .
+            str_replace('</script', '<\/script', $script) . "</script>\n";
     }
 
     private function iconStyle(): string

@@ -1,3 +1,9 @@
+## [1.4.0-alpha.13] - Unreleased
+
+- Added experimental visitor Light, Dark and System preference without changing administrator colour presets (#46).
+- Adapted existing theme colour declarations and added contrast, persistence and navigation regression tests.
+- Added dark-mode contrast integration for the theme-following Potts Hero Slideshow and genealogy navigation icons. Explicit slideshow palettes retain their own colours.
+
 ## [1.4.0-alpha.12] - 2026-12-27
 
 - Added optional colour presets per family tree, with global inheritance and separate administrator controls (#39).
