@@ -8,6 +8,9 @@
   padding: .2rem .45rem;
   min-width: 0;
   flex-wrap: wrap;
+  border-radius: .8rem;
+  background-color: #fff !important;
+  color: #25352e !important;
 }
 .potts-appearance-control label { color: inherit; font-size: .85rem !important; white-space: nowrap; margin: 0; }
 .potts-appearance-control .potts-appearance-select {
@@ -22,8 +25,7 @@
   color: #25352e !important;
   background-color: #fff !important;
 }
-.wt-header-wrapper .potts-appearance-control > label { color: var(--potts-ink) !important; }
-.potts-mobile-menu-drawer .potts-appearance-control > label { color: var(--potts-ink) !important; }
+.potts-appearance-control > label { color: #25352e !important; }
 .potts-appearance-select:focus-visible { outline: 3px solid var(--potts-gold); outline-offset: 2px; }
 @media (max-width: 991.98px) {
   .potts-mobile-menu-drawer .potts-appearance-control { width: 100%; justify-content: space-between; padding: .7rem; }
@@ -122,6 +124,8 @@
   }
   html[data-bs-theme="dark"] :is(.text-dark,.text-body,.text-black,.text-black-50) { color: var(--potts-ink) !important; }
   html[data-bs-theme="dark"] :is(.bg-light,.bg-white,.table-light) { background-color: var(--potts-card-soft) !important; color: var(--potts-ink) !important; }
+  html[data-bs-theme="dark"] .potts-appearance-control { background-color: var(--potts-card-solid) !important; color: var(--potts-ink) !important; }
+  html[data-bs-theme="dark"] .potts-appearance-control > label,
   html[data-bs-theme="dark"] .potts-appearance-control .potts-appearance-select { color: var(--potts-ink) !important; }
   html[data-bs-theme="dark"] :focus-visible { outline-color: var(--potts-gold); }
 }
