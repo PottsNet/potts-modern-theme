@@ -2467,12 +2467,12 @@
 
     // Bootstrap 5 uses CSS custom properties for popovers. Set them directly
     // as well as using the stylesheet so the actual floating panel is opaque.
-    menu.style.setProperty('--bs-popover-bg', '#fffdf8', 'important');
-    menu.style.setProperty('--bs-popover-header-bg', '#e3eadf', 'important');
-    menu.style.setProperty('--bs-popover-body-color', '#26343c', 'important');
-    menu.style.setProperty('--bs-popover-border-color', 'rgba(61, 83, 64, 0.24)', 'important');
+    menu.style.setProperty('--bs-popover-bg', 'var(--potts-popover-bg, #fffdf8)', 'important');
+    menu.style.setProperty('--bs-popover-header-bg', 'var(--potts-popover-header-bg, #e3eadf)', 'important');
+    menu.style.setProperty('--bs-popover-body-color', 'var(--potts-popover-text, #26343c)', 'important');
+    menu.style.setProperty('--bs-popover-border-color', 'var(--potts-popover-border, rgba(61, 83, 64, 0.24))', 'important');
     menu.style.setProperty('--bs-popover-max-width', '340px', 'important');
-    menu.style.setProperty('background-color', '#fffdf8', 'important');
+    menu.style.setProperty('background-color', 'var(--potts-popover-bg, #fffdf8)', 'important');
     menu.style.setProperty('opacity', '1', 'important');
   }
 

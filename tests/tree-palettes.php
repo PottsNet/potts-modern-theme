@@ -84,7 +84,7 @@ $render = static function (?Tree $tree) use ($theme, $container, $global): strin
     echo $global;
     View::endpushunique();
     $urls = $theme->stylesheets(); // actual default-layout call, post-Router
-    check(count($urls) === 2 && str_contains($urls[1], 'theme.css'), 'Theme asset URLs changed');
+    check(count($urls) === 4 && str_contains($urls[1], 'theme.css') && str_contains($urls[2], 'appearance-dark.generated.css') && str_contains($urls[3], 'appearance.css'), 'Theme asset URLs changed');
     $theme->stylesheets(); // repeated call must not duplicate style
     return View::stack('styles');
 };
