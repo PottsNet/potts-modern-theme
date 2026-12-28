@@ -51,16 +51,7 @@ jobs:
           node tests/tree-palettes.mjs
           node tests/ux-regression.mjs
       - name: Build installation ZIP and checksum
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/potts-package/potts_modern_theme
-          cp -R module.php PottsModernTheme.php resources LICENSE README.md CHANGELOG.md UPLOAD_INSTRUCTIONS.txt "RELEASE_NOTES_${VERSION}.md" /tmp/potts-package/potts_modern_theme/
-          printf '%s\n' "$VERSION" > /tmp/potts-package/potts_modern_theme/latest-version.txt
-          (cd /tmp/potts-package && zip -qr "$GITHUB_WORKSPACE/potts_modern_theme-${VERSION}.zip" potts_modern_theme)
-          unzip -t "potts_modern_theme-${VERSION}.zip"
-          unzip -Z1 "potts_modern_theme-${VERSION}.zip" | grep -Fx "potts_modern_theme/resources/js/individual-tabs.js"
-          sha256sum "potts_modern_theme-${VERSION}.zip" > "potts_modern_theme-${VERSION}-SHA256SUMS.txt"
-          sha256sum -c "potts_modern_theme-${VERSION}-SHA256SUMS.txt"
+        run: bash scripts/build-installation-zip.sh "$VERSION"
       - name: Publish verified prerelease without replacing stable release
         run: |
           set -euo pipefail
