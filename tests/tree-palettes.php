@@ -109,3 +109,29 @@ file_put_contents('/tmp/potts-tree-palette-fixtures.json', json_encode([
     ['style'=>$noTree, 'blue'=>'#416b56', 'header'=>'rgb(32, 62, 52)'],
 ], JSON_THROW_ON_ERROR));
 echo "PASS per-tree palette isolation, validation, routed request and inheritance\n";
+
+// Exercise webtrees' actual translator with the compiled module catalogue.
+$catalogue = $theme->customTranslations('nl');
+$translator = new ReflectionProperty(\Fisharebest\Webtrees\I18N::class, 'translator');
+$translator->setValue(null, new \Fisharebest\Localization\Translator(
+    $catalogue, \Fisharebest\Localization\Locale::create('nl')->pluralRule()
+));
+foreach ([
+    'Colour presets by family tree',
+    'Choose an optional colour preset for each tree. Trees without a preset use the global colour scheme. These settings are saved separately.',
+    'Use global colour preset',
+    'Save tree colour presets',
+] as $key) {
+    check(\Fisharebest\Webtrees\I18N::translate($key) !== $key, 'Missing Dutch translation: ' . $key);
+}
+$default = 'Discover the people, places and stories that shaped our family.';
+$local = $theme::localiseWelcomeText($default);
+check($local === 'Ontdek de mensen, plaatsen en verhalen die onze familie hebben gevormd.', 'Default welcome must be translated');
+check($theme::localiseWelcomeText('Our own welcome text') === 'Our own welcome text', 'Custom welcome must remain unchanged');
+check($theme::localiseWelcomeText('') === '', 'Empty welcome must remain empty');
+$canonical = new ReflectionMethod($theme, 'canonicalWelcomeText');
+check($canonical->invoke(null, $default, $local) === $default, 'Unchanged localised default must save canonical English');
+check($canonical->invoke(null, $default, 'Custom') === 'Custom', 'Edited default must become custom');
+check($canonical->invoke(null, 'Custom', $local) === $local, 'Custom strings must not be silently rewritten');
+check($canonical->invoke(null, $default, '') === '', 'Explicitly empty preference must remain empty');
+echo "PASS Dutch catalogue, per-visitor default welcome, and custom welcome preservation\n";
