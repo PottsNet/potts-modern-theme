@@ -6,10 +6,11 @@ The public update feed in `latest-version.txt` must never be advanced before the
 
 1. Prepare and test the release code on a release branch.
 2. Ensure the module's internal version matches the intended release version.
-3. Create and publish the GitHub release and tag.
-4. Do **not** manually edit `latest-version.txt` as part of the release preparation.
-5. After the GitHub release is published, the `Protect update feed` workflow updates `latest-version.txt` automatically.
-6. Confirm the workflow succeeds before considering the release complete.
+3. Build the installation ZIP and checksum with `bash scripts/build-installation-zip.sh VERSION` (replace `VERSION` with the exact internal module version). The package must include the root `composer.json` compatibility manifest. The package-validation workflow tests this builder without publishing.
+4. Create and publish the GitHub release and tag using the verified ZIP and checksum.
+5. Do **not** manually edit `latest-version.txt` as part of the release preparation.
+6. After the GitHub release is published, the `Protect update feed` workflow updates `latest-version.txt` automatically.
+7. Confirm the workflow succeeds before considering the release complete.
 
 The validation job fails if `latest-version.txt` points to a version for which no published GitHub release exists. This protects Custom Module Manager and other update clients from being offered an unavailable version.
 
