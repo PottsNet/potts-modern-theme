@@ -1,3 +1,8 @@
+## 1.4.0-alpha.17 - 2026-12-30
+
+- Add Catalan translations; retain the existing Spanish catalogue.
+- Thanks to Bernat Josep Banyuls i Sala for the community translation contribution.
+
 ## [1.4.0-alpha.16] - 2026-12-30
 
 - Corrected dark styles on native webtrees pages that declare text direction on the root element (#46).
