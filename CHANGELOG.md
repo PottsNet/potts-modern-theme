@@ -1,4 +1,10 @@
-## [1.4.0-alpha.14] - Unreleased
+## [1.4.0-alpha.15] - 2026-12-29
+
+- Corrected the negative full-viewport navigation margins when the native genealogy menu moves into the mobile drawer (#72).
+- Restored readable account and genealogy menu colours in light and dark modes, including appearance changes and dropdown rows.
+- Added responsive geometry and contrast regressions covering the reported 574px viewport, native direction-aware markup and representative feature links.
+
+## [1.4.0-alpha.14] - 2026-12-29
 
 - Included the missing per-tree colour palette settings, built-in welcome text and other missing translation keys (#68).
 - Added Dutch translations for the new entries while retaining TheDutchJewel’s existing catalogue.
