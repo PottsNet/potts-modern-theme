@@ -213,6 +213,8 @@
     background: var(--potts-card-solid) !important;
     color: var(--potts-ink) !important;
     text-shadow: none !important;
+    /* Keep foreground and surface in sync when the appearance changes. */
+    transition: none !important;
     text-align: start !important;
     white-space: normal !important;
     overflow-wrap: anywhere !important;
