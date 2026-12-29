@@ -1565,8 +1565,11 @@ html:where([data-bs-theme="dark"]) body {
   border-color: rgba(155,163,165,0.08) !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] main .wt-facts-table > tbody > tr > th,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-facts-table > tbody > tr > th,
+:where(html[data-bs-theme="dark"])[dir] main .wt-facts-table > tr > th,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-facts-table > tr > th,
+:where(html[data-bs-theme="dark"])[dir] main table.wt-facts-table th,
 :where(html[data-bs-theme="dark"]) [dir] main table.wt-facts-table th {
   background-color: #394041 !important;
   background-image: none !important;
@@ -1574,10 +1577,15 @@ html:where([data-bs-theme="dark"]) body {
   border-color: rgba(185,134,56,0.18) !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] main th.wt-family-navigator-label,
 :where(html[data-bs-theme="dark"]) [dir] main th.wt-family-navigator-label,
+:where(html[data-bs-theme="dark"])[dir] main td.wt-family-navigator-label,
 :where(html[data-bs-theme="dark"]) [dir] main td.wt-family-navigator-label,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator th.wt-family-navigator-label,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator th.wt-family-navigator-label,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator td.wt-family-navigator-label,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator td.wt-family-navigator-label,
+:where(html[data-bs-theme="dark"])[dir] main .wt-sidebar-content .wt-family-navigator-label,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-sidebar-content .wt-family-navigator-label {
   background-color: #374041 !important;
   background-image: none !important;
@@ -1585,22 +1593,29 @@ html:where([data-bs-theme="dark"]) body {
   border-color: rgba(178,189,178,0.18) !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator-label *,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator-label *,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator-label a,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator-label a,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator-label button,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator-label button,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator-label span,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator-label span {
   background-color: transparent !important;
   background-image: none !important;
   color: inherit !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator-label.potts-family-self-cell,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator-label.potts-family-self-cell,
+:where(html[data-bs-theme="dark"])[dir] main .potts-family-role-cell.potts-family-self-cell,
 :where(html[data-bs-theme="dark"]) [dir] main .potts-family-role-cell.potts-family-self-cell {
   background-color: #4b504d !important;
   color: #cac8c0 !important;
   border-color: rgba(185,134,56,0.24) !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] main .wt-facts-table th:not(.wt-family-navigator-label),
 :where(html[data-bs-theme="dark"]) [dir] main .wt-facts-table th:not(.wt-family-navigator-label) {
   background-color: #394041 !important;
   background-image: none !important;
@@ -1701,9 +1716,13 @@ html:where([data-bs-theme="dark"]) body {
   border-color: rgba(178,189,178,0.23) !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator-label :is(a, button).dropdown-toggle,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator-label :is(a, button).dropdown-toggle,
+:where(html[data-bs-theme="dark"])[dir] main .potts-family-role-cell :is(a, button).dropdown-toggle,
 :where(html[data-bs-theme="dark"]) [dir] main .potts-family-role-cell :is(a, button).dropdown-toggle,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator-label [data-bs-toggle="dropdown"],
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator-label [data-bs-toggle="dropdown"],
+:where(html[data-bs-theme="dark"])[dir] main .potts-family-role-cell [data-bs-toggle="dropdown"],
 :where(html[data-bs-theme="dark"]) [dir] main .potts-family-role-cell [data-bs-toggle="dropdown"] {
   background: transparent !important;
   background-image: none !important;
@@ -1712,15 +1731,25 @@ html:where([data-bs-theme="dark"]) body {
   color: inherit !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator .dropdown-menu,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator .dropdown-menu,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator-label .dropdown-menu,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator-label .dropdown-menu,
+:where(html[data-bs-theme="dark"])[dir] main .potts-family-role-cell .dropdown-menu,
 :where(html[data-bs-theme="dark"]) [dir] main .potts-family-role-cell .dropdown-menu,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator .popover,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator .popover,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator-label .popover,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator-label .popover,
+:where(html[data-bs-theme="dark"])[dir] main .potts-family-role-cell .popover,
 :where(html[data-bs-theme="dark"]) [dir] main .potts-family-role-cell .popover,
+:where(html[data-bs-theme="dark"])[dir] .dropdown-menu.show:has(a[href*="individual"]),
 :where(html[data-bs-theme="dark"]) [dir] .dropdown-menu.show:has(a[href*="individual"]),
+:where(html[data-bs-theme="dark"])[dir] .dropdown-menu.show:has(a[href*="individual.php"]),
 :where(html[data-bs-theme="dark"]) [dir] .dropdown-menu.show:has(a[href*="individual.php"]),
+:where(html[data-bs-theme="dark"])[dir] .popover.show:has(a[href*="individual"]),
 :where(html[data-bs-theme="dark"]) [dir] .popover.show:has(a[href*="individual"]),
+:where(html[data-bs-theme="dark"])[dir] .popover.show:has(a[href*="individual.php"]),
 :where(html[data-bs-theme="dark"]) [dir] .popover.show:has(a[href*="individual.php"]) {
   background-color: #3b4244 !important;
   background-image: none !important;
@@ -1729,36 +1758,55 @@ html:where([data-bs-theme="dark"]) body {
   color: var(--potts-ink) !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator .dropdown-menu > *,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator .dropdown-menu > *,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator-label .dropdown-menu > *,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator-label .dropdown-menu > *,
+:where(html[data-bs-theme="dark"])[dir] main .potts-family-role-cell .dropdown-menu > *,
 :where(html[data-bs-theme="dark"]) [dir] main .potts-family-role-cell .dropdown-menu > *,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator .popover-header,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator .popover-header,
+:where(html[data-bs-theme="dark"])[dir] main .wt-family-navigator .popover-body,
 :where(html[data-bs-theme="dark"]) [dir] main .wt-family-navigator .popover-body,
+:where(html[data-bs-theme="dark"])[dir] .dropdown-menu.show:has(a[href*="individual"]) > *,
 :where(html[data-bs-theme="dark"]) [dir] .dropdown-menu.show:has(a[href*="individual"]) > *,
+:where(html[data-bs-theme="dark"])[dir] .dropdown-menu.show:has(a[href*="individual.php"]) > *,
 :where(html[data-bs-theme="dark"]) [dir] .dropdown-menu.show:has(a[href*="individual.php"]) > *,
+:where(html[data-bs-theme="dark"])[dir] .popover.show:has(a[href*="individual"]) :is(.popover-header, .popover-body),
 :where(html[data-bs-theme="dark"]) [dir] .popover.show:has(a[href*="individual"]) :is(.popover-header, .popover-body),
+:where(html[data-bs-theme="dark"])[dir] .popover.show:has(a[href*="individual.php"]) :is(.popover-header, .popover-body),
 :where(html[data-bs-theme="dark"]) [dir] .popover.show:has(a[href*="individual.php"]) :is(.popover-header, .popover-body) {
   background-color: #3b4244 !important;
   background-image: none !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .dropdown-menu.show:has(a[href*="individual"]) .dropdown-item,
 :where(html[data-bs-theme="dark"]) [dir] .dropdown-menu.show:has(a[href*="individual"]) .dropdown-item,
+:where(html[data-bs-theme="dark"])[dir] .dropdown-menu.show:has(a[href*="individual.php"]) .dropdown-item,
 :where(html[data-bs-theme="dark"]) [dir] .dropdown-menu.show:has(a[href*="individual.php"]) .dropdown-item,
+:where(html[data-bs-theme="dark"])[dir] .popover.show:has(a[href*="individual"]) a,
 :where(html[data-bs-theme="dark"]) [dir] .popover.show:has(a[href*="individual"]) a,
+:where(html[data-bs-theme="dark"])[dir] .popover.show:has(a[href*="individual.php"]) a,
 :where(html[data-bs-theme="dark"]) [dir] .popover.show:has(a[href*="individual.php"]) a {
   color: var(--potts-blue-dark) !important;
   border-radius: 8px !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .dropdown-menu.show:has(a[href*="individual"]) .dropdown-item:hover,
 :where(html[data-bs-theme="dark"]) [dir] .dropdown-menu.show:has(a[href*="individual"]) .dropdown-item:hover,
+:where(html[data-bs-theme="dark"])[dir] .dropdown-menu.show:has(a[href*="individual.php"]) .dropdown-item:hover,
 :where(html[data-bs-theme="dark"]) [dir] .dropdown-menu.show:has(a[href*="individual.php"]) .dropdown-item:hover,
+:where(html[data-bs-theme="dark"])[dir] .popover.show:has(a[href*="individual"]) a:hover,
 :where(html[data-bs-theme="dark"]) [dir] .popover.show:has(a[href*="individual"]) a:hover,
+:where(html[data-bs-theme="dark"])[dir] .popover.show:has(a[href*="individual.php"]) a:hover,
 :where(html[data-bs-theme="dark"]) [dir] .popover.show:has(a[href*="individual.php"]) a:hover {
   background-color: #374041 !important;
   color: var(--potts-blue) !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover,
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover.show,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover.show {
   background: #3b4244 !important;
   background-image: none !important;
@@ -1767,12 +1815,15 @@ html:where([data-bs-theme="dark"]) body {
   color: #c0c8c6 !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover .popover-arrow::before,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover .popover-arrow::before,
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover .popover-arrow::after,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover .popover-arrow::after {
   border-right-color: #565c5d !important;
   border-left-color: #565c5d !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover :is(.popover-header, .dropdown-header),
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover :is(.popover-header, .dropdown-header) {
   background: #374041 !important;
   background-image: none !important;
@@ -1781,12 +1832,14 @@ html:where([data-bs-theme="dark"]) body {
   color: #c4ccc6 !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover :is(.popover-body, .dropdown-menu),
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover :is(.popover-body, .dropdown-menu) {
   background: #3b4244 !important;
   background-image: none !important;
   color: #c0c8c6 !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover :is(.popover-body, .dropdown-menu) :is(a, button, .dropdown-item),
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover :is(.popover-body, .dropdown-menu) :is(a, button, .dropdown-item) {
   background: #3b4345 !important;
   background-image: none !important;
@@ -1795,7 +1848,9 @@ html:where([data-bs-theme="dark"]) body {
   color: #b4c9cd !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover :is(.popover-body, .dropdown-menu) :is(a, button, .dropdown-item):hover,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover :is(.popover-body, .dropdown-menu) :is(a, button, .dropdown-item):hover,
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover :is(.popover-body, .dropdown-menu) :is(a, button, .dropdown-item):focus,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover :is(.popover-body, .dropdown-menu) :is(a, button, .dropdown-item):focus {
   background: #374041 !important;
   border-color: rgba(166,177,168,0.22) !important;
@@ -1818,9 +1873,13 @@ html:where([data-bs-theme="dark"]) body {
   color: #ffffff !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover,
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover.show,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover.show,
+:where(html[data-bs-theme="dark"])[dir] .popover.potts-family-popover,
 :where(html[data-bs-theme="dark"]) [dir] .popover.potts-family-popover,
+:where(html[data-bs-theme="dark"])[dir] .popover.show.potts-family-popover,
 :where(html[data-bs-theme="dark"]) [dir] .popover.show.potts-family-popover {
   --bs-popover-bg: #3b4244 !important;
   --bs-popover-header-bg: #374041 !important;
@@ -1831,6 +1890,7 @@ html:where([data-bs-theme="dark"]) body {
   border: 1px solid rgba(166,177,168,0.24) !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover .popover-header,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover .popover-header {
   background-color: #374041 !important;
   background-image: none !important;
@@ -1838,37 +1898,46 @@ html:where([data-bs-theme="dark"]) body {
   border-bottom: 1px solid rgba(166,177,168,0.18) !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover .popover-body,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover .popover-body,
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover .dropdown-menu,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover .dropdown-menu,
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover :is(ul, ol, table, tbody),
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover :is(ul, ol, table, tbody) {
   background-color: #3b4244 !important;
   background-image: none !important;
   color: #c0c8c6 !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover :is(li, tr, td, th, .list-group-item),
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover :is(li, tr, td, th, .list-group-item) {
   background-color: #3b4345 !important;
   background-image: none !important;
   color: #c0c8c6 !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover :is(a, button, .dropdown-item),
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover :is(a, button, .dropdown-item) {
   background-color: #3b4345 !important;
   background-image: none !important;
   color: #b4c9cd !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover :is(a, button, .dropdown-item):hover,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover :is(a, button, .dropdown-item):hover,
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover :is(a, button, .dropdown-item):focus,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover :is(a, button, .dropdown-item):focus {
   background-color: #374041 !important;
   color: #bcc9cb !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover .popover-arrow::before,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover .popover-arrow::before {
   border-right-color: rgba(166,177,168,0.24) !important;
   border-left-color: rgba(166,177,168,0.24) !important;
 }
 
+:where(html[data-bs-theme="dark"])[dir] .potts-family-popover .popover-arrow::after,
 :where(html[data-bs-theme="dark"]) [dir] .potts-family-popover .popover-arrow::after {
   border-right-color: #565c5d !important;
   border-left-color: #565c5d !important;

@@ -49,6 +49,20 @@
     --potts-green: color-mix(in srgb, var(--potts-palette-green, #55715e) 40%, #f2ffff);
     --potts-dark-action: color-mix(in srgb, var(--potts-palette-accent, #416b56) 76%, #10191c);
     --potts-dark-action-hover: color-mix(in srgb, var(--potts-palette-accent, #416b56) 51%, #10191c);
+    /* Inline-enhanced fact tiles and family navigator cells use these same
+       semantic values immediately on appearance changes and after AJAX loads. */
+    --potts-fact-label-surface: #3b3430;
+    --potts-fact-detail-surface: var(--potts-card-solid);
+    --potts-fact-personal-surface: #3d3428;
+    --potts-fact-personal-edge: #d4aa66;
+    --potts-fact-associated-surface: #293d43;
+    --potts-fact-associated-edge: #8fc2cf;
+    --potts-fact-relative-surface: #303e32;
+    --potts-fact-relative-edge: #a1bf9b;
+    --potts-fact-historic-surface: #383d40;
+    --potts-fact-historic-edge: #a8b5ba;
+    --potts-family-role-surface: #303e32;
+    --potts-family-self-surface: #403629;
     --potts-surface: var(--potts-card-solid);
     --potts-primary: var(--potts-blue);
     --potts-accent: var(--potts-gold);
@@ -244,5 +258,99 @@
   html[data-bs-theme="dark"] body.potts-mobile-navigation-ready .potts-mobile-menu-header {
     background: var(--potts-dark-action) !important;
     color: #fff !important;
+  }
+}
+
+/* Issue #46: native webtrees record tables and Life Story Engine.
+   Keep the original light-mode and print styles and preserve media images. */
+@media screen {
+  html[data-bs-theme="dark"] main .wt-facts-table {
+    --bs-table-color: var(--potts-ink);
+    --bs-table-bg: transparent;
+    --bs-table-striped-color: var(--potts-ink);
+    --bs-table-hover-color: var(--potts-ink);
+    --bs-table-active-color: var(--potts-ink);
+  }
+  html[data-bs-theme="dark"] main .wt-facts-table > tbody > tr > th:not(.wt-family-navigator-label):not(.potts-family-role-cell) {
+    background-color: var(--potts-fact-label-surface) !important;
+    background-image: none !important;
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] main :is(.wt-family-navigator-label,.potts-family-role-cell) {
+    background-color: var(--potts-family-role-surface) !important;
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] main .potts-family-self-cell {
+    background-color: var(--potts-family-self-surface) !important;
+  }
+  html[data-bs-theme="dark"] main :is(.potts-event-title-panel,.potts-event-title-text) {
+    color: var(--potts-ink) !important;
+  }
+
+  html[data-bs-theme="dark"] .potts-life-story {
+    --pls-ink: var(--potts-ink) !important;
+    --pls-text: var(--potts-ink) !important;
+    --pls-muted: var(--potts-muted) !important;
+    --pls-line: var(--potts-line) !important;
+    --pls-paper: var(--potts-card-solid) !important;
+    --pls-surface: var(--potts-card-solid) !important;
+    --pls-heading: var(--potts-ink) !important;
+    --pls-accent: var(--potts-blue) !important;
+    --pls-accent-soft: var(--potts-card-soft) !important;
+    --potts-story-text: var(--potts-ink) !important;
+    --potts-story-accent: var(--potts-blue) !important;
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(
+    .potts-life-story__intro,.potts-life-story__history,.potts-life-story__highlights,
+    .potts-life-story__quote,.potts-life-story__turning-points,.potts-life-story__turning-point,
+    .potts-life-story__chapter-nav,.potts-life-story__ai,.potts-life-story__chatgpt,
+    .potts-story-chapter__opening,.potts-story-event,.potts-story-event__note,
+    .potts-story-group,.potts-story-gallery,.potts-story-illustration,.potts-story-media-record,
+    .potts-story-group--memory > summary
+  ) {
+    background: var(--potts-card-solid) !important;
+    color: var(--potts-ink) !important;
+    border-color: var(--potts-line) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(.potts-story-event,.potts-story-group) {
+    border-left-color: var(--event-accent, var(--potts-blue)) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story .potts-life-story__turning-point {
+    border-top-color: var(--turning-accent, var(--potts-blue)) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(
+    .potts-life-story__profile,.potts-life-story__milestones a,.potts-life-story__chapter-nav a,
+    .potts-life-story__research-link a,.potts-story-group__count,.potts-story-gallery > header > span,
+    .potts-story-gallery__more > summary,.potts-story-gallery__records > summary,
+    .potts-story-illustration__document,.potts-story-media-record > span,.potts-story-event__key-moment,
+    .potts-story-illustration__media,.potts-story-illustration__preview-wrap,
+    .potts-story-illustration__image-link
+  ) {
+    background: var(--potts-card-soft) !important;
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(
+    .potts-life-story__eyebrow,.potts-story-chapter__number,.potts-life-story__highlights-title,
+    .potts-life-story__profile span,.potts-life-story__milestones span,.potts-life-story__history time,
+    .potts-life-story__history small,.potts-life-story__history-more > summary,
+    .potts-life-story__turning-point time,.potts-story-event__heading time,.potts-story-event__key-moment
+  ), html[data-bs-theme="dark"] .potts-life-story .potts-story-event--memory .potts-story-event__value::before {
+    color: var(--potts-gold) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(
+    .potts-story-group__heading em,.potts-story-group__featured b,.potts-story-chapter__stage,
+    .potts-life-story__research-link a,.potts-story-event__note--details > summary,
+    .potts-life-story__turning-point a:hover strong
+  ) {
+    color: var(--potts-blue) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(
+    .potts-life-story__milestones a,.potts-life-story__chapter-nav a,.potts-life-story__research-link a,
+    .potts-story-group > summary,.potts-life-story__turning-point a,
+    .potts-story-gallery__more > summary,.potts-story-gallery__records > summary
+  ):is(:hover,:focus-visible) {
+    background: var(--potts-blue-soft) !important;
+    color: var(--potts-ink) !important;
   }
 }

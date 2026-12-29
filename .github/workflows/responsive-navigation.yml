@@ -11,6 +11,7 @@ on:
       - 'tests/tree-palettes.mjs'
       - 'tests/appearance.mjs'
       - 'tests/hero-appearance.mjs'
+      - 'tests/dark-record-surfaces.mjs'
       - 'scripts/build-appearance-css.py'
       - 'tests/ux-regression.mjs'
       - 'tests/render-datatables.php'
@@ -72,6 +73,11 @@ jobs:
           curl --fail --location --retry 3 https://raw.githubusercontent.com/PottsNet/potts-hero-slideshow/79d791929b50040f91835a656102dc8213d69db7/resources/css/hero.css -o /tmp/potts-hero.css
           test "$(git hash-object /tmp/potts-hero.css)" = 2b6609642bfee7d95a7c669219a9b81826a488d5
           node tests/hero-appearance.mjs
+      - name: Test dark record surfaces and Life Story Engine integration
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/PottsNet/potts-life-story-engine/f4b615678a23f8faa81525e074def466369b991a/resources/css/life-story.css -o /tmp/potts-life-story.css
+          test "$(git hash-object /tmp/potts-life-story.css)" = 5b240310781281beeefc3294bd03512e1611bf5d
+          node tests/dark-record-surfaces.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
