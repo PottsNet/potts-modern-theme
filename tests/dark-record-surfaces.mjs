@@ -21,9 +21,9 @@ const fixture=dir=>`<!doctype html><html dir="${dir}" lang="en" data-bs-theme="l
 <header class="wt-header-wrapper"><div class="container-lg wt-header-container"><div class="row wt-header-content"><h1 class="col wt-site-title">Example Family</h1><nav class="col wt-secondary-navigation"><ul class="nav wt-user-menu"><li class="nav-item"><a href="#sign-in">Sign in</a></li></ul></nav></div></div></header>
 <main class="wt-main-wrapper" id="content"><div class="container-lg wt-main-container">
 <h1>Example person</h1>
-<div class="wt-tab-facts" id="facts_content"><table class="table wt-facts-table"><tbody>
+<div id="individual-tabs" class="wt-tabs-individual"><div class="tab-content"><div class="tab-pane active show" id="fact-pane"><div class="wt-tab-facts" id="facts_content"><table class="table wt-facts-table"><tbody>
 ${facts('birth','Birth','1 January 1900')}${facts('relative','Birth of a son','1930','wt-relation-fact')}${facts('associate','Witness','1935','wt-associate-fact')}${facts('historic','Historic event','1940','wt-historic-fact')}
-</tbody></table></div>
+</tbody></table></div></div></div></div>
 <aside class="wt-family-navigator"><h2>Family navigator</h2><table class="table"><tbody><tr><th class="wt-family-navigator-label" id="father">Father</th><td><a href="/tree/example/individual/I2/Example">Example Parent</a></td></tr><tr><th class="wt-family-navigator-label" id="self">Himself</th><td><a href="/tree/example/individual/I1/Example">Example Person</a></td></tr></tbody></table></aside>
 <section id="stats">${table('stat','Individuals')}</section>
 <section class="wt-tab-relatives">${table('family','Spouse')}</section>
@@ -82,7 +82,10 @@ try {
   for(const sel of ['#birth th','#birth td','#relative th','#associate th','#historic th','#father','#self','#stat','#family','#notes','#media','#source','#nested-dir','#bio','#bio-title','#eyebrow','#narrative','#chapter-link','#context','#history-year','#story-event','#event-year','#gallery','#badge','#media-record']) await darkContrast(page,sel);
   assert.equal((await colors(page,'#bio')).image,'none','Biography gradient must not stay light');
   // Browser enhancement must resolve variables when a new tab or fact arrives in dark mode.
-  await page.locator('#facts_content tbody').evaluate(tbody=>{const row=document.createElement('tr');row.id='ajax-fact';row.innerHTML='<th scope="row"><div class="wt-fact-label">Occupation</div></th><td>Example occupation</td>';tbody.append(row);});
+  await page.locator('#fact-pane').evaluate(pane=>{
+    // The core AJAX tab contract replaces the pane's direct payload.
+    pane.innerHTML='<div class="wt-tab-facts" id="facts_content"><table class="table wt-facts-table"><tbody><tr id="ajax-fact"><th scope="row"><div class="wt-fact-label">Occupation</div></th><td>Example occupation</td></tr></tbody></table></div>';
+  });
   await page.locator('#ajax-fact .potts-responsive-fact-start').waitFor({state:'attached'});
   await darkContrast(page,'#ajax-fact th');await darkContrast(page,'#ajax-fact td');
   await page.screenshot({path:'/tmp/potts-appearance-records-'+dir+'.png',fullPage:true});
