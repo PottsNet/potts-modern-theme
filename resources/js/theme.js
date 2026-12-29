@@ -270,9 +270,9 @@
         'potts-fact-category-historic'
       );
       row.classList.add('potts-fact-category-' + category);
-      row.style.setProperty('border-left-color', palette.accent, 'important');
-      cells[0].style.setProperty('background-color', palette.background, 'important');
-      cells[0].style.setProperty('border-left-color', palette.accent, 'important');
+      row.style.setProperty('border-left-color', 'var(--potts-fact-' + category + '-edge, ' + palette.accent + ')', 'important');
+      cells[0].style.setProperty('background-color', 'var(--potts-fact-' + category + '-surface, ' + palette.background + ')', 'important');
+      cells[0].style.setProperty('border-left-color', 'var(--potts-fact-' + category + '-edge, ' + palette.accent + ')', 'important');
     });
   }
 
@@ -397,7 +397,7 @@
         cell.classList.add('potts-family-self-cell');
       }
 
-      cell.style.setProperty('background-color', isSelf ? '#efe3cb' : '#e3eadf', 'important');
+      cell.style.setProperty('background-color', isSelf ? 'var(--potts-family-self-surface, #efe3cb)' : 'var(--potts-family-role-surface, #e3eadf)', 'important');
       clearLegacyCellColours(cell, '');
     });
   }
@@ -944,7 +944,7 @@
 
     first.classList.add('potts-fact-summary-cell');
     first.setAttribute('data-potts-fact-title', originalFactLabel(first, label, titleElement));
-    first.style.setProperty('background-color', '#f2eadb', 'important');
+    first.style.setProperty('background-color', 'var(--potts-fact-label-surface, #f2eadb)', 'important');
     clearLegacyCellColours(first, 'potts-fact-title');
 
     const definitiveTitle = buildDefinitiveFactTitlePanel(first, label, titleElement);
@@ -954,7 +954,7 @@
 
     detailCells.forEach(function (cell) {
       cell.classList.add('potts-fact-detail-cell');
-      cell.style.setProperty('background-color', 'rgba(255,255,255,0.94)', 'important');
+      cell.style.setProperty('background-color', 'var(--potts-fact-detail-surface, rgba(255,255,255,0.94))', 'important');
       cell.style.setProperty('background-image', 'none', 'important');
     });
   }

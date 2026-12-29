@@ -124,6 +124,10 @@ def scope(selector):
         return re.sub(r'(?i)^html', 'html:where([data-bs-theme="dark"])',selector,count=1)
     if selector.startswith(':root'):
         return selector.replace(':root',':root:where([data-bs-theme="dark"])',1)
+    # Direction can be declared on html itself or on a nested container.
+    # Do not require a descendant [dir] when webtrees sets <html dir="ltr">.
+    if selector.startswith('[dir]'):
+        return SCOPE+selector+',\n'+SCOPE+' '+selector
     return SCOPE+' '+selector
 
 def rules(css):

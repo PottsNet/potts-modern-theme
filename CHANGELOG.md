@@ -1,3 +1,10 @@
+## [1.4.0-alpha.16] - 2026-12-30
+
+- Corrected dark styles on native webtrees pages that declare text direction on the root element (#46).
+- Kept fact labels, relative events, family navigation, media, notes, sources and statistics readable in dark mode, including dynamically loaded facts.
+- Adapted Potts Life Story Engine's Biography panels, headings, events, badges and links in dark mode while leaving light mode and print intact.
+- Added contrast regression coverage for left-to-right desktop and right-to-left mobile layouts, appearance changes and freshly loaded record rows.
+
 ## [1.4.0-alpha.15] - 2026-12-29
 
 - Corrected the negative full-viewport navigation margins when the native genealogy menu moves into the mobile drawer (#72).
