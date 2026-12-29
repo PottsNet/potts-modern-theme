@@ -1,0 +1,523 @@
+# Community translations contributed by Bernat Josep Banyuls i Sala.
+msgid ""
+msgstr "Project-Id-Version: potts-modern-theme\nLanguage: ca\nLast-Translator: Bernat Josep Banyuls i Sala\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s child"
+msgid_plural "%s children"
+msgstr[0] "%s fill"
+msgstr[1] "%s fills"
+
+msgid "A hard refresh may be needed after changing cached styles."
+msgstr "Pot ser necessari forçar la recàrrega després de canviar els estils emmagatzemats en memòria cau."
+
+msgid "A modern, responsive heritage theme for webtrees."
+msgstr "Un tema patrimonial modern i adaptable per a webtrees."
+
+msgid "A preview of cards, text, navigation and heritage accents."
+msgstr "Una vista prèvia de les targetes, el text, la navegació i els detalls patrimonials."
+
+msgid "A short introduction shown beneath the welcome heading."
+msgstr "Una introducció breu que es mostra davall de l'encapçalament de benvinguda."
+
+msgid "A tighter dashboard for information-rich homepages."
+msgstr "Un tauler més compacte per a pàgines d'inici amb molta informació."
+
+msgid "Accessibility"
+msgstr "Accessibilitat"
+
+msgid "Account and settings"
+msgstr "Compte i configuració"
+
+msgid "Add a media object"
+msgstr "Afig un objecte multimèdia"
+
+msgid "Add a prominent family-tree search field to the welcome panel."
+msgstr "Afig un camp de cerca destacat de l'arbre genealògic al panell de benvinguda."
+
+msgid "Adjust spacing within cards and between homepage blocks."
+msgstr "Ajusta l'espai dins de les targetes i entre els blocs de la pàgina d'inici."
+
+msgid "Appearance"
+msgstr "Aparença"
+
+msgid "Apply coordinated cards, headers, tables, forms and homepage presentation."
+msgstr "Aplica un estil coordinat a les targetes, capçaleres, taules, formularis i presentació de la pàgina d'inici."
+
+msgid "Biography"
+msgstr "Biografia"
+
+msgid "Bold"
+msgstr "Negreta"
+
+msgid "Born"
+msgstr "Naixement"
+
+msgid "Born %s in %s."
+msgstr "Va nàixer el %s a %s."
+
+msgid "Born %s."
+msgstr "Va nàixer el %s."
+
+msgid "Born in %s."
+msgstr "Va nàixer a %s."
+
+msgid "Burgundy"
+msgstr "Bordeus"
+
+msgid "Burgundy and archival ivory"
+msgstr "Bordeus i marfil d'arxiu"
+
+msgid "Card corners"
+msgstr "Cantons de les targetes"
+
+msgid "Card shadows"
+msgstr "Ombres de les targetes"
+
+msgid "Change the size of the modern genealogy menu icons."
+msgstr "Canvia la grandària de les icones modernes del menú de genealogia."
+
+msgid "Children"
+msgstr "Fills"
+
+msgid "Choose a complete colour scheme for the header, navigation, cards and page background."
+msgstr "Tria una combinació completa de colors per a la capçalera, la navegació, les targetes i el fons de la pàgina."
+
+msgid "Choose a flatter or more dimensional appearance."
+msgstr "Tria una aparença més plana o amb més profunditat."
+
+msgid "Choose lighter, standard or bolder headings, navigation and labels."
+msgstr "Tria encapçalaments, navegació i etiquetes més lleugers, normals o més destacats."
+
+msgid "Choose the overall spacing and presentation of the family-tree homepage."
+msgstr "Tria l'espaiat i la presentació generals de la pàgina d'inici de l'arbre genealògic."
+
+msgid "Classic"
+msgstr "Clàssic"
+
+msgid "Classic blocks"
+msgstr "Blocs clàssics"
+
+msgid "Close menu"
+msgstr "Tanca el menú"
+
+msgid "Colour preset"
+msgstr "Combinació de colors predefinida"
+
+msgid "Comfortable"
+msgstr "Còmode"
+
+msgid "Compact"
+msgstr "Compacte"
+
+msgid "Compact dashboard"
+msgstr "Tauler compacte"
+
+msgid "Content spacing"
+msgstr "Espaiat del contingut"
+
+msgid "Control how rounded cards, panels and controls appear."
+msgstr "Controla l'arredoniment de les targetes, els panells i els controls."
+
+msgid "Controls the width of the Family navigator on larger screens."
+msgstr "Controla l'amplària del navegador familiar en pantalles grans."
+
+msgid "Countries"
+msgstr "Països"
+
+msgid "Died"
+msgstr "Defunció"
+
+msgid "Died %s (%s)."
+msgstr "Va morir el %s (%s)."
+
+msgid "Died %s in %s%s."
+msgstr "Va morir el %s a %s%s."
+
+msgid "Died %s."
+msgstr "Va morir el %s."
+
+msgid "Died in %s%s."
+msgstr "Va morir a %s%s."
+
+msgid "Display consistent line icons beside Birth, Marriage, Occupation, Residence and other facts."
+msgstr "Mostra icones lineals coherents al costat de Naixement, Matrimoni, Ocupació, Residència i altres fets."
+
+msgid "Display modern icons with labels or use labels alone."
+msgstr "Mostra icones modernes amb etiquetes o només les etiquetes."
+
+msgid "Display the homepage introduction above the webtrees blocks."
+msgstr "Mostra la introducció de la pàgina d'inici damunt dels blocs de webtrees."
+
+msgid "Display the rotating family photograph banner beneath the menu."
+msgstr "Mostra el bàner rotatiu de fotografies familiars davall del menú."
+
+msgid "Enable Potts Modern Experience"
+msgstr "Activa l'experiència Potts Modern"
+
+msgid "Explore"
+msgstr "Explora"
+
+msgid "Family"
+msgstr "Família"
+
+msgid "Family Tree"
+msgstr "Arbre genealògic"
+
+msgid "Family history"
+msgstr "Història familiar"
+
+msgid "Full width"
+msgstr "Amplària completa"
+
+msgid "Header and navigation"
+msgstr "Capçalera i navegació"
+
+msgid "Heritage Purple"
+msgstr "Porpra patrimonial"
+
+msgid "Heritage purple and lilac"
+msgstr "Porpra patrimonial i lila"
+
+msgid "Higher contrast"
+msgstr "Contrast més alt"
+
+msgid "Homepage experience"
+msgstr "Experiència de la pàgina d'inici"
+
+msgid "Homepage style"
+msgstr "Estil de la pàgina d'inici"
+
+msgid "Icons and labels"
+msgstr "Icones i etiquetes"
+
+msgid "Immigrant"
+msgstr "Immigrant"
+
+msgid "Increase base text across the public site."
+msgstr "Augmenta la grandària del text base en tot el lloc públic."
+
+msgid "Increase the height of buttons, fields and selectors for easier use."
+msgstr "Augmenta l'alçària dels botons, camps i selectors per a facilitar-ne l'ús."
+
+msgid "Individual-page sidebar"
+msgstr "Barra lateral de la pàgina de persona"
+
+msgid "Individuals"
+msgstr "Persones"
+
+msgid "Integrate Potts Hero Slideshow"
+msgstr "Integra Potts Hero Slideshow"
+
+msgid "Labels only"
+msgstr "Només etiquetes"
+
+msgid "Large"
+msgstr "Gran"
+
+msgid "Larger"
+msgstr "Més gran"
+
+msgid "Larger controls"
+msgstr "Controls més grans"
+
+msgid "Layout"
+msgstr "Disposició"
+
+msgid "Leave blank to use the family-tree title automatically."
+msgstr "Deixa-ho en blanc per a utilitzar automàticament el títol de l'arbre genealògic."
+
+msgid "Life at a glance"
+msgstr "La vida d'una ullada"
+
+msgid "Life summary"
+msgstr "Resum vital"
+
+msgid "Light"
+msgstr "Lleuger"
+
+msgid "Lived"
+msgstr "Va viure"
+
+msgid "Lived in %s country."
+msgid_plural "Lived in %s countries."
+msgstr[0] "Va viure en %s país."
+msgstr[1] "Va viure en %s països."
+
+msgid "Main icon size"
+msgstr "Grandària de les icones principals"
+
+msgid "Main menu display"
+msgstr "Visualització del menú principal"
+
+msgid "Married"
+msgstr "Matrimoni"
+
+msgid "Married %s in %s."
+msgstr "Es va casar amb %s a %s."
+
+msgid "Married %s on %s in %s."
+msgstr "Es va casar amb %s el %s a %s."
+
+msgid "Married %s on %s."
+msgstr "Es va casar amb %s el %s."
+
+msgid "Married %s."
+msgstr "Es va casar amb %s."
+
+msgid "Menu"
+msgstr "Menú"
+
+msgid "Moderately rounded"
+msgstr "Moderadament arredonit"
+
+msgid "Mostly square"
+msgstr "Majoritàriament quadrat"
+
+msgid "Name, place or record"
+msgstr "Nom, lloc o registre"
+
+msgid "Names and personal details"
+msgstr "Noms i dades personals"
+
+msgid "No known portrait"
+msgstr "Sense retrat conegut"
+
+msgid "No photograph available"
+msgstr "No hi ha cap fotografia disponible"
+
+msgid "None"
+msgstr "Cap"
+
+msgid "Occupations"
+msgstr "Ocupacions"
+
+msgid "Ocean Blue"
+msgstr "Blau oceà"
+
+msgid "Ocean blue and mist"
+msgstr "Blau oceà i boirina"
+
+msgid "Open menu"
+msgstr "Obri el menú"
+
+msgid "Page width"
+msgstr "Amplària de la pàgina"
+
+msgid "Parent of %s child."
+msgid_plural "Parent of %s children."
+msgstr[0] "Progenitor de %s fill."
+msgstr[1] "Progenitor de %s fills."
+
+msgid "Parents"
+msgstr "Progenitors"
+
+msgid "Place hierarchy"
+msgstr "Jerarquia de llocs"
+
+msgid "Potts Green"
+msgstr "Verd Potts"
+
+msgid "Potts Modern"
+msgstr "Potts Modern"
+
+msgid "Potts Modern theme settings"
+msgstr "Configuració del tema Potts Modern"
+
+msgid "Potts green and parchment"
+msgstr "Verd Potts i pergamí"
+
+msgid "Preview"
+msgstr "Vista prèvia"
+
+msgid "Quick homepage styles"
+msgstr "Estils ràpids de la pàgina d'inici"
+
+msgid "Reduce animation"
+msgstr "Reduïx les animacions"
+
+msgid "Remove transitions and smooth scrolling throughout the theme."
+msgstr "Elimina les transicions i el desplaçament suau en tot el tema."
+
+msgid "Residences"
+msgstr "Residències"
+
+msgid "Restore all Potts Modern settings to their defaults?"
+msgstr "Vols restaurar tota la configuració de Potts Modern als valors predeterminats?"
+
+msgid "Restore defaults"
+msgstr "Restaura els valors predeterminats"
+
+msgid "Sandstone"
+msgstr "Gres"
+
+msgid "Sandstone and walnut"
+msgstr "Gres i noguera"
+
+msgid "Save settings"
+msgstr "Guarda la configuració"
+
+msgid "Save when you are happy with the preview."
+msgstr "Guarda els canvis quan estigues satisfet amb la vista prèvia."
+
+msgid "Search"
+msgstr "Busca"
+
+msgid "Search this family tree"
+msgstr "Busca en este arbre genealògic"
+
+msgid "Share"
+msgstr "Compartix"
+
+msgid "Show fewer events"
+msgstr "Mostra menys esdeveniments"
+
+msgid "Show homepage quick search"
+msgstr "Mostra la cerca ràpida de la pàgina d'inici"
+
+msgid "Show modern dropdown icons"
+msgstr "Mostra icones modernes als menús desplegables"
+
+msgid "Show modern fact and event icons"
+msgstr "Mostra icones modernes de fets i esdeveniments"
+
+msgid "Show more events"
+msgstr "Mostra més esdeveniments"
+
+msgid "Show the family photo strip"
+msgstr "Mostra la franja de fotografies familiars"
+
+msgid "Show welcome panel"
+msgstr "Mostra el panell de benvinguda"
+
+msgid "Sign in"
+msgstr "Inicia sessió"
+
+msgid "Sign out"
+msgstr "Tanca la sessió"
+
+msgid "Slate"
+msgstr "Pissarra"
+
+msgid "Slate and silver"
+msgstr "Pissarra i plata"
+
+msgid "Soft"
+msgstr "Suau"
+
+msgid "Soft and rounded"
+msgstr "Suau i arredonit"
+
+msgid "Sources"
+msgstr "Fonts"
+
+msgid "Spacious"
+msgstr "Espaiós"
+
+msgid "Spouses"
+msgstr "Cònjuges"
+
+msgid "Standard"
+msgstr "Estàndard"
+
+msgid "Standard suits most screens; Wide gives charts and books more room."
+msgstr "Estàndard és adequat per a la majoria de pantalles; Ample deixa més espai per als gràfics i els llibres."
+
+msgid "Storytelling"
+msgstr "Narració d'històries"
+
+msgid "Strengthen borders, links and keyboard focus indicators."
+msgstr "Reforça les vores, els enllaços i els indicadors de focus del teclat."
+
+msgid "Stronger"
+msgstr "Més destacat"
+
+msgid "Teal"
+msgstr "Verd blavós"
+
+msgid "Teal and sea glass"
+msgstr "Verd blavós i vidre de mar"
+
+msgid "Text size"
+msgstr "Grandària del text"
+
+msgid "The Potts Modern defaults have been restored."
+msgstr "S'han restaurat els valors predeterminats de Potts Modern."
+
+msgid "The Potts Modern settings have been saved."
+msgstr "S'ha guardat la configuració de Potts Modern."
+
+msgid "Theme preview"
+msgstr "Vista prèvia del tema"
+
+msgid "These settings apply site-wide whenever Potts Modern is the selected theme. Changes are easy to reverse using Restore defaults."
+msgstr "Esta configuració s’aplica a tot el lloc quan Potts Modern és el tema seleccionat. Els canvis es poden revertir fàcilment amb Restaura els valors predeterminats."
+
+msgid "Traditional webtrees blocks with subtle theme polish."
+msgstr "Blocs tradicionals de webtrees amb lleugers retocs d'estil."
+
+msgid "Typography weight"
+msgstr "Gruix de la tipografia"
+
+msgid "Use the refreshed line icons in Charts, Lists, Calendar and other dropdown menus."
+msgstr "Utilitza les icones lineals renovades en Gràfics, Llistes, Calendari i altres menús desplegables."
+
+msgid "Welcome heading"
+msgstr "Encapçalament de benvinguda"
+
+msgid "Welcome message"
+msgstr "Missatge de benvinguda"
+
+msgid "Welcome panel, quick search and generous spacing."
+msgstr "Panell de benvinguda, cerca ràpida i espaiat generós."
+
+msgid "When the slideshow module is present, move its homepage block above the welcome panel and allow it to span the page."
+msgstr "Quan el mòdul de presentació de diapositives estiga disponible, situa el seu bloc de la pàgina d’inici damunt del panell de benvinguda i permet que ocupe tota l’amplària."
+
+msgid "Wide"
+msgstr "Ample"
+
+msgid "Person navigation"
+msgstr ""
+
+msgid "Explore this person"
+msgstr ""
+
+msgid "Choose a section below to explore this person’s story, family, records, photographs and research."
+msgstr ""
+
+msgid "Unable to load the content."
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "Partner: %s."
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Restore global Potts Modern settings to their defaults?"
+msgstr ""
+
+msgid "Colour presets by family tree"
+msgstr ""
+
+msgid "Choose an optional colour preset for each tree. Trees without a preset use the global colour scheme. These settings are saved separately."
+msgstr ""
+
+msgid "Use global colour preset"
+msgstr ""
+
+msgid "Save tree colour presets"
+msgstr ""
+
+msgid "Discover the people, places and stories that shaped our family."
+msgstr ""
+
