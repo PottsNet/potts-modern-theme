@@ -162,3 +162,87 @@
 @media print {
   .potts-appearance-control { display:none !important; }
 }
+
+
+/* Issue #72: native header groups are reparented into the mobile drawer.
+   Foundation's full-viewport negative navbar margins only work in the original
+   header row; the masthead's white links do not work on the drawer surface. */
+@media screen and (max-width: 1199.98px) {
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer {
+    background: var(--potts-bg-2) !important;
+    color: var(--potts-ink) !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-primary-navigation, .wt-secondary-navigation) {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    white-space: normal !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: .35rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) > .nav-item {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) > .nav-item > :is(a, button),
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) .dropdown-item {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 3.25rem !important;
+    padding: .65rem .75rem !important;
+    border: 1px solid var(--potts-line) !important;
+    border-radius: 8px !important;
+    background: var(--potts-card-solid) !important;
+    color: var(--potts-ink) !important;
+    text-shadow: none !important;
+    /* Keep foreground and surface in sync when the appearance changes. */
+    transition: none !important;
+    text-align: start !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) > .nav-item > :is(a, button):is(:hover, :focus-visible, .show),
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) .dropdown-item:is(:hover, :focus-visible, .active) {
+    border-color: var(--potts-blue) !important;
+    background: var(--potts-bg) !important;
+    color: var(--potts-ink) !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) .dropdown-menu {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    background: var(--potts-bg-2) !important;
+    border-color: var(--potts-line) !important;
+    box-shadow: none !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.potts-nav-label, .potts-submenu-label) {
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow-wrap: anywhere !important;
+    text-align: start !important;
+  }
+  html[data-bs-theme="dark"] body.potts-mobile-navigation-ready .potts-mobile-menu-header {
+    background: var(--potts-dark-action) !important;
+    color: #fff !important;
+  }
+}
