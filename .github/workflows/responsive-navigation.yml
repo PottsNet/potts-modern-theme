@@ -14,6 +14,7 @@ on:
       - 'tests/dark-record-surfaces.mjs'
       - 'scripts/build-appearance-css.py'
       - 'tests/ux-regression.mjs'
+      - 'tests/homepage-regression.mjs'
       - 'tests/render-datatables.php'
       - 'resources/views/**'
       - 'PottsModernTheme.php'
@@ -86,3 +87,5 @@ jobs:
           if-no-files-found: ignore
       - name: Test tab loading, individual page facts and pagination
         run: node tests/ux-regression.mjs
+      - name: Test translated homepages and native favourites dropdowns
+        run: node tests/homepage-regression.mjs

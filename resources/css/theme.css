@@ -13357,3 +13357,38 @@ body.potts-edit-page form.wt-page-content.potts-edit-form .ts-dropdown input.dro
 .wt-chart-box .wt-chart-box-links .wt-chart-box-links-dropdown > a.dropdown-item > strong {
   font-weight: 750 !important;
 }
+
+
+/* #74: keep the native block's top corners rounded, even when an open
+   chart menu temporarily needs the card to allow overflow. */
+[data-potts-homepage] :is(.wt-block, .wt-side-block) > :is(.wt-block-header, .wt-side-block-header, .card-header):first-child {
+  border-top-left-radius: inherit !important;
+  border-top-right-radius: inherit !important;
+}
+
+/* #77: native tree and user favourites render chart-box dropdowns inside
+   two clipping surfaces: the favourite card and the person box. Only the
+   surface containing an open chart menu needs to allow overflow. Keep
+   Popper/Bootstrap responsible for positioning and keyboard interaction. */
+:is([data-potts-homepage], body.potts-dashboard-page) :is(.wt-block, .wt-side-block):is([class*="favorite" i], [class*="favourite" i]):has(.wt-chart-box-dropdown.show) {
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 20 !important;
+}
+
+:is([data-potts-homepage], body.potts-dashboard-page) :is(.wt-block, .wt-side-block):is([class*="favorite" i], [class*="favourite" i]) :is(.wt-block-content, .wt-side-block-content, .card-body):has(.wt-chart-box-dropdown.show) {
+  overflow: visible !important;
+}
+
+:is([data-potts-homepage], body.potts-dashboard-page) :is(.wt-block, .wt-side-block):is([class*="favorite" i], [class*="favourite" i]) .wt-chart-box:has(.wt-chart-box-dropdown.show) {
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 30 !important;
+}
+
+:is([data-potts-homepage], body.potts-dashboard-page) :is(.wt-block, .wt-side-block):is([class*="favorite" i], [class*="favourite" i]) .wt-chart-box-dropdown.show {
+  z-index: 40 !important;
+  max-width: calc(100vw - 2rem);
+  max-height: 65vh;
+  overflow-y: auto;
+}
