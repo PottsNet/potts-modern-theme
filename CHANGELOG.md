@@ -1,3 +1,55 @@
+## [1.4.0-alpha.18] - 2026-12-31
+
+- Keep the tree homepage layout independent of the selected language and prevent embedded editing forms or data blocks from styling the whole homepage as a separate page (#74).
+- Keep block headers rounded and allow open family/chart menus in Favourites to extend beyond the person and block cards (#77).
+- Add browser regression coverage for translated homepages, signed-in forms and native Favourites dropdowns.
+
+## 1.4.0-alpha.17 - 2026-12-30
+
+- Add Catalan translations; retain the existing Spanish catalogue.
+- Thanks to Bernat Josep Banyuls i Sala for the community translation contribution.
+
+## [1.4.0-alpha.16] - 2026-12-30
+
+- Corrected dark styles on native webtrees pages that declare text direction on the root element (#46).
+- Kept fact labels, relative events, family navigation, media, notes, sources and statistics readable in dark mode, including dynamically loaded facts.
+- Adapted Potts Life Story Engine's Biography panels, headings, events, badges and links in dark mode while leaving light mode and print intact.
+- Added contrast regression coverage for left-to-right desktop and right-to-left mobile layouts, appearance changes and freshly loaded record rows.
+
+## [1.4.0-alpha.15] - 2026-12-29
+
+- Corrected the negative full-viewport navigation margins when the native genealogy menu moves into the mobile drawer (#72).
+- Restored readable account and genealogy menu colours in light and dark modes, including appearance changes and dropdown rows.
+- Added responsive geometry and contrast regressions covering the reported 574px viewport, native direction-aware markup and representative feature links.
+
+## [1.4.0-alpha.14] - 2026-12-29
+
+- Included the missing per-tree colour palette settings, built-in welcome text and other missing translation keys (#68).
+- Added Dutch translations for the new entries while retaining TheDutchJewel’s existing catalogue.
+- Preserved webtrees’ original fact label case in individual pages, including Dutch sentences and mixed-case acronyms (#69).
+- Kept customised and blank welcome messages unchanged and localised only the built-in default.
+- Added PHP and browser regression coverage for webtrees 2.2.7 and 2.2.8.
+
+## [1.4.0-alpha.13] - 2026-12-28
+
+- Added experimental visitor Light, Dark and System preference without changing administrator colour presets (#46).
+- Adapted existing theme colour declarations and added contrast, persistence and navigation regression tests.
+- Added dark-mode contrast integration for the theme-following Potts Hero Slideshow and genealogy navigation icons. Explicit slideshow palettes retain their own colours.
+
+## [1.4.0-alpha.12] - 2026-12-27
+
+- Added optional colour presets per family tree, with global inheritance and separate administrator controls (#39).
+- Distinguished spouse-family links from other chart menu links (#47).
+- Added PHP and browser regression coverage for both features.
+
+## [1.4.0-alpha.11] - 2026-12-27
+
+- Fixed phone and tablet navigation and the current-tree title link (#48, #49).
+- Fixed clipped existing-media dropdowns on editing forms (#51).
+- Integrated list pagination and individual-page AJAX/loading improvements (#52).
+- Integrated refreshed German translations (#56).
+- Added automated webtrees 2.2.7 browser and PHP regression checks.
+
 ## [1.4.0-alpha.8] - 2026-08-24
 
 - Integrated community German translation updates from PR #20.

@@ -25,6 +25,8 @@ use Fisharebest\Webtrees\Module\ModuleCustomTrait;
 use Fisharebest\Webtrees\Module\ModuleThemeInterface;
 use Fisharebest\Webtrees\Module\ModuleThemeTrait;
 use Fisharebest\Webtrees\Registry;
+use Fisharebest\Webtrees\Services\TreeService;
+use Fisharebest\Webtrees\Tree;
 use Fisharebest\Webtrees\Validator;
 use Fisharebest\Webtrees\View;
 use Psr\Http\Message\ResponseInterface;
@@ -83,7 +85,47 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         'WELCOME_TEXT'          => 'Discover the people, places and stories that shaped our family.',
     ];
 
-    private const CUSTOM_VERSION = '1.4.0-alpha.10';
+    private const TREE_PALETTE_PREFERENCE = 'POTTS_MODERN_THEME_PALETTE';
+
+    private const PALETTES = [
+        'heritage' => [
+            'bg' => '#edf1e9', 'bg2' => '#fbfcf7', 'ink' => '#26352e', 'muted' => '#66736c',
+            'blue' => '#416b56', 'blue_dark' => '#203e34', 'gold' => '#a88a52', 'green' => '#55715e',
+            'header1' => '#203e34', 'header2' => '#416b56',
+        ],
+        'ocean' => [
+            'bg' => '#eaf1f6', 'bg2' => '#fbfdff', 'ink' => '#20313d', 'muted' => '#61727e',
+            'blue' => '#246f98', 'blue_dark' => '#17455f', 'gold' => '#b18b45', 'green' => '#4f746c',
+            'header1' => '#17455f', 'header2' => '#246f98',
+        ],
+        'claret' => [
+            'bg' => '#f2ece8', 'bg2' => '#fffaf4', 'ink' => '#342b2d', 'muted' => '#74676a',
+            'blue' => '#743c4a', 'blue_dark' => '#4d2731', 'gold' => '#aa8954', 'green' => '#66745f',
+            'header1' => '#4d2731', 'header2' => '#743c4a',
+        ],
+        'purple' => [
+            'bg' => '#f1edf5', 'bg2' => '#fdfbff', 'ink' => '#302b38', 'muted' => '#6d6676',
+            'blue' => '#6b4f83', 'blue_dark' => '#453355', 'gold' => '#b08a4d', 'green' => '#657363',
+            'header1' => '#453355', 'header2' => '#6b4f83',
+        ],
+        'slate' => [
+            'bg' => '#edf0f2', 'bg2' => '#fcfdfe', 'ink' => '#29343b', 'muted' => '#67737a',
+            'blue' => '#536b78', 'blue_dark' => '#344650', 'gold' => '#a9864b', 'green' => '#607268',
+            'header1' => '#344650', 'header2' => '#536b78',
+        ],
+        'teal' => [
+            'bg' => '#eaf3f1', 'bg2' => '#fbfefd', 'ink' => '#203633', 'muted' => '#607672',
+            'blue' => '#2c786f', 'blue_dark' => '#194c47', 'gold' => '#af8b45', 'green' => '#4f7564',
+            'header1' => '#194c47', 'header2' => '#2c786f',
+        ],
+        'sandstone' => [
+            'bg' => '#eee4d3', 'bg2' => '#fffaf1', 'ink' => '#3d3026', 'muted' => '#786a5d',
+            'blue' => '#765038', 'blue_dark' => '#4e3424', 'gold' => '#b27b33', 'green' => '#68745a',
+            'header1' => '#4a3022', 'header2' => '#765038',
+        ],
+    ];
+
+    private const CUSTOM_VERSION = '1.4.0-alpha.18';
     private const LATEST_VERSION_URL = 'https://raw.githubusercontent.com/PottsNet/potts-modern-theme/main/latest-version.txt';
 
     public function title(): string
@@ -161,10 +203,12 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         View::registerCustomView('::tree-page', 'potts-modern::tree-page');
         View::registerCustomView('::individual-page', 'potts-modern::individual-page');
         View::registerCustomView('::individual-page-tabs', 'potts-modern::individual-page-tabs');
+        View::registerCustomView('::lists/datatables-attributes', 'potts-modern::lists/datatables-attributes');
 
         View::pushunique('styles');
         echo $this->iconStyle();
         echo $this->settingsStyle();
+        echo $this->appearanceScript();
         View::endpushunique();
 
         View::pushunique('javascript');
@@ -181,9 +225,18 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
      */
     public function stylesheets(): array
     {
+        $palette_style = $this->currentTreePaletteStyle();
+        if ($palette_style !== '') {
+            View::pushunique('styles');
+            echo $palette_style;
+            View::endpushunique();
+        }
+
         return [
             $this->assetUrl('css/foundation.min.css'),
             $this->assetUrl('css/theme.css'),
+            $this->assetUrl('css/appearance-dark.generated.css'),
+            $this->assetUrl('css/appearance.css'),
         ];
     }
 
@@ -201,14 +254,18 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         // must still be able to open its settings while another theme is active.
         View::registerNamespace('potts-modern', $this->resourcesFolder() . 'views/');
 
+        $settings = $this->settings();
+        $settings['WELCOME_TEXT'] = self::localiseWelcomeText($settings['WELCOME_TEXT']);
+
         return $this->viewResponse('potts-modern::admin/settings', [
             'title'       => I18N::translate('Potts Modern theme settings'),
             'action_url'  => route('module', [
                 'module' => $this->name(),
                 'action' => 'Admin',
             ]),
-            'settings'    => $this->settings(),
+            'settings'    => $settings,
             'choices'     => $this->settingChoices(),
+            'tree_palettes' => $this->treePaletteRows(Registry::container()->get(TreeService::class)->all()),
             'saved'       => Validator::queryParams($request)->boolean('saved', false),
             'reset'       => Validator::queryParams($request)->boolean('reset', false),
             'version'     => $this->customModuleVersion(),
@@ -223,18 +280,41 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         $data   = is_array($parsed) ? $parsed : [];
         $task   = isset($data['task']) && is_string($data['task']) ? $data['task'] : 'save';
 
+        if ($task === 'save_tree_palettes') {
+            $submitted = $data['tree_palette'] ?? [];
+            if (is_array($submitted)) {
+                $this->saveTreePalettes($submitted, Registry::container()->get(TreeService::class)->all());
+            }
+
+            return redirect(route('module', [
+                'module' => $this->name(),
+                'action' => 'Admin',
+                'saved'  => '1',
+            ]));
+        }
+
+        // Convert an unchanged, localised built-in message back to its
+        // canonical preference before saving. Custom and empty messages stay
+        // as entered, even when an administrator uses a different language.
+        $welcome = [];
+        foreach (['WELCOME_HEADING', 'WELCOME_TEXT'] as $key) {
+            $field = strtolower($key);
+            $value = isset($data[$field]) && is_string($data[$field]) ? trim($data[$field]) : self::DEFAULTS[$key];
+            $welcome[$key] = $key === 'WELCOME_TEXT'
+                ? self::canonicalWelcomeText($this->getPreference($key, self::DEFAULTS[$key]), $value)
+                : $value;
+        }
+
         if ($task === 'reset') {
             foreach (self::DEFAULTS as $key => $value) {
                 $this->setPreference($key, $value);
             }
 
-            foreach (['WELCOME_HEADING', 'WELCOME_TEXT'] as $key) {
-            $field = strtolower($key);
-            $value = isset($data[$field]) && is_string($data[$field]) ? trim($data[$field]) : self::DEFAULTS[$key];
-            $this->setPreference($key, $value);
-        }
+            foreach ($welcome as $key => $value) {
+                $this->setPreference($key, $value);
+            }
 
-        return redirect(route('module', [
+            return redirect(route('module', [
                 'module' => $this->name(),
                 'action' => 'Admin',
                 'reset'  => '1',
@@ -258,9 +338,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
             $this->setPreference($key, $value);
         }
 
-        foreach (['WELCOME_HEADING', 'WELCOME_TEXT'] as $key) {
-            $field = strtolower($key);
-            $value = isset($data[$field]) && is_string($data[$field]) ? trim($data[$field]) : self::DEFAULTS[$key];
+        foreach ($welcome as $key => $value) {
             $this->setPreference($key, $value);
         }
 
@@ -269,6 +347,20 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
             'action' => 'Admin',
             'saved'  => '1',
         ]));
+    }
+
+    public static function localiseWelcomeText(string $text): string
+    {
+        return $text === self::DEFAULTS['WELCOME_TEXT']
+            ? I18N::translate('Discover the people, places and stories that shaped our family.')
+            : $text;
+    }
+
+    private static function canonicalWelcomeText(string $previous, string $submitted): string
+    {
+        return $previous === self::DEFAULTS['WELCOME_TEXT'] && $submitted === self::localiseWelcomeText($previous)
+            ? $previous
+            : $submitted;
     }
 
     private function assertAdministrator(ServerRequestInterface $request): void
@@ -366,47 +458,82 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         ];
     }
 
+    /** Palette declarations shared by the site-wide and per-tree styles. */
+    private function paletteCss(string $name): string
+    {
+        $palette = self::PALETTES[$name];
+
+        return ':root{' .
+            '--potts-palette-accent:' . $palette['blue'] . ';' .
+            '--potts-palette-gold:' . $palette['gold'] . ';' .
+            '--potts-palette-green:' . $palette['green'] . ';' .
+            '--potts-bg:' . $palette['bg'] . ';' .
+            '--potts-bg-2:' . $palette['bg2'] . ';' .
+            '--potts-ink:' . $palette['ink'] . ';' .
+            '--potts-muted:' . $palette['muted'] . ';' .
+            '--potts-blue:' . $palette['blue'] . ';' .
+            '--potts-blue-dark:' . $palette['blue_dark'] . ';' .
+            '--potts-gold:' . $palette['gold'] . ';' .
+            '--potts-green:' . $palette['green'] . ';' .
+            '}' .
+            'body>header,header[role="banner"],.wt-header-wrapper,#header,#top-header{background:linear-gradient(135deg,' . $palette['header1'] . ' 0%, ' . $palette['header2'] . ' 100%)!important;}';
+    }
+
+    /**
+     * The core resolves the authorised tree in Router, *after* boot().
+     * Read the routed request only when the frontend layout asks for styles.
+     * A request with no tree, or an invalid/unset override, keeps the global
+     * palette already emitted in boot(). No URL parsing or session fallback.
+     */
+    private function currentTreePaletteStyle(): string
+    {
+        $container = Registry::container();
+        if (!$container->has(ServerRequestInterface::class)) {
+            return '';
+        }
+
+        $request = $container->get(ServerRequestInterface::class);
+        $tree = $request->getAttribute('tree');
+        if (!$tree instanceof Tree) {
+            return '';
+        }
+
+        $palette = $tree->getPreference(self::TREE_PALETTE_PREFERENCE, '');
+        if (!array_key_exists($palette, self::PALETTES)) {
+            return '';
+        }
+
+        return "\n<style id=\"potts-modern-tree-palette\">" . $this->paletteCss($palette) . "</style>\n";
+    }
+
+    /** @return array<int,array{title:string,palette:string}> */
+    private function treePaletteRows(iterable $trees): array
+    {
+        $rows = [];
+        foreach ($trees as $tree) {
+            $palette = $tree->getPreference(self::TREE_PALETTE_PREFERENCE, '');
+            $rows[$tree->id()] = [
+                'title' => $tree->title(),
+                'palette' => array_key_exists($palette, self::PALETTES) ? $palette : '',
+            ];
+        }
+        return $rows;
+    }
+
+    /** Save only submitted, valid overrides for trees returned by TreeService. */
+    private function saveTreePalettes(array $submitted, iterable $trees): void
+    {
+        foreach ($trees as $tree) {
+            $palette = $submitted[$tree->id()] ?? null;
+            if (is_string($palette) && ($palette === '' || array_key_exists($palette, self::PALETTES))) {
+                $tree->setPreference(self::TREE_PALETTE_PREFERENCE, $palette);
+            }
+        }
+    }
+
     private function settingsStyle(): string
     {
         $settings = $this->settings();
-
-        $palettes = [
-            'heritage' => [
-                'bg' => '#edf1e9', 'bg2' => '#fbfcf7', 'ink' => '#26352e', 'muted' => '#66736c',
-                'blue' => '#416b56', 'blue_dark' => '#203e34', 'gold' => '#a88a52', 'green' => '#55715e',
-                'header1' => '#203e34', 'header2' => '#416b56',
-            ],
-            'ocean' => [
-                'bg' => '#eaf1f6', 'bg2' => '#fbfdff', 'ink' => '#20313d', 'muted' => '#61727e',
-                'blue' => '#246f98', 'blue_dark' => '#17455f', 'gold' => '#b18b45', 'green' => '#4f746c',
-                'header1' => '#17455f', 'header2' => '#246f98',
-            ],
-            'claret' => [
-                'bg' => '#f2ece8', 'bg2' => '#fffaf4', 'ink' => '#342b2d', 'muted' => '#74676a',
-                'blue' => '#743c4a', 'blue_dark' => '#4d2731', 'gold' => '#aa8954', 'green' => '#66745f',
-                'header1' => '#4d2731', 'header2' => '#743c4a',
-            ],
-            'purple' => [
-                'bg' => '#f1edf5', 'bg2' => '#fdfbff', 'ink' => '#302b38', 'muted' => '#6d6676',
-                'blue' => '#6b4f83', 'blue_dark' => '#453355', 'gold' => '#b08a4d', 'green' => '#657363',
-                'header1' => '#453355', 'header2' => '#6b4f83',
-            ],
-            'slate' => [
-                'bg' => '#edf0f2', 'bg2' => '#fcfdfe', 'ink' => '#29343b', 'muted' => '#67737a',
-                'blue' => '#536b78', 'blue_dark' => '#344650', 'gold' => '#a9864b', 'green' => '#607268',
-                'header1' => '#344650', 'header2' => '#536b78',
-            ],
-            'teal' => [
-                'bg' => '#eaf3f1', 'bg2' => '#fbfefd', 'ink' => '#203633', 'muted' => '#607672',
-                'blue' => '#2c786f', 'blue_dark' => '#194c47', 'gold' => '#af8b45', 'green' => '#4f7564',
-                'header1' => '#194c47', 'header2' => '#2c786f',
-            ],
-            'sandstone' => [
-                'bg' => '#eee4d3', 'bg2' => '#fffaf1', 'ink' => '#3d3026', 'muted' => '#786a5d',
-                'blue' => '#765038', 'blue_dark' => '#4e3424', 'gold' => '#b27b33', 'green' => '#68745a',
-                'header1' => '#4a3022', 'header2' => '#765038',
-            ],
-        ];
 
         $page_widths = ['standard' => '1260px', 'wide' => '1480px', 'full' => '100%'];
         $radii = [
@@ -432,22 +559,13 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
             'bold' => ['heading' => '850', 'navigation' => '800', 'label' => '750', 'emphasis' => '750'],
         ];
 
-        $palette = $palettes[$settings['PALETTE']];
         $radius = $radii[$settings['CORNERS']];
         $shadow = $shadows[$settings['SHADOWS']];
         $space = $spacing[$settings['CONTENT_SPACING']];
         $font_size = $settings['TEXT_SIZE'] === 'large' ? '17.2px' : '16px';
         $weight = $weights[$settings['FONT_WEIGHT']];
 
-        $css = ':root{' .
-            '--potts-bg:' . $palette['bg'] . ';' .
-            '--potts-bg-2:' . $palette['bg2'] . ';' .
-            '--potts-ink:' . $palette['ink'] . ';' .
-            '--potts-muted:' . $palette['muted'] . ';' .
-            '--potts-blue:' . $palette['blue'] . ';' .
-            '--potts-blue-dark:' . $palette['blue_dark'] . ';' .
-            '--potts-gold:' . $palette['gold'] . ';' .
-            '--potts-green:' . $palette['green'] . ';' .
+        $css = $this->paletteCss($settings['PALETTE']) . ':root{' .
             '--potts-radius:' . $radius['large'] . ';' .
             '--potts-radius-sm:' . $radius['small'] . ';' .
             '--potts-shadow:' . $shadow['large'] . ';' .
@@ -469,7 +587,6 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
             'html body :is(label,.form-label,.col-form-label,.wt-page-options-label,th,.table th){font-weight:var(--potts-weight-label)!important;}' .
             'html body :is(label,.form-label,.col-form-label,.wt-page-options-label,th,.table th){font-weight:var(--potts-weight-label)!important;}' .
             'html body :is(strong,b,.fw-bold){font-weight:var(--potts-weight-emphasis)!important;}' .
-            'body>header,header[role="banner"],.wt-header-wrapper,#header,#top-header{background:linear-gradient(135deg,' . $palette['header1'] . ' 0%, ' . $palette['header2'] . ' 100%)!important;}' .
             'body.wt-control-panel>header>.nav>.nav-item>.nav-link{color:#fff!important;text-decoration:none!important;}' .
             'body.wt-control-panel>header>.nav>.nav-item>.nav-link:is(:hover,:focus-visible,.show){color:#fff!important;background:rgba(255,255,255,.13)!important;}' .
             'body.wt-control-panel>header>.nav>.nav-item>.dropdown-toggle::after{border-top-color:currentColor!important;}' .
@@ -499,7 +616,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         }
 
         if ($settings['HIGH_CONTRAST'] === '1') {
-            $css .= 'html body{--potts-line:rgba(20,31,36,.28);--potts-card:rgba(255,255,255,.99);--potts-card-solid:#fff;}html body a{text-decoration-thickness:.13em!important;}html body :focus-visible{outline:3px solid var(--potts-gold)!important;outline-offset:3px!important;}';
+            $css .= 'html:not([data-bs-theme=dark]) body{--potts-line:rgba(20,31,36,.28);--potts-card:rgba(255,255,255,.99);--potts-card-solid:#fff;}html body a{text-decoration-thickness:.13em!important;}html body :focus-visible{outline:3px solid var(--potts-gold)!important;outline-offset:3px!important;}';
         }
 
         if ($settings['REDUCED_MOTION'] === '1') {
@@ -513,6 +630,28 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         $css .= '.potts-homepage{display:flex;flex-direction:column;gap:var(--potts-setting-gap);}.potts-home-intro{position:relative;overflow:hidden;padding:clamp(1.15rem,3vw,2.25rem);border:1px solid color-mix(in srgb,var(--potts-blue) 20%,transparent);border-radius:var(--potts-radius);background:linear-gradient(135deg,var(--potts-bg-2),color-mix(in srgb,var(--potts-bg) 82%,#fff));box-shadow:var(--potts-shadow-soft);}.potts-home-intro::after{content:"";position:absolute;right:-4rem;top:-5rem;width:15rem;height:15rem;border-radius:50%;background:color-mix(in srgb,var(--potts-gold) 14%,transparent);pointer-events:none;}.potts-home-intro-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.62fr);gap:1.25rem;align-items:center;}.potts-home-kicker{margin:0 0 .35rem;color:var(--potts-blue);font-weight:var(--potts-weight-navigation);letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;}.potts-home-heading{margin:0 0 .45rem;color:var(--potts-ink);font-weight:var(--potts-weight-heading);font-size:clamp(1.55rem,3vw,2.45rem);}.potts-home-copy{margin:0;color:var(--potts-muted);font-size:1.05rem;max-width:62ch;}.potts-home-search{padding:.85rem;border-radius:var(--potts-radius-sm);background:rgba(255,255,255,.84);border:1px solid color-mix(in srgb,var(--potts-blue) 14%,transparent);}.potts-home-search label{display:block;margin-bottom:.4rem;color:var(--potts-ink);font-weight:var(--potts-weight-label);}.potts-homepage-style-compact .potts-home-blocks>.row{--bs-gutter-x:.85rem;--bs-gutter-y:.85rem;}.potts-homepage-style-compact .wt-block-content,.potts-homepage-style-compact .card-body{padding:.78rem!important;}.potts-homepage-style-classic .potts-home-intro{box-shadow:none;}.potts-home-hero-host{order:-2;width:100%;}.potts-home-hero-host>*{margin-bottom:0!important;}.potts-home-empty-column{display:none!important;}@media(max-width:767.98px){.potts-home-intro-grid{grid-template-columns:1fr;}.potts-home-intro{padding:1rem;}}';
 
         return "\n<style id=\"potts-modern-theme-settings\">" . $css . "</style>\n";
+    }
+
+    /** Apply the browser preference in the document head before body rendering. */
+    private function appearanceScript(): string
+    {
+        $filename = $this->resourcesFolder() . 'js/appearance.js';
+        $script = is_readable($filename) ? file_get_contents($filename) : false;
+
+        if ($script === false || $script === '') {
+            return '';
+        }
+
+        $labels = json_encode([
+            'appearance' => I18N::translate('Appearance'),
+            'light'      => I18N::translate('Light'),
+            'dark'       => I18N::translate('Dark'),
+            'system'     => I18N::translate('System'),
+        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+
+        return "\n<script id=\"potts-modern-appearance\">window.PottsModernAppearanceLabels=" .
+            ($labels === false ? '{}' : $labels) . ';' .
+            str_replace('</script', '<\/script', $script) . "</script>\n";
     }
 
     private function iconStyle(): string

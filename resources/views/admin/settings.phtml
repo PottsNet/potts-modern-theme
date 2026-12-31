@@ -9,6 +9,7 @@ use Fisharebest\Webtrees\I18N;
  * @var string $action_url
  * @var array<string,string> $settings
  * @var array<string,array<string,string>> $choices
+ * @var array<int,array{title:string,palette:string}> $tree_palettes
  * @var bool $saved
  * @var bool $reset
  * @var string $version
@@ -295,11 +296,36 @@ body:has(.potts-settings-page) :is(
                 <div class="form-text"><?= e($t('A hard refresh may be needed after changing cached styles.')) ?></div>
             </div>
             <div class="btn-group" role="group">
-                <button class="btn btn-outline-secondary" type="submit" name="task" value="reset" onclick="return confirm(<?= e(json_encode($t('Restore all Potts Modern settings to their defaults?'))) ?>)"><?= e($t('Restore defaults')) ?></button>
+                <button class="btn btn-outline-secondary" type="submit" name="task" value="reset" onclick="return confirm(<?= e(json_encode($t('Restore global Potts Modern settings to their defaults?'))) ?>)"><?= e($t('Restore defaults')) ?></button>
                 <button class="btn btn-primary" type="submit" name="task" value="save"><?= e($t('Save settings')) ?></button>
             </div>
         </div>
     </form>
+    <?php if ($tree_palettes !== []) : ?>
+        <form action="<?= e($action_url) ?>" method="post" class="mt-4">
+            <?= csrf_field() ?>
+            <section class="potts-settings-section">
+                <header><h3><?= e($t('Colour presets by family tree')) ?></h3></header>
+                <div class="p-3">
+                    <p class="form-text"><?= e($t('Choose an optional colour preset for each tree. Trees without a preset use the global colour scheme. These settings are saved separately.')) ?></p>
+                    <?php foreach ($tree_palettes as $tree_id => $tree_palette) : ?>
+                        <div class="row align-items-center mb-3">
+                            <label class="col-sm-5 col-form-label" for="potts-tree-palette-<?= e((string) $tree_id) ?>"><?= e($tree_palette['title']) ?></label>
+                            <div class="col-sm-7">
+                                <select class="form-select" id="potts-tree-palette-<?= e((string) $tree_id) ?>" name="tree_palette[<?= e((string) $tree_id) ?>]">
+                                    <option value="" <?= $tree_palette['palette'] === '' ? 'selected' : '' ?>><?= e($t('Use global colour preset')) ?></option>
+                                    <?php foreach ($choices['PALETTE'] as $key => $label) : ?>
+                                        <option value="<?= e($key) ?>" <?= $tree_palette['palette'] === $key ? 'selected' : '' ?>><?= e($label) ?></option>
+                                    <?php endforeach ?>
+                                </select>
+                            </div>
+                        </div>
+                    <?php endforeach ?>
+                    <button class="btn btn-primary" type="submit" name="task" value="save_tree_palettes"><?= e($t('Save tree colour presets')) ?></button>
+                </div>
+            </section>
+        </form>
+    <?php endif ?>
 </div>
 
 <script>

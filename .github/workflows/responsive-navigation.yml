@@ -1,0 +1,91 @@
+name: Responsive navigation regression
+on:
+  pull_request:
+    paths:
+      - 'resources/js/**'
+      - 'resources/css/**'
+      - 'tests/responsive-navigation.mjs'
+      - 'tests/media-dropdown.mjs'
+      - 'tests/chart-family-links.mjs'
+      - 'tests/tree-palettes.php'
+      - 'tests/tree-palettes.mjs'
+      - 'tests/appearance.mjs'
+      - 'tests/hero-appearance.mjs'
+      - 'tests/dark-record-surfaces.mjs'
+      - 'scripts/build-appearance-css.py'
+      - 'tests/ux-regression.mjs'
+      - 'tests/homepage-regression.mjs'
+      - 'tests/render-datatables.php'
+      - 'resources/views/**'
+      - 'PottsModernTheme.php'
+      - '.github/workflows/responsive-navigation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        webtrees: ['2.2.7', '2.2.8']
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download webtrees ${{ matrix.webtrees }}
+        run: |
+          curl --fail --location --retry 3 https://github.com/fisharebest/webtrees/releases/download/${{ matrix.webtrees }}/webtrees-${{ matrix.webtrees }}.zip -o /tmp/webtrees.zip
+          unzip -q /tmp/webtrees.zip -d /tmp
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Check scripts
+        run: |
+          node --check resources/js/theme.js
+          node --check resources/js/appearance.js
+          python3 scripts/build-appearance-css.py --check
+          node --check resources/js/alpha9-fixes.js
+          node --check resources/js/individual-tabs.js
+      - name: Test desktop, tablet, phone, guests and administrators
+        run: node tests/responsive-navigation.mjs
+      - name: Test existing-media selector clipping
+        run: node tests/media-dropdown.mjs
+      - name: Test chart family link distinction
+        run: node tests/chart-family-links.mjs
+      - name: Validate PHP views and DataTables attributes
+        run: |
+          php -l PottsModernTheme.php
+          php -l resources/views/admin/settings.phtml
+          php -l resources/views/individual-page-tabs.phtml
+          php -l resources/views/lists/datatables-attributes.phtml
+          php tests/render-datatables.php
+      - name: Test per-tree palette inheritance and CSS
+        run: |
+          php tests/tree-palettes.php
+          node tests/tree-palettes.mjs
+      - name: Test visitor appearance controls and representative contrast
+        run: node tests/appearance.mjs
+      - name: Test Hero Slideshow appearance integration
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/PottsNet/potts-hero-slideshow/79d791929b50040f91835a656102dc8213d69db7/resources/css/hero.css -o /tmp/potts-hero.css
+          test "$(git hash-object /tmp/potts-hero.css)" = 2b6609642bfee7d95a7c669219a9b81826a488d5
+          node tests/hero-appearance.mjs
+      - name: Test dark record surfaces and Life Story Engine integration
+        run: |
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/PottsNet/potts-life-story-engine/f4b615678a23f8faa81525e074def466369b991a/resources/css/life-story.css -o /tmp/potts-life-story.css
+          test "$(git hash-object /tmp/potts-life-story.css)" = 5b240310781281beeefc3294bd03512e1611bf5d
+          node tests/dark-record-surfaces.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: appearance-preview-${{ matrix.webtrees }}
+          path: /tmp/potts-appearance-*.png
+          if-no-files-found: ignore
+      - name: Test tab loading, individual page facts and pagination
+        run: node tests/ux-regression.mjs
+      - name: Test translated homepages and native favourites dropdowns
+        run: node tests/homepage-regression.mjs

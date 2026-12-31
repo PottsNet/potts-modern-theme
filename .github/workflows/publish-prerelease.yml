@@ -1,0 +1,106 @@
+name: Publish a verified theme prerelease
+
+# Explicit opt-in only; this workflow never advances the normal update feed.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version without v (must be a prerelease)
+        required: true
+        type: string
+      package_run_id:
+        description: Successful Validate installation ZIP run ID
+        required: true
+        type: string
+      tested_commit:
+        description: Full head SHA tested by the package and browser checks
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: theme-prerelease-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+      RUN_ID: ${{ inputs.package_run_id }}
+      TESTED: ${{ inputs.tested_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Match successful checks and package to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta|rc)\.[0-9]+$ ]]
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$TESTED" =~ ^[0-9a-f]{40}$ ]]
+          grep -Fq "private const CUSTOM_VERSION = '$VERSION';" PottsModernTheme.php
+          git merge-base --is-ancestor "$TESTED" HEAD
+          git diff --exit-code "$TESTED" HEAD -- module.php PottsModernTheme.php composer.json resources LICENSE README.md CHANGELOG.md UPLOAD_INSTRUCTIONS.txt "RELEASE_NOTES_$VERSION.md"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > "$RUNNER_TEMP/package-run.json"
+          jq -e --arg sha "$TESTED" --arg repo "$GITHUB_REPOSITORY" '
+            .name == "Validate installation ZIP" and .conclusion == "success"
+            and .head_sha == $sha and .head_repository.full_name == $repo
+          ' "$RUNNER_TEMP/package-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$TESTED&event=pull_request&per_page=100" > "$RUNNER_TEMP/browser-runs.json"
+          jq -e 'any(.workflow_runs[]; .name == "Responsive navigation regression" and .conclusion == "success")' "$RUNNER_TEMP/browser-runs.json"
+      - name: Download and verify the already-tested archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/theme-package"
+          gh run download "$RUN_ID" --name verified-theme-package --dir "$RUNNER_TEMP/theme-package"
+          archive="potts_modern_theme-$VERSION.zip"
+          checksum="potts_modern_theme-$VERSION-SHA256SUMS.txt"
+          cd "$RUNNER_TEMP/theme-package"
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 2
+          test -f "$archive" && test -f "$checksum"
+          test "$(wc -l < "$checksum")" -eq 1
+          grep -Eq "^[a-f0-9]{64}  $archive$" "$checksum"
+          sha256sum -c "$checksum"
+          unzip -tq "$archive"
+          python3 - "$GITHUB_WORKSPACE" "$archive" "$VERSION" <<'PY'
+          import pathlib, sys, zipfile
+          workspace, archive, version = sys.argv[1:]
+          base = pathlib.Path(workspace)
+          files = ["module.php", "PottsModernTheme.php", "composer.json", "LICENSE",
+                   "README.md", "CHANGELOG.md", "UPLOAD_INSTRUCTIONS.txt", f"RELEASE_NOTES_{version}.md"]
+          files += [p.relative_to(base).as_posix() for p in (base/"resources").rglob("*") if p.is_file()]
+          root = "potts_modern_theme/"
+          with zipfile.ZipFile(archive) as z:
+              entries = [n for n in z.namelist() if not n.endswith("/")]
+              assert len(entries) == len(set(entries))
+              assert set(entries) == {root + p for p in files + ["latest-version.txt"]}
+              for name in files:
+                  assert z.read(root + name) == (base/name).read_bytes(), name
+              assert z.read(root + "latest-version.txt").decode().strip() == version
+          PY
+      - name: Publish as prerelease only
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1 || git show-ref --verify --quiet "refs/tags/$tag"; then
+            echo "Release or tag already exists: $tag" >&2
+            exit 1
+          fi
+          gh release create "$tag" \
+            "$RUNNER_TEMP/theme-package/potts_modern_theme-$VERSION.zip" \
+            "$RUNNER_TEMP/theme-package/potts_modern_theme-$VERSION-SHA256SUMS.txt" \
+            --target "$GITHUB_SHA" --prerelease --draft \
+            --title "Potts Modern Theme $VERSION" --notes-file "RELEASE_NOTES_$VERSION.md"
+          gh release view "$tag" --json isDraft,isPrerelease,assets \
+            --jq '.isDraft and .isPrerelease and (.assets | length == 2)' | grep -Fx true
+          gh release edit "$tag" --draft=false --prerelease
+          gh release view "$tag" --json isDraft,isPrerelease,url,assets

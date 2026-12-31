@@ -1,8 +1,62 @@
-/* Potts Modern 1.4.0-alpha.9 compatibility fixes. */
+/* Potts Modern compatibility fixes introduced in 1.4.0-alpha.9. */
 (function () {
   'use strict';
 
   var modalFormIdCounter = 0;
+
+  function installFamilyChartDropdownFix() {
+    var styleId = 'potts-modern-family-chart-dropdown-fix';
+
+    if (document.getElementById(styleId)) {
+      return;
+    }
+
+    var style = document.createElement('style');
+    style.id = styleId;
+    style.textContent = [
+      'body.potts-family-page .wt-family-members:has(.wt-chart-box-dropdown.show){overflow:visible!important;position:relative!important;z-index:20!important;}',
+      'body.potts-family-page .wt-family-members .wt-chart-box:has(.wt-chart-box-dropdown.show){overflow:visible!important;position:relative!important;z-index:30!important;}',
+      'body.potts-family-page .wt-family-members .wt-chart-box-dropdown.show{z-index:40!important;}'
+    ].join('');
+
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function installBiographyDropdownFix() {
+    var styleId = 'potts-modern-biography-dropdown-fix';
+
+    if (document.getElementById(styleId)) {
+      return;
+    }
+
+    var style = document.createElement('style');
+    style.id = styleId;
+    style.textContent = [
+      '.potts-profile-hero:has(.potts-profile-menu .dropdown-menu.show){overflow:visible!important;z-index:20!important;}',
+      '.potts-profile-toolbar:has(.potts-profile-menu .dropdown-menu.show){position:relative!important;z-index:30!important;}',
+      '.potts-profile-menu:has(.dropdown-menu.show){position:relative!important;z-index:40!important;}',
+      '.potts-profile-menu .dropdown-menu.show{z-index:50!important;}'
+    ].join('');
+
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function installFancyImagebarFullWidthFix() {
+    var styleId = 'potts-modern-fancy-imagebar-full-width-fix';
+
+    if (document.getElementById(styleId)) {
+      return;
+    }
+
+    var style = document.createElement('style');
+    style.id = styleId;
+    style.textContent = [
+      '.wt-main-wrapper>.jc-fancy-imagebar{box-sizing:border-box!important;width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;}',
+      '.wt-main-wrapper>.jc-fancy-imagebar>img{display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;}'
+    ].join('');
+
+    (document.head || document.documentElement).appendChild(style);
+  }
 
   function markStructuralHomepage() {
     var homepage = document.querySelector('[data-potts-homepage]');
@@ -52,6 +106,9 @@
   }
 
   function applyFixes(root) {
+    installFamilyChartDropdownFix();
+    installBiographyDropdownFix();
+    installFancyImagebarFullWidthFix();
     markStructuralHomepage();
     preserveModalFormOwnership(root || document);
   }

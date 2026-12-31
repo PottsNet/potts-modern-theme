@@ -1,0 +1,21 @@
+{
+  "name": "pottsnet/potts-modern-theme",
+  "description": "Responsive heritage theme for webtrees.",
+  "type": "webtrees-module",
+  "license": "GPL-3.0-or-later",
+  "authors": [
+    {
+      "name": "Jason Potts"
+    }
+  ],
+  "homepage": "https://github.com/PottsNet/potts-modern-theme",
+  "support": {
+    "issues": "https://github.com/PottsNet/potts-modern-theme/issues"
+  },
+  "require": {
+    "php": ">=8.3"
+  },
+  "conflict": {
+    "fisharebest/webtrees": "<2.2 || >=2.3"
+  }
+}

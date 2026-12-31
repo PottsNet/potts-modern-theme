@@ -1,0 +1,356 @@
+/* Visitor preference, semantic dark tokens and hand-reviewed component fixes.
+   The generated companion adapts existing legacy colour declarations; this file
+   provides the semantic design tokens and takes priority over those rules. */
+.potts-appearance-control {
+  display: inline-flex !important;
+  align-items: center;
+  gap: .4rem;
+  padding: .2rem .45rem;
+  min-width: 0;
+  flex-wrap: wrap;
+  border-radius: .8rem;
+  background-color: #fff !important;
+  color: #25352e !important;
+}
+.potts-appearance-control label { color: inherit; font-size: .85rem !important; white-space: nowrap; margin: 0; }
+.potts-appearance-control .potts-appearance-select {
+  width: auto !important;
+  min-width: 5.4rem;
+  min-height: 34px;
+  padding: .3rem .55rem;
+  appearance: auto !important;
+  background-image: none !important;
+  border: 1px solid #a2aaa2 !important;
+  max-width: 100%;
+  color: #25352e !important;
+  background-color: #fff !important;
+}
+.potts-appearance-control > label { color: #25352e !important; }
+.potts-appearance-select:focus-visible { outline: 3px solid var(--potts-gold); outline-offset: 2px; }
+@media (max-width: 991.98px) {
+  .potts-mobile-menu-drawer .potts-appearance-control { width: 100%; justify-content: space-between; padding: .7rem; }
+}
+@media screen {
+  :root[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --potts-bg: #151c20;
+    --potts-bg-2: #202b2e;
+    --potts-ink: #eef2f2;
+    --potts-muted: #b5c1c3;
+    --potts-line: rgba(202, 216, 219, .28);
+    --potts-card: #253034;
+    --potts-card-solid: #253034;
+    --potts-card-soft: #2d393c;
+    --potts-blue: color-mix(in srgb, var(--potts-palette-accent, #416b56) 37%, #f2ffff);
+    --potts-blue-dark: color-mix(in srgb, var(--potts-palette-accent, #416b56) 21%, #ffffff);
+    --potts-blue-soft: color-mix(in srgb, var(--potts-palette-accent, #416b56) 26%, #253034);
+    --potts-gold: color-mix(in srgb, var(--potts-palette-gold, #a88a52) 44%, #fff6dc);
+    --potts-gold-soft: color-mix(in srgb, var(--potts-palette-gold, #a88a52) 20%, #253034);
+    --potts-green: color-mix(in srgb, var(--potts-palette-green, #55715e) 40%, #f2ffff);
+    --potts-dark-action: color-mix(in srgb, var(--potts-palette-accent, #416b56) 76%, #10191c);
+    --potts-dark-action-hover: color-mix(in srgb, var(--potts-palette-accent, #416b56) 51%, #10191c);
+    /* Inline-enhanced fact tiles and family navigator cells use these same
+       semantic values immediately on appearance changes and after AJAX loads. */
+    --potts-fact-label-surface: #3b3430;
+    --potts-fact-detail-surface: var(--potts-card-solid);
+    --potts-fact-personal-surface: #3d3428;
+    --potts-fact-personal-edge: #d4aa66;
+    --potts-fact-associated-surface: #293d43;
+    --potts-fact-associated-edge: #8fc2cf;
+    --potts-fact-relative-surface: #303e32;
+    --potts-fact-relative-edge: #a1bf9b;
+    --potts-fact-historic-surface: #383d40;
+    --potts-fact-historic-edge: #a8b5ba;
+    --potts-family-role-surface: #303e32;
+    --potts-family-self-surface: #403629;
+    --potts-surface: var(--potts-card-solid);
+    --potts-primary: var(--potts-blue);
+    --potts-accent: var(--potts-gold);
+    --potts-popover-bg: #253034;
+    --potts-popover-header-bg: #354448;
+    --potts-popover-text: #eef2f2;
+    --potts-popover-border: #5e7075;
+    --bs-body-bg: #202b2e;
+    --bs-body-bg-rgb: 32, 43, 46;
+    --bs-body-color: #eef2f2;
+    --bs-body-color-rgb: 238, 242, 242;
+    --bs-secondary-color: #b5c1c3;
+    --bs-secondary-bg: #303d41;
+    --bs-tertiary-bg: #354448;
+    --bs-border-color: #52646a;
+    --bs-link-color: var(--potts-blue);
+    --bs-link-hover-color: var(--potts-blue-dark);
+    --bs-emphasis-color: #ffffff;
+  }
+  /* High contrast settings and inline home styling also need dark equivalents. */
+  html[data-bs-theme="dark"] body {
+    --potts-ink: #eef2f2;
+    --potts-card: #253034;
+    --potts-card-solid: #253034;
+    --potts-line: rgba(202, 216, 219, .36);
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] .potts-homepage :is(.wt-block-header,.card-header) {
+    background: linear-gradient(135deg, var(--potts-blue-soft), var(--potts-gold-soft)) !important;
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] .potts-home-intro {
+    background: linear-gradient(135deg,var(--potts-bg-2),var(--potts-bg)) !important;
+  }
+  html[data-bs-theme="dark"] .potts-home-search {
+    background: var(--potts-card-solid) !important;
+  }
+  html[data-bs-theme="dark"] :is(.form-control,.form-select,.potts-appearance-select) {
+    background-color: #1b2528 !important;
+    color: var(--potts-ink) !important;
+    border-color: #718187 !important;
+  }
+  html[data-bs-theme="dark"] :is(.form-control,.form-select)::placeholder { color: #b5c1c3 !important; opacity: 1; }
+  html[data-bs-theme="dark"] :is(.btn-primary,.btn-success,.btn-info) {
+    background: var(--potts-dark-action) !important;
+    border-color: var(--potts-blue) !important;
+    color: #fff !important;
+  }
+  html[data-bs-theme="dark"] :is(.btn-primary,.btn-success,.btn-info):is(:hover,:focus-visible) {
+    background: var(--potts-dark-action-hover) !important;
+    color: #fff !important;
+  }
+  html[data-bs-theme="dark"] :is(.dropdown-menu,.modal-content,.popover,.offcanvas,.select2-dropdown,.ts-dropdown) {
+    background-color: var(--potts-card-solid) !important;
+    color: var(--potts-ink) !important;
+    border-color: var(--potts-popover-border) !important;
+  }
+  html[data-bs-theme="dark"] :is(.dropdown-item,.list-group-item,.ts-dropdown .option) {
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] :is(.dropdown-item,.list-group-item,.ts-dropdown .option):is(:hover,:focus-visible,.active) {
+    background-color: var(--potts-blue-soft) !important;
+    color: #fff !important;
+  }
+  html[data-bs-theme="dark"] :is(.ts-control,.select2-selection) {
+    background-color: #1b2528 !important;
+    color: var(--potts-ink) !important;
+    border-color: #718187 !important;
+  }
+  html[data-bs-theme="dark"] :is(.ts-control,.select2-selection) input { color: var(--potts-ink) !important; }
+  html[data-bs-theme="dark"] :is(.wt-chart-box,.wt-chart-box-m,.wt-chart-box-f,.wt-chart-box-u) {
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] :is(.text-dark,.text-body,.text-black,.text-black-50) { color: var(--potts-ink) !important; }
+  html[data-bs-theme="dark"] :is(.bg-light,.bg-white,.table-light) { background-color: var(--potts-card-soft) !important; color: var(--potts-ink) !important; }
+  html[data-bs-theme="dark"] .potts-appearance-control { background-color: var(--potts-card-solid) !important; color: var(--potts-ink) !important; }
+  html[data-bs-theme="dark"] .potts-appearance-control > label,
+  html[data-bs-theme="dark"] .potts-appearance-control .potts-appearance-select { color: var(--potts-ink) !important; }
+  /* Hero Slideshow: link colours are intentionally light in dark mode and
+     must not also be used as hero background colours. Keep the administrator's
+     explicit standalone Hero palettes; adapt only its theme-following palette. */
+  html[data-bs-theme="dark"] .ourfamily-hero:is(.ourfamily-hero-palette-auto,:not([class*="ourfamily-hero-palette-"])) {
+    --ourfamily-hero-dark: #172126 !important;
+    --ourfamily-hero-dark-rgb: 23, 33, 38 !important;
+    --ourfamily-hero-primary: color-mix(in srgb, var(--potts-palette-accent, #416b56) 24%, #172126) !important;
+    --ourfamily-hero-accent: var(--potts-gold) !important;
+    --ourfamily-hero-surface: var(--potts-card-solid) !important;
+    --ourfamily-hero-on-dark: #fff8e8 !important;
+    --ourfamily-hero-on-dark-muted: #e6e2d8 !important;
+    --ourfamily-hero-button-bg: #fff8e8 !important;
+    --ourfamily-hero-button-text: #172126 !important;
+    --ourfamily-hero-button-secondary-bg: #29383e !important;
+    --ourfamily-hero-button-secondary-text: #fff8e8 !important;
+    --ourfamily-hero-caption-bg: rgba(23, 33, 38, .9) !important;
+    --ourfamily-hero-caption-bg-strong: #172126 !important;
+    --potts-hero-shadow-end: color-mix(in srgb, var(--potts-palette-gold, #a88a52) 17%, #172126);
+  }
+  html[data-bs-theme="dark"] .ourfamily-hero:is(.ourfamily-hero-palette-auto,:not([class*="ourfamily-hero-palette-"])):not(.ourfamily-hero-layout-editorial) {
+    background: linear-gradient(135deg, var(--ourfamily-hero-dark), var(--ourfamily-hero-primary) 54%, var(--potts-hero-shadow-end)) !important;
+  }
+  html[data-bs-theme="dark"] .ourfamily-hero:is(.ourfamily-hero-palette-auto,:not([class*="ourfamily-hero-palette-"]))::before {
+    background: none !important;
+  }
+  /* These icons are dark SVG background images rather than font icons, so
+     inherited text colour cannot recolour them. Preserve their alpha/shape. */
+  html[data-bs-theme="dark"] .potts-nav-feature .potts-nav-icon {
+    filter: brightness(0) invert(.88) !important;
+  }
+  html[data-bs-theme="dark"] :focus-visible { outline-color: var(--potts-gold); }
+}
+@media print {
+  .potts-appearance-control { display:none !important; }
+}
+
+
+/* Issue #72: native header groups are reparented into the mobile drawer.
+   Foundation's full-viewport negative navbar margins only work in the original
+   header row; the masthead's white links do not work on the drawer surface. */
+@media screen and (max-width: 1199.98px) {
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer {
+    background: var(--potts-bg-2) !important;
+    color: var(--potts-ink) !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-primary-navigation, .wt-secondary-navigation) {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    white-space: normal !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: .35rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) > .nav-item {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) > .nav-item > :is(a, button),
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) .dropdown-item {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 3.25rem !important;
+    padding: .65rem .75rem !important;
+    border: 1px solid var(--potts-line) !important;
+    border-radius: 8px !important;
+    background: var(--potts-card-solid) !important;
+    color: var(--potts-ink) !important;
+    text-shadow: none !important;
+    /* Keep foreground and surface in sync when the appearance changes. */
+    transition: none !important;
+    text-align: start !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) > .nav-item > :is(a, button):is(:hover, :focus-visible, .show),
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) .dropdown-item:is(:hover, :focus-visible, .active) {
+    border-color: var(--potts-blue) !important;
+    background: var(--potts-bg) !important;
+    color: var(--potts-ink) !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.wt-user-menu, .wt-genealogy-menu) .dropdown-menu {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    background: var(--potts-bg-2) !important;
+    border-color: var(--potts-line) !important;
+    box-shadow: none !important;
+  }
+  body.potts-mobile-navigation-ready .potts-mobile-menu-drawer :is(.potts-nav-label, .potts-submenu-label) {
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow-wrap: anywhere !important;
+    text-align: start !important;
+  }
+  html[data-bs-theme="dark"] body.potts-mobile-navigation-ready .potts-mobile-menu-header {
+    background: var(--potts-dark-action) !important;
+    color: #fff !important;
+  }
+}
+
+/* Issue #46: native webtrees record tables and Life Story Engine.
+   Keep the original light-mode and print styles and preserve media images. */
+@media screen {
+  html[data-bs-theme="dark"] main .wt-facts-table {
+    --bs-table-color: var(--potts-ink);
+    --bs-table-bg: transparent;
+    --bs-table-striped-color: var(--potts-ink);
+    --bs-table-hover-color: var(--potts-ink);
+    --bs-table-active-color: var(--potts-ink);
+  }
+  html[data-bs-theme="dark"] main .wt-facts-table > tbody > tr > th:not(.wt-family-navigator-label):not(.potts-family-role-cell) {
+    background-color: var(--potts-fact-label-surface) !important;
+    background-image: none !important;
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] main :is(.wt-family-navigator-label,.potts-family-role-cell) {
+    background-color: var(--potts-family-role-surface) !important;
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] main .potts-family-self-cell {
+    background-color: var(--potts-family-self-surface) !important;
+  }
+  html[data-bs-theme="dark"] main :is(.potts-event-title-panel,.potts-event-title-text) {
+    color: var(--potts-ink) !important;
+  }
+
+  html[data-bs-theme="dark"] .potts-life-story {
+    --pls-ink: var(--potts-ink) !important;
+    --pls-text: var(--potts-ink) !important;
+    --pls-muted: var(--potts-muted) !important;
+    --pls-line: var(--potts-line) !important;
+    --pls-paper: var(--potts-card-solid) !important;
+    --pls-surface: var(--potts-card-solid) !important;
+    --pls-heading: var(--potts-ink) !important;
+    --pls-accent: var(--potts-blue) !important;
+    --pls-accent-soft: var(--potts-card-soft) !important;
+    --potts-story-text: var(--potts-ink) !important;
+    --potts-story-accent: var(--potts-blue) !important;
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(
+    .potts-life-story__intro,.potts-life-story__history,.potts-life-story__highlights,
+    .potts-life-story__quote,.potts-life-story__turning-points,.potts-life-story__turning-point,
+    .potts-life-story__chapter-nav,.potts-life-story__ai,.potts-life-story__chatgpt,
+    .potts-story-chapter__opening,.potts-story-event,.potts-story-event__note,
+    .potts-story-group,.potts-story-gallery,.potts-story-illustration,.potts-story-media-record,
+    .potts-story-group--memory > summary
+  ) {
+    background: var(--potts-card-solid) !important;
+    color: var(--potts-ink) !important;
+    border-color: var(--potts-line) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(.potts-story-event,.potts-story-group) {
+    border-left-color: var(--event-accent, var(--potts-blue)) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story .potts-life-story__turning-point {
+    border-top-color: var(--turning-accent, var(--potts-blue)) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(
+    .potts-life-story__profile,.potts-life-story__milestones a,.potts-life-story__chapter-nav a,
+    .potts-life-story__research-link a,.potts-story-group__count,.potts-story-gallery > header > span,
+    .potts-story-gallery__more > summary,.potts-story-gallery__records > summary,
+    .potts-story-illustration__document,.potts-story-media-record > span,.potts-story-event__key-moment,
+    .potts-story-illustration__media,.potts-story-illustration__preview-wrap,
+    .potts-story-illustration__image-link
+  ) {
+    background: var(--potts-card-soft) !important;
+    color: var(--potts-ink) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(
+    .potts-life-story__eyebrow,.potts-story-chapter__number,.potts-life-story__highlights-title,
+    .potts-life-story__profile span,.potts-life-story__milestones span,.potts-life-story__history time,
+    .potts-life-story__history small,.potts-life-story__history-more > summary,
+    .potts-life-story__turning-point time,.potts-story-event__heading time,.potts-story-event__key-moment
+  ), html[data-bs-theme="dark"] .potts-life-story .potts-story-event--memory .potts-story-event__value::before {
+    color: var(--potts-gold) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(
+    .potts-story-group__heading em,.potts-story-group__featured b,.potts-story-chapter__stage,
+    .potts-life-story__research-link a,.potts-story-event__note--details > summary,
+    .potts-life-story__turning-point a:hover strong
+  ) {
+    color: var(--potts-blue) !important;
+  }
+  html[data-bs-theme="dark"] .potts-life-story :is(
+    .potts-life-story__milestones a,.potts-life-story__chapter-nav a,.potts-life-story__research-link a,
+    .potts-story-group > summary,.potts-life-story__turning-point a,
+    .potts-story-gallery__more > summary,.potts-story-gallery__records > summary
+  ):is(:hover,:focus-visible) {
+    background: var(--potts-blue-soft) !important;
+    color: var(--potts-ink) !important;
+  }
+}

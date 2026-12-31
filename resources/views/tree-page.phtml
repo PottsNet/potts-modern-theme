@@ -8,6 +8,7 @@ use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Module\ModuleThemeInterface;
 use Fisharebest\Webtrees\Tree;
 use Illuminate\Support\Collection;
+use PottsModernTheme\PottsModernTheme;
 
 /**
  * @var Collection<int,string> $main_blocks
@@ -24,7 +25,7 @@ $show_welcome    = $module->getPreference('SHOW_WELCOME_PANEL', '1') === '1';
 $show_search     = $module->getPreference('SHOW_HOME_SEARCH', '1') === '1';
 $hero_integration = $module->getPreference('HERO_INTEGRATION', '1') === '1';
 $heading         = trim($module->getPreference('WELCOME_HEADING', ''));
-$copy            = trim($module->getPreference('WELCOME_TEXT', ''));
+$copy            = PottsModernTheme::localiseWelcomeText(trim($module->getPreference('WELCOME_TEXT', '')));
 
 if ($heading === '') {
     $heading = $tree->title();

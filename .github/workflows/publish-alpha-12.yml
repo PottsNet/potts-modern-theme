@@ -1,0 +1,93 @@
+name: Publish Potts Modern alpha.12
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'RELEASE_NOTES_1.4.0-alpha.12.md'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: potts-modern-alpha-12-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: 1.4.0-alpha.12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download official webtrees distribution
+        run: |
+          curl --fail --location --retry 3 https://github.com/fisharebest/webtrees/releases/download/2.2.7/webtrees-2.2.7.zip -o /tmp/webtrees.zip
+          unzip -q /tmp/webtrees.zip -d /tmp
+      - name: Test PHP module and views
+        run: |
+          set -euo pipefail
+          find resources -type f \( -name '*.php' -o -name '*.phtml' \) -print0 | xargs -0 -n1 php -l
+          php -l module.php
+          php -l PottsModernTheme.php
+          php -r 'require "/tmp/webtrees/vendor/autoload.php"; $m=require "module.php"; if (!$m instanceof Fisharebest\Webtrees\Module\ModuleThemeInterface || $m->customModuleVersion() !== getenv("VERSION") || count($m->customTranslations("de")) === 0) { exit(1); } echo "Verified module class, version, and German translation\n";'
+          php tests/render-datatables.php
+          php tests/tree-palettes.php
+      - name: Browser regression
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+          node --check resources/js/theme.js
+          node --check resources/js/alpha9-fixes.js
+          node --check resources/js/individual-tabs.js
+          node tests/responsive-navigation.mjs
+          node tests/media-dropdown.mjs
+          node tests/chart-family-links.mjs
+          node tests/tree-palettes.mjs
+          node tests/ux-regression.mjs
+      - name: Build installation ZIP and checksum
+        run: bash scripts/build-installation-zip.sh "$VERSION"
+      - name: Publish verified prerelease without replacing stable release
+        run: |
+          set -euo pipefail
+          tag="v${VERSION}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; refusing to overwrite assets."
+            exit 1
+          fi
+          if git ls-remote --tags origin "refs/tags/$tag" | grep -q .; then
+            echo "Tag $tag already exists; refusing to recreate it."
+            exit 1
+          fi
+          gh release create "$tag" "potts_modern_theme-${VERSION}.zip" "potts_modern_theme-${VERSION}-SHA256SUMS.txt" --title "Potts Modern Theme ${VERSION}" --notes-file "RELEASE_NOTES_${VERSION}.md" --target "$GITHUB_SHA" --prerelease --latest=false
+          gh release view "$tag" --json tagName,isDraft,isPrerelease,publishedAt,assets | jq -e --arg tag "$tag" '.tagName == $tag and .isDraft == false and .isPrerelease == true and .publishedAt != null and (.assets | length == 2)'
+          mkdir /tmp/potts-verified
+          gh release download "$tag" --dir /tmp/potts-verified --pattern "potts_modern_theme-${VERSION}*"
+          (cd /tmp/potts-verified && sha256sum -c "potts_modern_theme-${VERSION}-SHA256SUMS.txt")
+      - name: Advance update feed only after published release and checksum verified
+        # A release made with GITHUB_TOKEN does not trigger the release-published
+        # workflow. Apply the same guard here only AFTER verifying the release.
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B release-feed origin/main
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          grep -F "private const CUSTOM_VERSION = '${VERSION}';" PottsModernTheme.php
+          current="$(tr -d '\r\n' < latest-version.txt)"
+          if [ "$current" = "$VERSION" ]; then exit 0; fi
+          if [ "$current" != "1.4.0-alpha.11" ]; then
+            echo "Unexpected update feed version '$current'; refusing to overwrite."
+            exit 1
+          fi
+          gh release view "v${VERSION}" --json isDraft,publishedAt | jq -e '.isDraft == false and .publishedAt != null'
+          printf '%s\n' "$VERSION" > latest-version.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add latest-version.txt
+          git commit -m "Advertise verified published ${VERSION} release"
+          git push origin HEAD:main

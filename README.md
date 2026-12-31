@@ -2,9 +2,9 @@
 
 Potts Modern is a responsive, highly configurable heritage theme for webtrees 2.2.x. It presents family history with clearer navigation, story-focused individual pages, refined cards and tables and practical desktop, tablet and phone layouts.
 
-**Current test version: 1.4.0-alpha.10**
+**Current test version: 1.4.0-alpha.11**
 
-Version 1.4.0-alpha.10 improves the Biography block on phones so the portrait, person name and biography details form a clear one-column sequence, including a fix that keeps generated fallback portraits in normal mobile document flow. It also adds the missing individual-navigation strings to the translation template while retaining the alpha.9 compatibility fixes.
+Version 1.4.0-alpha.11 improves responsive navigation, links the selected tree title to its home page, fixes clipped media selectors, adds bottom pagination and improves individual-page AJAX loading and retry behaviour. It also includes community German translation updates. This is a test release for webtrees 2.2.x; the stable 1.3.0 release is unchanged.
 
 ## Features
 
@@ -14,13 +14,20 @@ Version 1.4.0-alpha.10 improves the Biography block on phones so the portrait, p
 - optional welcome panel, quick search and full-width hero placement
 - biography-style individual identity area and life-event presentation
 - themed male, female and unknown profile and chart placeholders
-- seven coordinated colour presets
+- seven coordinated colour presets, with per-tree inheritance
+- experimental visitor appearance selector (Light, Dark or System) in the next alpha
 - Light, Standard and Bold typography settings
 - Compact, Comfortable and Spacious content density
 - Standard, Wide and Full Width page layouts
 - optional larger controls, higher contrast and reduced animation
 - gettext translation files for Dutch, German, French, Spanish, Polish and Portuguese
 - no webtrees core-file modifications
+
+## Visitor appearance (1.4.0-alpha.13 candidate)
+
+The **Appearance** control in the account/navigation area (inside the mobile menu on phones) lets signed-in users and guests select Light, Dark or System. Light remains the default; System follows the device preference. The choice is stored in the current browser only and does not change the administrator’s colour preset, tree preferences or user account. The dark palette retains the selected tree accent. Printing uses light mode.
+
+This is an experimental theme-wide adaptation, not a guarantee that every third-party module or embedded content has dark-mode styles. Please report specific unreadable controls with screenshots. Rebuild the generated dark stylesheet after changing the legacy theme CSS with `python3 scripts/build-appearance-css.py` (CI checks that it is current).
 
 ## Highlights in 1.3.0
 
@@ -65,6 +72,10 @@ The module is disabled by default after a fresh installation so an administrator
 Replace the existing `potts_modern_theme` folder with the new one. Saved preferences should remain because the folder and preference keys are unchanged.
 
 Keep the previous version until testing is complete. To roll back, restore the previous folder or select another theme. If the web interface is unavailable, rename the folder to `potts_modern_theme.disable`.
+
+## Per-tree colour presets
+
+In the Potts Modern settings page, the global colour preset remains the default for all trees. In **Colour presets by family tree**, administrators can select a different existing preset for each tree and save the overrides separately. Choose **Use global colour preset** to remove an override. Global settings and their restore-defaults action do not change the tree-specific choices. Pages without a routed family tree continue to use the global appearance.
 
 ## Translations
 
