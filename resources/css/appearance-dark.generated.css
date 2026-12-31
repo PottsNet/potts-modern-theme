@@ -5349,4 +5349,9 @@ html:where([data-bs-theme="dark"]) body {
   border-radius: 0 0 15px 15px !important;
 }
 }
+
+:where(html[data-bs-theme="dark"]) [data-potts-homepage] :is(.wt-block, .wt-side-block) > :is(.wt-block-header, .wt-side-block-header, .card-header):first-child {
+  border-top-left-radius: inherit !important;
+  border-top-right-radius: inherit !important;
+}
 }

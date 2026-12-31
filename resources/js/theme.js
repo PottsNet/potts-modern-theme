@@ -3098,9 +3098,16 @@
   }
 
   function enhanceHomePage() {
-    const blocks = Array.from(document.querySelectorAll(
-      '.wt-block, .wt-side-block, main .block, main .card, main .panel, main .box'
-    ));
+    const homepage = document.querySelector('[data-potts-homepage]');
+    // The PHP view supplies a stable marker in every language. Within that
+    // view, classify actual webtrees blocks, not arbitrary nested cards.
+    const blocks = homepage
+      ? Array.from(homepage.querySelectorAll('.wt-block, .wt-side-block')).filter(function (block) {
+          return !block.parentElement.closest('.wt-block, .wt-side-block');
+        })
+      : Array.from(document.querySelectorAll(
+          '.wt-block, .wt-side-block, main .block, main .card, main .panel, main .box'
+        ));
 
     blocks.forEach(classifyHomeBlock);
 
@@ -3112,7 +3119,7 @@
         block.classList.contains('potts-home-on-this-day');
     });
 
-    if (!hasHomeMarkers) {
+    if (!homepage && !hasHomeMarkers) {
       return;
     }
 
@@ -3130,7 +3137,6 @@
     }
 
     enhanceOnThisDayEvents(main || document);
-    const homepage = document.querySelector('[data-potts-homepage]');
     if (homepage instanceof HTMLElement) {
       installHomepageReveal(homepage);
     }
@@ -3161,7 +3167,7 @@
     const dashboardByUrl = /(?:my-page|mypage|user-page|my_pages)/.test(locationText);
     const dashboardByBlocks = /(?:welcome |who is online|messages|daily email|my account|default chart)/.test(headings);
 
-    if (!dashboardByUrl && !dashboardByBlocks) {
+    if (main.querySelector('[data-potts-homepage]') || (!dashboardByUrl && !dashboardByBlocks)) {
       document.body.classList.remove('potts-dashboard-page');
       main.classList.remove('potts-dashboard-content');
       return;
@@ -3373,6 +3379,7 @@
     const editPage = Boolean(
       main &&
       !dashboard &&
+      !main.querySelector('[data-potts-homepage]') &&
       (pageByUrl || pageByHeading || (!recordPage && hasStandaloneEditForm))
     );
 
@@ -3427,11 +3434,14 @@
       }).join(' ')
     )) && /\bchapter\b/.test(normalise(main.textContent || ''));
 
-    const chartPage = chartByUrl || chartByHeading || chartByMarkup;
-    const listPage = !chartPage && (listByUrl || listByHeading || listByMarkup);
-    const reportPage = !chartPage && (reportByUrl || reportByHeading || reportByMarkup);
-    const calendarPage = calendarByUrl || calendarByHeading;
-    const bookPage = bookByUrl || bookByMarkup || bookByText;
+    // A homepage may contain a list, chart or book block. None of these
+    // turns the containing page into a dedicated chart/list/report view.
+    const homepage = Boolean(main.querySelector('[data-potts-homepage]'));
+    const chartPage = !homepage && (chartByUrl || chartByHeading || chartByMarkup);
+    const listPage = !homepage && !chartPage && (listByUrl || listByHeading || listByMarkup);
+    const reportPage = !homepage && !chartPage && (reportByUrl || reportByHeading || reportByMarkup);
+    const calendarPage = !homepage && (calendarByUrl || calendarByHeading);
+    const bookPage = !homepage && (bookByUrl || bookByMarkup || bookByText);
 
     document.body.classList.toggle('potts-chart-page', chartPage);
     document.body.classList.toggle('potts-list-page', listPage);
@@ -3561,7 +3571,7 @@
     // for fragments such as "cart" anywhere in the URL, so an individual
     // named Carter could be mistaken for the clippings cart. That narrowed the
     // page and pushed the Family navigator below the facts section.
-    if (isIndividualPage() || main.querySelector('.wt-family-navigator, #family-navigator, .wt-individual-page')) {
+    if (isIndividualPage() || main.querySelector('[data-potts-homepage], .wt-family-navigator, #family-navigator, .wt-individual-page')) {
       clearUtilityPageClasses();
       return;
     }
@@ -4062,6 +4072,10 @@
     const main = document.querySelector('main, #content, #main, #main-content, #page');
 
     if (!main) {
+      return;
+    }
+
+    if (main.querySelector('[data-potts-homepage]')) {
       return;
     }
 
