@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   sync-release:
-    if: github.event_name == 'release'
+    if: github.event_name == 'release' && !github.event.release.prerelease
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
@@ -30,16 +30,22 @@ jobs:
 
       - name: Update feed from published release
         shell: bash
+        env:
+          TAG: ${{ github.event.release.tag_name }}
         run: |
           set -euo pipefail
-          TAG='${{ github.event.release.tag_name }}'
           VERSION="${TAG#v}"
 
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([+-][A-Za-z0-9.-]+)?$ ]]; then
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Release tag '$TAG' is not a supported module version."
             exit 1
           fi
 
+          current="$(tr -d '\r\n' < latest-version.txt)"
+          if php -r 'exit(version_compare($argv[1], $argv[2], ">") ? 0 : 1);' "$current" "$VERSION"; then
+            echo "A newer version is already advertised: $current"
+            exit 0
+          fi
           printf '%s\n' "$VERSION" > latest-version.txt
 
           if git diff --quiet -- latest-version.txt; then
