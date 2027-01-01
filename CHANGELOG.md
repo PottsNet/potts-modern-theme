@@ -1,3 +1,9 @@
+## [1.4.0-alpha.19] - 2027-01-01
+
+- Integrate Gudjon's updated Icelandic translations (#79), covering all current template strings.
+- Correct the Icelandic plural-selection rule so singular and plural labels agree with their counts.
+- Add a regression check for compiled Icelandic translations and representative plural counts.
+
 ## [1.4.0-alpha.18] - 2026-12-31
 
 - Keep the tree homepage layout independent of the selected language and prevent embedded editing forms or data blocks from styling the whole homepage as a separate page (#74).
