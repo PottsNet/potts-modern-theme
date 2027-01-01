@@ -1,3 +1,9 @@
+## [1.4.0] - 2027-01-01
+
+- Promote the tested 1.4.0 development series through alpha.19 to a regular release for webtrees 2.2.x.
+- Include responsive navigation and tab/pagination fixes, per-tree colour presets, Light/Dark/System visitor appearance, translated homepage and Favourites layout fixes, and community translation updates.
+- Verify the installation archive before advancing the regular update feed; optional prereleases do not replace it.
+
 ## [1.4.0-alpha.19] - 2027-01-01
 
 - Integrate Gudjon's updated Icelandic translations (#79), covering all current template strings.

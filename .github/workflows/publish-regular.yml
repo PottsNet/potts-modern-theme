@@ -1,0 +1,118 @@
+name: Publish a verified theme regular release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/stable-release-request.json']
+  workflow_dispatch:
+    inputs:
+      tested_commit:
+        description: Full head SHA tested by the package and browser checks (merge parent by default)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: theme-regular-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TESTED_INPUT: ${{ inputs.tested_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Match successful checks and package to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(jq -er '.version | strings' .github/stable-release-request.json)"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          TESTED="$TESTED_INPUT"
+          if [[ -z "$TESTED" ]]; then TESTED="$(git rev-parse HEAD^2)"; fi
+          [[ "$TESTED" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$TESTED" HEAD
+          grep -Fq "private const CUSTOM_VERSION = '$VERSION';" PottsModernTheme.php
+          git diff --exit-code "$TESTED" HEAD -- module.php PottsModernTheme.php composer.json resources LICENSE README.md CHANGELOG.md UPLOAD_INSTRUCTIONS.txt "RELEASE_NOTES_$VERSION.md" scripts tests .github/workflows
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$TESTED&event=pull_request&per_page=100" > "$RUNNER_TEMP/test-runs.json"
+          RUN_ID="$(jq -er --arg repo "$GITHUB_REPOSITORY" --arg sha "$TESTED" '[.workflow_runs[] | select(.name == "Validate installation ZIP" and .conclusion == "success" and .head_sha == $sha and .head_repository.full_name == $repo)][0].id' "$RUNNER_TEMP/test-runs.json")"
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$TESTED" 'any(.workflow_runs[]; .name == "Responsive navigation regression" and .conclusion == "success" and .head_sha == $sha and .head_repository.full_name == $repo)' "$RUNNER_TEMP/test-runs.json"
+          printf 'VERSION=%s\nRUN_ID=%s\nTESTED=%s\n' "$VERSION" "$RUN_ID" "$TESTED" >> "$GITHUB_ENV"
+      - name: Download and verify the already-tested archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/theme-package"
+          gh run download "$RUN_ID" --name verified-theme-package --dir "$RUNNER_TEMP/theme-package"
+          archive="potts_modern_theme-$VERSION.zip"
+          checksum="potts_modern_theme-$VERSION-SHA256SUMS.txt"
+          cd "$RUNNER_TEMP/theme-package"
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 2
+          test -f "$archive" && test -f "$checksum"
+          test "$(wc -l < "$checksum")" -eq 1
+          grep -Eq "^[a-f0-9]{64}  $archive$" "$checksum"
+          sha256sum -c "$checksum"
+          unzip -tq "$archive"
+          python3 - "$GITHUB_WORKSPACE" "$archive" "$VERSION" <<'PY'
+          import pathlib, sys, zipfile
+          workspace, archive, version = sys.argv[1:]
+          base = pathlib.Path(workspace)
+          files = ["module.php", "PottsModernTheme.php", "composer.json", "LICENSE",
+                   "README.md", "CHANGELOG.md", "UPLOAD_INSTRUCTIONS.txt", f"RELEASE_NOTES_{version}.md"]
+          files += [p.relative_to(base).as_posix() for p in (base/"resources").rglob("*") if p.is_file()]
+          root = "potts_modern_theme/"
+          with zipfile.ZipFile(archive) as z:
+              entries = [n for n in z.namelist() if not n.endswith("/")]
+              assert len(entries) == len(set(entries))
+              assert set(entries) == {root + p for p in files + ["latest-version.txt"]}
+              for name in files:
+                  assert z.read(root + name) == (base/name).read_bytes(), name
+              assert z.read(root + "latest-version.txt").decode().strip() == version
+          PY
+      - name: Publish regular release and independently verify assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          archive="potts_modern_theme-$VERSION.zip"
+          checksum="potts_modern_theme-$VERSION-SHA256SUMS.txt"
+          if gh release view "$tag" >/dev/null 2>&1 || git show-ref --verify --quiet "refs/tags/$tag"; then
+            echo "Release or tag already exists: $tag"
+            exit 1
+          fi
+          gh release create "$tag" "$RUNNER_TEMP/theme-package/$archive" "$RUNNER_TEMP/theme-package/$checksum" --target "$GITHUB_SHA" --draft --title "Potts Modern Theme $VERSION" --notes-file "RELEASE_NOTES_$VERSION.md"
+          gh release view "$tag" --json isDraft,isPrerelease,assets --jq '.isDraft and (.isPrerelease | not) and (.assets | length == 2)' | grep -Fx true
+          gh release edit "$tag" --draft=false --latest
+          gh release view "$tag" --json tagName,isDraft,isPrerelease,publishedAt,assets | jq -e --arg tag "$tag" --arg archive "$archive" --arg checksum "$checksum" '.tagName == $tag and .isDraft == false and .isPrerelease == false and .publishedAt != null and ([.assets[].name] | sort) == ([$archive,$checksum] | sort)'
+          mkdir "$RUNNER_TEMP/verified-release"
+          gh release download "$tag" --pattern "$archive" --pattern "$checksum" --dir "$RUNNER_TEMP/verified-release"
+          (cd "$RUNNER_TEMP/verified-release" && sha256sum -c "$checksum")
+          cmp "$RUNNER_TEMP/theme-package/$archive" "$RUNNER_TEMP/verified-release/$archive"
+          cmp "$RUNNER_TEMP/theme-package/$checksum" "$RUNNER_TEMP/verified-release/$checksum"
+      - name: Advertise only the verified regular release
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B release-feed origin/main
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          grep -Fq "private const CUSTOM_VERSION = '$VERSION';" PottsModernTheme.php
+          current="$(tr -d '\r\n' < latest-version.txt)"
+          if php -r 'exit(version_compare($argv[1], $argv[2], ">") ? 0 : 1);' "$current" "$VERSION"; then
+            echo "Refusing to override newer version $current"
+            exit 1
+          fi
+          printf '%s\n' "$VERSION" > latest-version.txt
+          if git diff --quiet -- latest-version.txt; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add latest-version.txt
+          git commit -m "Advertise verified regular release $VERSION"
+          git push origin HEAD:main

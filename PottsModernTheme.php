@@ -125,7 +125,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         ],
     ];
 
-    private const CUSTOM_VERSION = '1.4.0-alpha.19';
+    private const CUSTOM_VERSION = '1.4.0';
     private const LATEST_VERSION_URL = 'https://raw.githubusercontent.com/PottsNet/potts-modern-theme/main/latest-version.txt';
 
     public function title(): string
