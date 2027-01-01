@@ -4,6 +4,8 @@ on:
     paths:
       - 'resources/js/**'
       - 'resources/css/**'
+      - 'resources/lang/**'
+      - 'tests/icelandic-translations.py'
       - 'tests/responsive-navigation.mjs'
       - 'tests/media-dropdown.mjs'
       - 'tests/chart-family-links.mjs'
@@ -46,6 +48,7 @@ jobs:
       - name: Check scripts
         run: |
           node --check resources/js/theme.js
+          python3 tests/icelandic-translations.py
           node --check resources/js/appearance.js
           python3 scripts/build-appearance-css.py --check
           node --check resources/js/alpha9-fixes.js
