@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Potts Modern Theme 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/PottsNet/potts-modern-theme/issues\n"
 "POT-Creation-Date: 2026-07-19 00:14+1000\n"
-"PO-Revision-Date: 2026-09-03 21:34+0000\n"
+"PO-Revision-Date: 2026-12-31 12:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: is_IS\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n%10==1 && n%100!=11);\n"
 "Generated-By: Babel 2.18.0\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: resources/views/individual-page.phtml:142 resources/views/individual-page.phtml:342
 #, python-format, php-format
@@ -162,8 +162,7 @@ msgstr "Forstilltur litur"
 msgid "Comfortable"
 msgstr "Þægilegt"
 
-#: PottsModernTheme.php:342 PottsModernTheme.php:347 PottsModernTheme.php:352
-#: resources/views/admin/settings.phtml:226
+#: PottsModernTheme.php:342 PottsModernTheme.php:347 PottsModernTheme.php:352 resources/views/admin/settings.phtml:226
 msgid "Compact"
 msgstr "Samþjöppuð"
 
@@ -585,8 +584,7 @@ msgstr "Rúmgott"
 msgid "Spouses"
 msgstr "Makar"
 
-#: PottsModernTheme.php:318 PottsModernTheme.php:323 PottsModernTheme.php:337 PottsModernTheme.php:348
-#: PottsModernTheme.php:353
+#: PottsModernTheme.php:318 PottsModernTheme.php:323 PottsModernTheme.php:337 PottsModernTheme.php:348 PottsModernTheme.php:353
 msgid "Standard"
 msgstr "Staðlað"
 
@@ -631,12 +629,10 @@ msgid "Theme preview"
 msgstr "Forskoðun á þema"
 
 #: resources/views/admin/settings.phtml:190
-msgid ""
-"These settings apply site-wide whenever Potts Modern is the selected theme. Changes are easy to reverse using "
-"Restore defaults."
+msgid "These settings apply site-wide whenever Potts Modern is the selected theme. Changes are easy to reverse using Restore defaults."
 msgstr ""
-"Þessar stillingar eiga við um alla síðuna þegar Potts Modern er valið sem þema. Auðvelt er að snúa breytingum við "
-"með því að nota „Endurheimta sjálfgefnar stillingar“."
+"Þessar stillingar eiga við um alla síðuna þegar Potts Modern er valið sem þema. Auðvelt er að snúa breytingum við með því að nota „Endurheimta "
+"sjálfgefnar stillingar“."
 
 #: resources/views/admin/settings.phtml:225
 msgid "Traditional webtrees blocks with subtle theme polish."
@@ -663,12 +659,9 @@ msgid "Welcome panel, quick search and generous spacing."
 msgstr "Velkomið spjald, fljótleg leit og rúmgott bil."
 
 #: resources/views/admin/settings.phtml:237
-msgid ""
-"When the slideshow module is present, move its homepage block above the welcome panel and allow it to span the "
-"page."
+msgid "When the slideshow module is present, move its homepage block above the welcome panel and allow it to span the page."
 msgstr ""
-"Þegar myndasýningareiningin er til staðar skaltu færa heimasíðublokk hennar fyrir ofan velkomin spjaldið og leyfa "
-"henni að spanna alla síðuna."
+"Þegar myndasýningareiningin er til staðar skaltu færa heimasíðublokk hennar fyrir ofan velkomin spjaldið og leyfa henni að spanna alla síðuna."
 
 #: PottsModernTheme.php:338 PottsModernTheme.php:349
 msgid "Wide"
@@ -685,3 +678,54 @@ msgstr "Skoða þennan einstakling"
 #: resources/views/individual-page-tabs.phtml:56
 msgid "Choose a section below to explore this person’s story, family, records, photographs and research."
 msgstr "Veldu flipa hér að neðan til að skoða sögu þessa einstaklings, fjölskyldu, skjöl, ljósmyndir og rannsóknir."
+
+#: resources/views/individual-page-tabs.phtml
+msgid "Unable to load the content."
+msgstr "Ekki tókst að hlaða inn efninu."
+
+#: resources/views/individual-page-tabs.phtml
+msgid "Retry"
+msgstr "Reyna aftur"
+
+#: PottsModernTheme.php
+msgid "Dark"
+msgstr "Dökkt"
+
+#: PottsModernTheme.php
+msgid "System"
+msgstr "Kerfi"
+
+#: resources/views/individual-page.phtml
+#, php-format
+msgid "Partner: %s."
+msgstr "Maki: %s."
+
+#: resources/views/individual-page-tabs.phtml
+msgid "Loading…"
+msgstr "Hleður…"
+
+#: resources/views/admin/settings.phtml
+msgid "Restore global Potts Modern settings to their defaults?"
+msgstr "Endurstilla almennar Potts Modern-stillingar í sjálfgefin gildi?"
+
+#: resources/views/admin/settings.phtml
+msgid "Colour presets by family tree"
+msgstr "Lita forstillingar eftir ættartölu"
+
+#: resources/views/admin/settings.phtml
+msgid "Choose an optional colour preset for each tree. Trees without a preset use the global colour scheme. These settings are saved separately."
+msgstr ""
+"Veldu valfrjálst lita forstillingu fyrir hverja ættartölu. Ættartölur sem hafa ekki valið forstillingu nota almenna litakerfið. Þessar "
+"stillingar eru vistaðar sérstaklega."
+
+#: resources/views/admin/settings.phtml
+msgid "Use global colour preset"
+msgstr "Nota almenna lita forstillingu"
+
+#: resources/views/admin/settings.phtml
+msgid "Save tree colour presets"
+msgstr "Vista forstillingar fyrir lit ættartalna"
+
+#: PottsModernTheme.php
+msgid "Discover the people, places and stories that shaped our family."
+msgstr "Uppgötvaðu fólkið, staðina og sögurnar sem mótuðu fjölskyldu okkar."
