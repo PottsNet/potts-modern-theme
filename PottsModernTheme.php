@@ -245,6 +245,11 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
         return 'light';
     }
 
+    public static function moduleActionRoute(): string
+    {
+        return class_exists(\Fisharebest\Webtrees\Http\Controllers\SearchQuickAction::class) ? \Fisharebest\Webtrees\Http\RequestHandlers\ModuleAction::class : 'module';
+    }
+
     public function getAdminAction(ServerRequestInterface $request): ResponseInterface
     {
         $this->assertAdministrator($request);
@@ -259,7 +264,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
 
         return $this->viewResponse('potts-modern::admin/settings', [
             'title'       => I18N::translate('Potts Modern theme settings'),
-            'action_url'  => route('module', [
+            'action_url'  => route(self::moduleActionRoute(), [
                 'module' => $this->name(),
                 'action' => 'Admin',
             ]),
@@ -286,7 +291,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
                 $this->saveTreePalettes($submitted, Registry::container()->get(TreeService::class)->all());
             }
 
-            return redirect(route('module', [
+            return redirect(route(self::moduleActionRoute(), [
                 'module' => $this->name(),
                 'action' => 'Admin',
                 'saved'  => '1',
@@ -314,7 +319,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
                 $this->setPreference($key, $value);
             }
 
-            return redirect(route('module', [
+            return redirect(route(self::moduleActionRoute(), [
                 'module' => $this->name(),
                 'action' => 'Admin',
                 'reset'  => '1',
@@ -342,7 +347,7 @@ final class PottsModernTheme extends AbstractModule implements ModuleThemeInterf
             $this->setPreference($key, $value);
         }
 
-        return redirect(route('module', [
+        return redirect(route(self::moduleActionRoute(), [
             'module' => $this->name(),
             'action' => 'Admin',
             'saved'  => '1',

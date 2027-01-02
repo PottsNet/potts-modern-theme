@@ -11999,6 +11999,7 @@ body.potts-home-page .potts-homepage-has-hero .potts-home-search button {
 
   body.potts-home-page .potts-homepage-has-hero .potts-home-search input {
     min-width: 0;
+    width: 100%;
   }
 
   body.potts-home-page .potts-home-blocks > .row {

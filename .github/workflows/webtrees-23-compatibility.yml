@@ -1,0 +1,97 @@
+name: webtrees 2.3 development compatibility
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  development-compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out module
+        uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - name: Check out official webtrees development branch
+        uses: actions/checkout@v4
+        with:
+          repository: fisharebest/webtrees
+          ref: develop
+          path: webtrees
+          persist-credentials: false
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3, fileinfo, intl, mbstring, gd, zip, curl, dom, xml, iconv
+          tools: composer:v2
+          coverage: none
+      - name: Install locked webtrees dependencies
+        working-directory: webtrees
+        run: |
+          set -euo pipefail
+          git log -1 --format='webtrees develop commit: %H (%cs)'
+          composer install --no-dev --no-interaction --prefer-dist --no-progress --no-plugins --no-scripts
+      - name: PHP and template syntax
+        working-directory: module
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            php -d error_reporting=-1 -l "$file"
+          done < <(find . -type f \( -name '*.php' -o -name '*.phtml' \) -not -path './.git/*' -not -path './vendor/*' -print0)
+      - name: Strict module entry-point load
+        working-directory: module
+        run: |
+          php -d error_reporting=-1 <<'PHP'
+          <?php
+          require '../webtrees/vendor/autoload.php';
+          set_error_handler(static function (int $severity, string $message, string $file, int $line): bool {
+              if (!(error_reporting() & $severity)) {
+                  return false;
+              }
+              throw new ErrorException($message, 0, $severity, $file, $line);
+          });
+          $module = require 'module.php';
+          if (!$module instanceof \Fisharebest\Webtrees\Module\ModuleCustomInterface) {
+              throw new RuntimeException('Entry point did not return a webtrees custom module');
+          }
+          echo 'Loaded module ', $module->customModuleVersion(), PHP_EOL;
+          PHP
+      - name: Check imported core and dependency symbols
+        if: ${{ !cancelled() }}
+        working-directory: module
+        run: |
+          test -f ../webtrees/vendor/autoload.php
+          php <<'PHP'
+          <?php
+          require '../webtrees/vendor/autoload.php';
+          $missing = [];
+          $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator('.', FilesystemIterator::SKIP_DOTS));
+          foreach ($files as $file) {
+              $path = str_replace('\\', '/', $file->getPathname());
+              if (preg_match('~^\./(?:\.git|tests|vendor|node_modules|dist)/~', $path)
+                  || !preg_match('~\.(?:php|phtml)$~', $path)) {
+                  continue;
+              }
+              preg_match_all('~^\s*use\s+((?:Fisharebest\\\\|Illuminate\\\\|Aura\\\\)[A-Za-z0-9_\\\\]+)(?:\s+as\s+\w+)?\s*;~m', file_get_contents($path), $matches);
+              foreach ($matches[1] as $symbol) {
+                  if (!class_exists($symbol) && !interface_exists($symbol) && !trait_exists($symbol)) {
+                      $missing[$symbol][] = $path;
+                  }
+              }
+          }
+          foreach ($missing as $symbol => $paths) {
+              echo 'Unresolved imported symbol: ', $symbol, ' in ', implode(', ', array_unique($paths)), PHP_EOL;
+          }
+          if ($missing) {
+              exit(1);
+          }
+          echo 'Imported core/dependency symbol check passed', PHP_EOL;
+          PHP

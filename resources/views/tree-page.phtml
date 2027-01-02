@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Fisharebest\Webtrees\Http\RequestHandlers\SearchQuickAction;
+use Fisharebest\Webtrees\Http\Controllers\SearchQuickAction as SearchQuickAction23;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Module\ModuleThemeInterface;
@@ -46,7 +47,7 @@ if ($heading === '') {
                 <?php endif ?>
 
                 <?php if ($show_search) : ?>
-                    <form method="post" action="<?= e(route(SearchQuickAction::class, ['tree' => $tree->name()])) ?>" class="potts-home-search" role="search">
+                    <form method="post" action="<?= e(route(class_exists(SearchQuickAction23::class) ? SearchQuickAction23::class : SearchQuickAction::class, ['tree' => $tree->name()])) ?>" class="potts-home-search" role="search">
                         <label for="potts-home-search-field"><?= e(I18N::translate('Search this family tree')) ?></label>
                         <div class="input-group">
                             <input type="search" class="form-control" id="potts-home-search-field" name="query" placeholder="<?= e(I18N::translate('Name, place or record')) ?>">

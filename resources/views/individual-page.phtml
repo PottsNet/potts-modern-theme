@@ -6,6 +6,7 @@ use Fisharebest\Webtrees\Fact;
 use Fisharebest\Webtrees\Family;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Http\RequestHandlers\AddNewFact;
+use Fisharebest\Webtrees\Http\Controllers\AddNewFact as AddNewFact23;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Media;
 use Fisharebest\Webtrees\Module\ModuleSidebarInterface;
@@ -13,6 +14,7 @@ use Fisharebest\Webtrees\Module\ModuleTabInterface;
 use Fisharebest\Webtrees\Tree;
 use Fisharebest\Webtrees\User;
 use Illuminate\Support\Collection;
+use Fisharebest\Collection\Collection as Collection23;
 
 /**
  * @var string                                 $age
@@ -28,7 +30,7 @@ use Illuminate\Support\Collection;
  */
 
 
-$sex_code = strtoupper($record->sex());
+$sex_code = strtoupper($record->sex() instanceof BackedEnum ? $record->sex()->value : $record->sex());
 $silhouette_filename = match ($sex_code) {
     'M'     => 'silhouette-male.webp',
     'F'     => 'silhouette-female.webp',
@@ -66,7 +68,8 @@ $plain_text = static function (?string $value): string {
 
 $birth_place = $record->getBirthPlace()->gedcomName();
 $death_place = $record->getDeathPlace()->gedcomName();
-$parents     = new Collection();
+$collection_class = class_exists(Collection23::class) ? Collection23::class : Collection::class;
+$parents     = new $collection_class();
 
 foreach ($record->childFamilies() as $family) {
     if ($family instanceof Family) {
@@ -78,8 +81,8 @@ foreach ($record->childFamilies() as $family) {
     }
 }
 
-$spouses       = new Collection();
-$marriage_rows = new Collection();
+$spouses       = new $collection_class();
+$marriage_rows = new $collection_class();
 foreach ($record->spouseFamilies() as $family) {
     if (!$family instanceof Family) {
         continue;
@@ -98,7 +101,7 @@ foreach ($record->spouseFamilies() as $family) {
     }
 }
 
-$children = new Collection();
+$children = new $collection_class();
 foreach ($record->spouseFamilies() as $family) {
     if ($family instanceof Family) {
         foreach ($family->children() as $child) {
@@ -129,7 +132,7 @@ $occupation_labels = $occupation_facts
     ->map(static fn (Fact $fact): string => trim(strip_tags($fact->value())))
     ->filter()
     ->unique()
-    ->take(3);
+    ->slice(0, 3);
 
 // Add a small number of useful life-summary badges when occupation facts alone
 // do not tell the visitor much about the person. These are derived only from
@@ -142,7 +145,7 @@ if ($has_migration && !$life_badges->contains(I18N::translate('Immigrant'))) {
 if ($children_count > 0) {
     $life_badges->push(I18N::plural('%s child', '%s children', $children_count, I18N::number($children_count)));
 }
-$life_badges = $life_badges->filter()->unique()->take(4);
+$life_badges = $life_badges->filter()->unique()->slice(0, 4);
 
 $lifespan_text = $plain_text($record->lifespan());
 $age_text      = trim($plain_text($age), " ()");
@@ -256,7 +259,7 @@ if ($death_date_text !== '' || $death_place !== '') {
 
                 <?php if ($can_upload_media) : ?>
                     <div class="potts-profile-add-media text-center">
-                        <a href="<?= e(route(AddNewFact::class, ['tree' => $record->tree()->name(), 'xref' => $record->xref(), 'fact' => 'OBJE'])) ?>">
+                        <a href="<?= e(route(class_exists(AddNewFact23::class) ? AddNewFact23::class : AddNewFact::class, ['tree' => $record->tree()->name(), 'xref' => $record->xref(), 'fact' => 'OBJE'])) ?>">
                             <?= I18N::translate('Add a media object') ?>
                         </a>
                     </div>

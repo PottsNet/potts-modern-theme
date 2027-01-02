@@ -134,7 +134,7 @@ use Illuminate\Support\Collection;
                     class="nav-link<?= $tab->isGrayedOut($record) ? ' text-muted' : '' ?>"
                     data-bs-toggle="tab"
                     role="tab"
-                    data-wt-href="<?= e(route('module', [
+                    data-wt-href="<?= e(route(\PottsModernTheme\PottsModernTheme::moduleActionRoute(), [
                         'module' => $tab->name(),
                         'action' => 'Tab',
                         'tree'   => $record->tree()->name(),
